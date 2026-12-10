@@ -33,7 +33,11 @@ IMAP_PORT = 993
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 465
 
+# Fichier local (non versionne : contient des apercus de mails personnels).
+# Au premier lancement, les categories et regles par defaut sont lues
+# depuis le fichier d'exemple versionne.
 CATEGORIES_FILE = Path(__file__).resolve().parent.parent.parent / "data" / "gmail_categories.json"
+CATEGORIES_EXAMPLE_FILE = CATEGORIES_FILE.with_name("gmail_categories.example.json")
 
 VALID_STATUSES = {"Nouveau", "En cours", "Traite"}
 
@@ -491,8 +495,9 @@ class GmailService:
 
     def _load_categories(self) -> dict[str, Any]:
         """Load categories from JSON file."""
-        if CATEGORIES_FILE.exists():
-            return json.loads(CATEGORIES_FILE.read_text(encoding="utf-8"))
+        for path in (CATEGORIES_FILE, CATEGORIES_EXAMPLE_FILE):
+            if path.exists():
+                return json.loads(path.read_text(encoding="utf-8"))
         return {"categories": {}, "rules": [], "statuses": {}, "emails": {}}
 
     def _save_categories(self, data: dict[str, Any]) -> None:

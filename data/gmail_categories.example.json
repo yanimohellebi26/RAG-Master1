@@ -1,0 +1,398 @@
+{
+  "categories": {
+    "Scolarite": {
+      "color": "#8b5cf6",
+      "icon": "graduation"
+    },
+    "Travail": {
+      "color": "#0ea5e9",
+      "icon": "briefcase"
+    },
+    "Transports": {
+      "color": "#a855f7",
+      "icon": "train"
+    },
+    "Achats": {
+      "color": "#f97316",
+      "icon": "cart"
+    },
+    "Banque & Finance": {
+      "color": "#eab308",
+      "icon": "bank"
+    },
+    "Factures & Abonnements": {
+      "color": "#ec4899",
+      "icon": "receipt"
+    },
+    "Newsletters & Promos": {
+      "color": "#f43f5e",
+      "icon": "mail"
+    },
+    "Sante": {
+      "color": "#10b981",
+      "icon": "heart"
+    },
+    "Logement": {
+      "color": "#78716c",
+      "icon": "home"
+    },
+    "Administratif": {
+      "color": "#64748b",
+      "icon": "folder"
+    },
+    "Reseaux sociaux": {
+      "color": "#3b82f6",
+      "icon": "share"
+    },
+    "Personnel": {
+      "color": "#22c55e",
+      "icon": "user"
+    }
+  },
+  "rules": [
+    {
+      "category": "Scolarite",
+      "senders": [
+        "universite",
+        "u-bourgogne",
+        "ub-link",
+        "crous",
+        "ent",
+        "moodle",
+        "campus",
+        "etudiant",
+        "scolarite",
+        "cvec",
+        "messervices.etudiant",
+        "univ-",
+        "education.gouv",
+        "parcoursup",
+        "studea"
+      ],
+      "subjects": [
+        "cours",
+        "examen",
+        "partiel",
+        "note",
+        "emploi du temps",
+        "inscription",
+        "scolarite",
+        "diplome",
+        "ue",
+        "td",
+        "tp",
+        "licence",
+        "master",
+        "stage",
+        "soutenance",
+        "releve de notes",
+        "bourse",
+        "cvec",
+        "ent"
+      ]
+    },
+    {
+      "category": "Travail",
+      "senders": [
+        "siemens",
+        "teams",
+        "microsoft",
+        "outlook",
+        "sharepoint",
+        "workday",
+        "adp",
+        "paie",
+        "rh@",
+        "hr@",
+        "peoplesoft"
+      ],
+      "subjects": [
+        "reunion",
+        "meeting",
+        "teams",
+        "fiche de paie",
+        "bulletin",
+        "conge",
+        "absence",
+        "planning",
+        "mission",
+        "alternance",
+        "contrat",
+        "avenant",
+        "entretien",
+        "objectif"
+      ]
+    },
+    {
+      "category": "Transports",
+      "senders": [
+        "sncf",
+        "ouigo",
+        "trainline",
+        "blablacar",
+        "ratp",
+        "navigo",
+        "ile-de-france-mobilites",
+        "flixbus",
+        "eurostar",
+        "tgv",
+        "transdev",
+        "keolis",
+        "divia"
+      ],
+      "subjects": [
+        "billet",
+        "e-billet",
+        "trajet",
+        "voyage",
+        "reservation train",
+        "itineraire",
+        "trafic",
+        "perturbation",
+        "navigo",
+        "abonnement transport"
+      ]
+    },
+    {
+      "category": "Achats",
+      "senders": [
+        "amazon",
+        "fnac",
+        "cdiscount",
+        "aliexpress",
+        "ebay",
+        "vinted",
+        "leboncoin",
+        "etsy",
+        "wish",
+        "decathlon",
+        "zalando",
+        "asos",
+        "nike",
+        "adidas",
+        "myprotein",
+        "ldlc",
+        "darty",
+        "boulanger"
+      ],
+      "subjects": [
+        "commande",
+        "order",
+        "expedition",
+        "livraison",
+        "colis",
+        "tracking",
+        "shipped",
+        "confirme",
+        "retour",
+        "remboursement"
+      ]
+    },
+    {
+      "category": "Banque & Finance",
+      "senders": [
+        "banque",
+        "credit",
+        "boursorama",
+        "fortuneo",
+        "ing",
+        "sg",
+        "bnp",
+        "caisse-epargne",
+        "credit-agricole",
+        "lcl",
+        "hsbc",
+        "revolut",
+        "n26",
+        "paypal",
+        "lydia",
+        "sumeria"
+      ],
+      "subjects": [
+        "releve",
+        "virement",
+        "prelevement",
+        "solde",
+        "paiement",
+        "carte",
+        "operation",
+        "decouvert",
+        "epargne",
+        "alerte paiement"
+      ]
+    },
+    {
+      "category": "Factures & Abonnements",
+      "senders": [
+        "spotify",
+        "netflix",
+        "disney",
+        "prime video",
+        "deezer",
+        "free",
+        "orange",
+        "sfr",
+        "bouygues",
+        "edf",
+        "engie",
+        "veolia",
+        "canal+",
+        "ocs",
+        "apple"
+      ],
+      "subjects": [
+        "facture",
+        "invoice",
+        "echeance",
+        "abonnement",
+        "renouvellement",
+        "mensualite",
+        "votre facture",
+        "avis de prelevement"
+      ]
+    },
+    {
+      "category": "Newsletters & Promos",
+      "senders": [
+        "newsletter",
+        "news@",
+        "marketing",
+        "promo",
+        "offre",
+        "info@",
+        "hello@",
+        "noreply",
+        "no-reply",
+        "ne-pas-repondre",
+        "donotreply"
+      ],
+      "subjects": [
+        "newsletter",
+        "promo",
+        "offre",
+        "reduction",
+        "soldes",
+        "vente flash",
+        "black friday",
+        "code promo",
+        "decouvrez",
+        "nouveaute",
+        "exclusif",
+        "derniere chance"
+      ]
+    },
+    {
+      "category": "Sante",
+      "senders": [
+        "ameli",
+        "cpam",
+        "doctolib",
+        "mutuelle",
+        "harmonie",
+        "mgen",
+        "lmde",
+        "smerep",
+        "pharmacie",
+        "medecin"
+      ],
+      "subjects": [
+        "rendez-vous",
+        "consultation",
+        "ordonnance",
+        "remboursement sante",
+        "carte vitale",
+        "tiers payant",
+        "vaccination",
+        "resultat",
+        "analyse",
+        "prescription"
+      ]
+    },
+    {
+      "category": "Logement",
+      "senders": [
+        "caf",
+        "apl",
+        "loyer",
+        "bailleur",
+        "agence immobiliere",
+        "nexity",
+        "foncia",
+        "century21",
+        "seloger",
+        "leboncoin immobilier",
+        "edf",
+        "engie",
+        "veolia",
+        "assurance habitation"
+      ],
+      "subjects": [
+        "loyer",
+        "quittance",
+        "apl",
+        "aide au logement",
+        "bail",
+        "etat des lieux",
+        "charges",
+        "syndic",
+        "assurance habitation",
+        "energie",
+        "compteur"
+      ]
+    },
+    {
+      "category": "Administratif",
+      "senders": [
+        "gouv",
+        "impots",
+        "prefect",
+        "mairie",
+        "tresor",
+        "france-travail",
+        "pole-emploi",
+        "service-public",
+        "ants",
+        "cni",
+        "passeport"
+      ],
+      "subjects": [
+        "attestation",
+        "convocation",
+        "dossier",
+        "certificat",
+        "declaration",
+        "avis d'imposition",
+        "notification",
+        "demande",
+        "document officiel"
+      ]
+    },
+    {
+      "category": "Reseaux sociaux",
+      "senders": [
+        "facebook",
+        "instagram",
+        "twitter",
+        "x.com",
+        "linkedin",
+        "tiktok",
+        "snapchat",
+        "pinterest",
+        "reddit",
+        "discord",
+        "whatsapp",
+        "telegram",
+        "github",
+        "gitlab",
+        "stackoverflow"
+      ],
+      "subjects": []
+    }
+  ],
+  "statuses": {
+    "Nouveau": "#3b82f6",
+    "En cours": "#f59e0b",
+    "Traite": "#22c55e"
+  },
+  "emails": {}
+}
