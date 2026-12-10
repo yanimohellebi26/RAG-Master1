@@ -272,6 +272,25 @@ mcp:
 | "SDK Copilot non installe" | Optionnel : `pip install github-copilot-sdk` |
 | Performance lente | Reduire `nb_sources`, desactiver rerank/compress |
 
+## Projet voisin : RAG-M1
+
+`RAG-M1` (dépôt `yanimohellebi26/RAG-M1`, privé à ce jour) vise le même usage — interroger
+et réviser les cours du Master 1 — avec une autre architecture : un orchestrateur route
+chaque requête vers des agents spécialisés (RAG, notes, exercices, mémoire, web,
+recherche). Les deux dépôts restent séparés, leurs piles techniques n'ayant presque rien
+en commun :
+
+| | RAG Master 1 (ce dépôt) | RAG-M1 |
+|---|---|---|
+| Orchestration | pipeline RAG unique (LangChain) | orchestrateur et agents spécialisés (LlamaIndex) |
+| Embeddings | OpenAI `text-embedding-3-small` | modèles Hugging Face (sentence-transformers) |
+| Base vectorielle | ChromaDB (fichiers locaux) | Qdrant (Docker) |
+| Recherche | reformulation, hybride BM25 + MMR, re-ranking LLM en option | re-ranking BGE-M3 (FlagEmbedding) |
+| Interface | API Flask (SSE) + interface React | CLI (Typer) et API FastAPI |
+| Évaluation | 13 questions, métriques ci-dessus | pas de module d'évaluation |
+
+Ce dépôt est la version avec interface web et évaluation chiffrée.
+
 ## Documentation
 
 - `docs/DESCRIPTION.md` -- Description detaillee du projet et du pipeline
