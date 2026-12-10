@@ -1,0 +1,28 @@
+Logique et Prolog - Fiche de synthese : unification et resolution
+(Texte d'exemple redige pour la demonstration du projet, sans lien avec un support de cours officiel.)
+
+Termes Prolog
+Un terme Prolog est une constante (atome ou nombre), une variable (commence par une majuscule ou
+par _) ou un terme compose de la forme f(t1, ..., tn), ou f est un foncteur d'arite n.
+
+Unification
+L'unification cherche une substitution des variables qui rend deux termes identiques. Deux
+constantes s'unifient si elles sont egales. Une variable s'unifie avec n'importe quel terme, a
+condition de ne pas apparaitre dans ce terme (test d'occurrence). Deux termes composes s'unifient
+s'ils ont le meme foncteur, la meme arite et si leurs arguments s'unifient deux a deux.
+Exemple : pere(X, marie) et pere(jean, Y) s'unifient avec la substitution {X = jean, Y = marie}.
+L'unificateur le plus general (mgu) est la substitution la moins contraignante qui unifie les termes.
+
+Resolution SLD
+Prolog repond a une requete par resolution SLD : il selectionne le premier but, cherche dans
+l'ordre du programme une clause dont la tete s'unifie avec ce but, remplace le but par le corps
+de la clause, et recommence. En cas d'echec, il revient au dernier point de choix (backtracking).
+
+Coupure
+Le predicat ! (cut) supprime les points de choix crees depuis l'entree dans la clause courante.
+Il sert a rendre un predicat deterministe ou a eviter des calculs inutiles, mais il peut changer
+le sens logique du programme.
+
+Negation par l'echec
+\+ But reussit si But echoue. Cette negation suppose un monde clos : ce qui n'est pas prouvable
+est considere comme faux.

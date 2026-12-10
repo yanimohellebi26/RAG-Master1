@@ -388,7 +388,7 @@ def main(incremental: bool = False, force_full: bool = False) -> None:
 
     mode_str = "incrementale" if incremental else "complete"
     print(f"\nIndexation {mode_str} terminee dans {CHROMA_DIR}/")
-    print("   streamlit run app.py")
+    print("   Lancer l'application : python web_app.py")
 
 
 # ---------------------------------------------------------------------------

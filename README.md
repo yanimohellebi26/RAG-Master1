@@ -79,40 +79,37 @@ OPENAI_API_KEY=sk-...
 
 ### 3. Indexer les cours
 
-Placer vos documents (PDF, TXT, CSV) dans `Master1/` en sous-dossiers par matiere.
+**Corpus d'exemple.** Le dépôt ne contient aucun support de cours. Pour essayer
+l'assistant, `examples/corpus/` fournit trois courtes fiches rédigées pour la
+démonstration (tris, apprentissage automatique, Prolog) :
 
 ```bash
-# Indexation complete (premiere fois)
-python core/indexer.py
+RAG_COURSES_DIR=examples/corpus RAG_CHROMA_DIR=chroma_db_example python -m scripts.index
+```
 
-# Indexation incrementale (detecte les changements)
-python core/indexer.py --incremental
+Lancer ensuite l'application avec les mêmes variables d'environnement.
 
-# Forcer une reindexation complete
-python core/indexer.py --force
+**Vos propres documents.** Placer les fichiers (PDF, TXT, CSV) dans `Master1/`,
+un sous-dossier par matière (noms de dossiers → matières dans `config.yaml`) :
+
+```bash
+python -m scripts.index        # indexation complète (première fois)
+python -m scripts.index -i     # incrémentale (fichiers modifiés seulement)
+python -m scripts.index -f     # forcer une réindexation complète
 ```
 
 ### 4. Lancer l'application
 
-**API Flask + Frontend React :**
-
 ```bash
-# Terminal 1 : Backend Flask
+# Terminal 1 : API Flask (port 5000)
 python web_app.py
 
-# Terminal 2 : Frontend React
-cd frontend && npm install && npm run dev
+# Terminal 2 : frontend React (port 5173, proxy /api vers Flask)
+cd frontend && npm ci && npm run dev
 ```
 
-Ouvrir http://localhost:5173
-
-**Interface Streamlit (demo) :**
-
-```bash
-streamlit run app.py
-```
-
-Ouvrir http://localhost:8501
+Ouvrir http://localhost:5173. Variante sans serveur Node : `cd frontend && npm run build`,
+puis Flask sert l'interface compilée sur http://localhost:5000.
 
 ## Structure du projet
 
@@ -134,11 +131,11 @@ mcp/                   # Serveurs MCP
 └── discovery.py       # Decouverte automatique
 tests/                 # Tests unitaires et integration
 frontend/              # Interface React (Vite)
-scripts/               # Scripts utilitaires
+scripts/               # Scripts utilitaires (index, evaluate, verify)
+examples/corpus/       # Corpus d'exemple (3 fiches rédigées pour la démo)
 docs/                  # Documentation du projet
 config.yaml            # Configuration indexation & MCP
 web_app.py             # Serveur Flask
-app.py                 # Interface Streamlit
 ```
 
 ## Tests
@@ -199,6 +196,8 @@ mcp:
 | `OPENAI_API_KEY` | Cle API OpenAI | Oui | - |
 | `FLASK_SECRET_KEY` | Secret Flask sessions | Non | Auto-genere |
 | `FLASK_ENV` | Environnement | Non | development |
+| `RAG_COURSES_DIR` | Dossier des documents à indexer | Non | `courses_dir` de `config.yaml` (`./Master1`) |
+| `RAG_CHROMA_DIR` | Dossier de la base ChromaDB | Non | `chroma_dir` de `config.yaml` (`./chroma_db`) |
 
 ## Depannage
 

@@ -29,7 +29,7 @@ build/
 *.swo
 
 # ChromaDB (base vectorielle persistante)
-chroma_db/
+chroma_db*/
 
 # Autres
 .DS_Store
