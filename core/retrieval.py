@@ -15,8 +15,6 @@ import logging
 from collections import Counter
 from typing import Any
 
-logger = logging.getLogger(__name__)
-
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.documents import Document
@@ -39,6 +37,8 @@ from core.constants import (
     META_COMPRESSED,
     STOP_WORDS_FR,
 )
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # 1. Query Rewriting / Expansion

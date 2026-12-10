@@ -8,7 +8,6 @@ from typing import Any
 from flask import Blueprint, jsonify, request
 
 from core.constants import COPILOT_MAX_CONTENT_LENGTH, TOOL_LABELS
-from core.validators import validate_question
 from tools.copilot import (
     COPILOT_SDK_AVAILABLE,
     copilot_generate,

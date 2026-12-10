@@ -16,8 +16,6 @@ import fnmatch
 from pathlib import Path
 from collections import Counter
 
-logger = logging.getLogger(__name__)
-
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
@@ -25,7 +23,6 @@ from langchain_community.vectorstores import Chroma
 
 from core.config import (
     OPENAI_API_KEY,
-    CONFIG,
     COURSES_DIR,
     CHROMA_DIR,
     CHUNK_SIZE,
@@ -58,7 +55,7 @@ from core.constants import (
     FILE_HASH_CHUNK_SIZE,
 )
 
-# Filename keywords -> document type classification (from constants)
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Helpers

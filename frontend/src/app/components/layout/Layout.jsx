@@ -178,7 +178,7 @@ function IconEnvelope() {
 /* ---------- Layout ---------- */
 
 export default function Layout() {
-  const { config, theme, toggleTheme } = useApp()
+  const { theme, toggleTheme } = useApp()
   const { clearMessages } = useChat()
   const [sidebarOpen, setSidebarOpen] = useState(true)
 

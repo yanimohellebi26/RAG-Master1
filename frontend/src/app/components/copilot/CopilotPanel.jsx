@@ -124,7 +124,7 @@ export default function CopilotPanel({ config, messages, context, model, onClose
           </div>
 
           <div className="copilot-results">
-            {Object.entries(results).filter(([_, res]) => activeTools[_]).map(([toolType, result]) => (
+            {Object.entries(results).filter(([toolType]) => activeTools[toolType]).map(([toolType, result]) => (
               <div key={toolType} className="copilot-result-card">
                 <div className="result-header">
                   <h3>{config.tool_labels?.[toolType] || toolType}</h3>
@@ -272,7 +272,7 @@ function MindmapRenderer({ data }) {
   )
 }
 
-function NotionRenderer({ data, messages }) {
+function NotionRenderer({ messages }) {
   const lastAssistant = messages.filter(m => m.role === 'assistant').slice(-1)[0]
   const sources = lastAssistant?.sources || []
 

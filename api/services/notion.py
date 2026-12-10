@@ -79,11 +79,11 @@ class NotionService:
             role = msg.get("role", "")
             content = msg.get("content", "")
             if role == "user":
-                markdown_parts.append(f"### Question")
+                markdown_parts.append("### Question")
                 markdown_parts.append(content)
                 markdown_parts.append("")
             elif role == "assistant" and content:
-                markdown_parts.append(f"### Reponse")
+                markdown_parts.append("### Reponse")
                 markdown_parts.append(content)
                 markdown_parts.append("")
 

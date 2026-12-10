@@ -6,7 +6,6 @@ Creation et edition de visuels, schemas, diagrammes, presentations.
 
 from __future__ import annotations
 
-from typing import Any
 
 from mcp.base import BaseMCPServer, MCPToolDefinition
 
