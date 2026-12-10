@@ -4,6 +4,8 @@
 
 Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pour répondre aux questions sur les cours du **Master 1 Informatique** — Université de Bourgogne.
 
+![Interface de chat : filtre par matière, nombre de sources et options du pipeline RAG](docs/screenshots/chat.png)
+
 ## Fonctionnalités
 
 ### RAG Principal (OpenAI)
@@ -157,20 +159,76 @@ appellent l'API OpenAI sont sautés ; ils s'exécutent si `OPENAI_API_KEY` est d
 python -m pytest tests/test_rag.py::TestRetrieval -v
 ```
 
-## Evaluation
+## Évaluation
 
 ```bash
-python -m scripts.evaluate
+python -m scripts.evaluate     # ou bouton « Lancer l'évaluation » de la page Évaluation
 ```
 
-Ou depuis l'interface Streamlit : section "Evaluation du systeme RAG"
+Le jeu d'évaluation (`EVAL_DATASET` dans `evaluation/evaluator.py`) compte 13 questions
+couvrant 10 matières, chacune avec une réponse attendue et des mots-clés. Configuration :
+10 sources, reformulation de la requête et recherche hybride, sans re-ranking ni
+compression ; génération et jugement par `gpt-4o-mini` (température 0 pour le juge),
+embeddings `text-embedding-3-small`.
 
-**Metriques calculees :**
-- Faithfulness (fidelite aux sources)
-- Relevance (pertinence de la reponse)
-- Completeness (completude)
-- Semantic similarity (similarite semantique)
-- Keyword coverage (couverture mots-cles)
+| Métrique | Calcul |
+|---|---|
+| Fidélité | juge LLM : la réponse s'appuie-t-elle sur le contexte récupéré ? |
+| Pertinence | juge LLM : la réponse traite-t-elle la question ? |
+| Complétude | juge LLM : la réponse couvre-t-elle la réponse attendue ? |
+| Similarité sémantique | cosinus entre les embeddings de la réponse générée et de la réponse attendue |
+| Mots-clés (réponse) | part des mots-clés attendus présents dans la réponse |
+| Matière retrouvée | part des documents récupérés étiquetés avec la matière attendue |
+| Mots-clés (recherche) | part des mots-clés attendus présents dans les documents récupérés |
+| Score global | moyenne pondérée des sept métriques (poids dans `core/constants.py`) |
+
+### Résultats du 9 février 2026
+
+Source : `eval_results/eval_latest.json` (13 questions). Ces chiffres ont été mesurés sur le
+corpus complet des cours du Master, qui n'est pas publié dans ce dépôt : ils ne sont pas
+reproductibles avec le seul corpus d'exemple.
+
+| Score global | Fidélité | Pertinence | Complétude | Similarité sémantique | Mots-clés (réponse) | Matière retrouvée | Mots-clés (recherche) | Latence moyenne |
+|---|---|---|---|---|---|---|---|---|
+| 84,2 % | 90,8 % | 100 % | 95,4 % | 72,5 % | 85,3 % | 41,5 % | 70,1 % | 11,6 s |
+
+<details>
+<summary>Détail par question</summary>
+
+| # | Matière | Question | Fidélité | Pertinence | Complétude | Sim. sémantique | Matière retrouvée | Latence |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Algorithmique | Quelle est la complexite temporelle du tri par fusion (merge sort) ? | 100 % | 100 % | 100 % | 42 % | 100 % | 8.4 s |
+| 2 | Algorithmique | Qu'est-ce qu'un algorithme glouton et donner un exemple ? | 100 % | 100 % | 70 % | 68 % | 50 % | 13.5 s |
+| 3 | Intelligence Artificielle | Quelle est la difference entre l'apprentissage supervise et non supervise ? | 100 % | 100 % | 100 % | 66 % | 100 % | 11.1 s |
+| 4 | Intelligence Artificielle | Qu'est-ce que la descente de gradient ? | 100 % | 100 % | 100 % | 79 % | 90 % | 10.8 s |
+| 5 | Logique & Prolog | Qu'est-ce que l'unification en Prolog ? | 100 % | 100 % | 100 % | 79 % | 100 % | 16.0 s |
+| 6 | Logique & Prolog | Expliquer le principe de resolution en logique des predicats. | 100 % | 100 % | 70 % | 69 % | 100 % | 15.0 s |
+| 7 | Systemes Distribues | Qu'est-ce que le paradigme MapReduce et comment fonctionne-t-il ? | 100 % | 100 % | 100 % | 81 % | 0 % | 12.2 s |
+| 8 | Systemes Distribues | Expliquer le consensus dans les systemes distribues. | 100 % | 100 % | 100 % | 75 % | 0 % | 10.8 s |
+| 9 | Cloud & Reseaux | Quelles sont les couches du modele OSI et a quoi servent-elles ? | 100 % | 100 % | 100 % | 86 % | 0 % | 11.6 s |
+| 10 | Genie Logiciel | Quels sont les principes SOLID en genie logiciel ? | 0 % | 100 % | 100 % | 67 % | 0 % | 12.1 s |
+| 11 | Conception Web Avancee | Qu'est-ce que le pattern MVC ? | 80 % | 100 % | 100 % | 71 % | 0 % | 11.2 s |
+| 12 | Analyse Exploratoire de Donnees | Qu'est-ce que l'ACP (Analyse en Composantes Principales) ? | 100 % | 100 % | 100 % | 82 % | 0 % | 8.1 s |
+| 13 | Systemes de Gestion de Donnees | Qu'est-ce que la normalisation dans les bases de donnees relationnelles ? | 100 % | 100 % | 100 % | 76 % | 0 % | 10.3 s |
+
+</details>
+
+![Page Évaluation de l'interface, affichant ces résultats](docs/screenshots/evaluation.png)
+
+### Limites constatées
+
+- **Matière retrouvée à 0 % pour 7 questions sur 13.** Pour plusieurs d'entre elles les
+  sources récupérées portent pourtant sur le bon sujet (par exemple `Ch7-MapReduce.pdf`
+  pour la question MapReduce) : l'écart vient vraisemblablement de l'étiquetage des
+  dossiers de cours plutôt que de la recherche elle-même. Non vérifié, le corpus n'étant
+  pas dans le dépôt.
+- **Le juge est instable sur la fidélité.** Les exports antérieurs du même jeu de questions
+  (`eval_results/file*.csv`, configuration non enregistrée) donnent une fidélité moyenne
+  de 31,5 %, 61,5 %, 64,6 % et 80,8 %, avec des questions qui passent de 0 % à 100 %
+  d'une exécution à l'autre. Le même modèle génère et juge les réponses, et un appel au
+  juge en échec compte pour 0 : le chiffre de fidélité est à lire avec prudence.
+- **La pertinence vaut 100 % partout** : sur ce jeu de questions, la métrique ne
+  discrimine pas.
 
 ## Configuration avancee
 
@@ -210,7 +268,7 @@ mcp:
 | Erreur | Solution |
 |--------|----------|
 | "Cle API OpenAI introuvable" | Verifier que `.env` contient `OPENAI_API_KEY` |
-| "Base vectorielle introuvable" | Lancer `python core/indexer.py` |
+| "Base vectorielle introuvable" | Lancer `python -m scripts.index` |
 | "SDK Copilot non installe" | Optionnel : `pip install github-copilot-sdk` |
 | Performance lente | Reduire `nb_sources`, desactiver rerank/compress |
 
