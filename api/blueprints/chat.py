@@ -8,9 +8,10 @@ import re
 import time
 from typing import Any
 
-from flask import Blueprint, Response, jsonify, request, stream_with_context
+from flask import Blueprint, Response, current_app, jsonify, request, stream_with_context
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
+from api.demo import DEMO_MAX_SOURCES
 from api.services.rag import rag_service
 from core.constants import (
     ALL_SUBJECTS,
@@ -105,11 +106,22 @@ def chat() -> Response:
     enable_compress: bool = data.get("enable_compress", False)
 
     svc = rag_service
+    demo = current_app.config.get("DEMO_MODE", False)
+    # The history lives in a process-wide singleton: in the public demo it
+    # would be shared between visitors, so each question is answered alone.
+    use_history = not demo
+    if demo:
+        # Re-ranking and compression cost one LLM call per document:
+        # keep a demo question to at most two LLM calls.
+        nb_sources = min(nb_sources, DEMO_MAX_SOURCES)
+        enable_rerank = False
+        enable_compress = False
 
     # ------------------------------------------------------------------
-    # Short-circuit: if the user just wants a video, skip RAG + LLM
+    # Short-circuit: if the user just wants a video, skip RAG + LLM.
+    # Not in the demo: YouTube is disabled there (no server-side scraping).
     # ------------------------------------------------------------------
-    video_concept = detect_video_intent(question)
+    video_concept = None if demo else detect_video_intent(question)
     if video_concept:
         def generate_video_only():
             start_time = time.time()
@@ -138,7 +150,8 @@ def chat() -> Response:
                 # Send structured video data for rich rendering
                 yield f"data: {json.dumps({'type': 'videos', 'concept': video_concept, 'videos': video_results.get('videos', []), 'queries': video_results.get('queries', []), 'recommended_channels': video_results.get('recommended_channels', []), 'tips': video_results.get('tips', '')}, ensure_ascii=False)}\n\n"
 
-                svc.append_exchange(question, text_response)
+                if use_history:
+                    svc.append_exchange(question, text_response)
             except Exception as exc:
                 logger.error("Video-only search failed: %s", exc)
                 yield f"data: {json.dumps({'type': 'meta', 'sources': [], 'retrieval_time': 0, 'rewritten_query': question, 'steps': [], 'num_docs': 0, 'context': ''}, ensure_ascii=False)}\n\n"
@@ -155,6 +168,13 @@ def chat() -> Response:
     # Normal RAG pipeline
     # ------------------------------------------------------------------
 
+    # Fail before the stream starts: an exception inside the generator
+    # would only surface as a broken connection on the client side.
+    if not svc.is_configured:
+        return jsonify({
+            "error": "Serveur non configure : OPENAI_API_KEY absente.",
+        }), 503
+
     def generate():
         start_time = time.time()
 
@@ -162,9 +182,11 @@ def chat() -> Response:
         if subjects:
             filter_dict = {META_MATIERE: {"$in": subjects}}
 
+        history = svc.chat_history if use_history else []
+
         chat_ctx = ""
-        if svc.chat_history:
-            last_msgs = svc.chat_history[-CHAT_CONTEXT_TRAILING_MESSAGES:]
+        if history:
+            last_msgs = history[-CHAT_CONTEXT_TRAILING_MESSAGES:]
             chat_ctx = "\n".join(
                 m.content[:CHAT_CONTEXT_MAX_CHARS] for m in last_msgs
             )
@@ -204,7 +226,7 @@ def chat() -> Response:
 
         messages = PROMPT_TEMPLATE.invoke({
             "context": context,
-            "chat_history": svc.chat_history,
+            "chat_history": history,
             "question": question,
         })
 
@@ -219,7 +241,8 @@ def chat() -> Response:
         done_payload = {"type": "done", "total_time": round(total_time, 2)}
         yield f"data: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
 
-        svc.append_exchange(question, full_response)
+        if use_history:
+            svc.append_exchange(question, full_response)
 
     return Response(
         stream_with_context(generate()),

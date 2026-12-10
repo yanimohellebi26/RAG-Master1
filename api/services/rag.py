@@ -47,6 +47,13 @@ class RAGService:
     # -- Lazy accessors -----------------------------------------------------
 
     @property
+    def is_configured(self) -> bool:
+        """True if the vectorstore and the LLM can be used (key set or injected)."""
+        return bool(OPENAI_API_KEY) or (
+            self._vectorstore is not None and self._llm is not None
+        )
+
+    @property
     def vectorstore(self) -> Chroma:
         if self._vectorstore is None:
             if not OPENAI_API_KEY:

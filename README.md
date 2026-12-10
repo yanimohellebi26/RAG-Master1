@@ -262,6 +262,46 @@ mcp:
 | `FLASK_ENV` | Environnement | Non | development |
 | `RAG_COURSES_DIR` | Dossier des documents à indexer | Non | `courses_dir` de `config.yaml` (`./Master1`) |
 | `RAG_CHROMA_DIR` | Dossier de la base ChromaDB | Non | `chroma_dir` de `config.yaml` (`./chroma_db`) |
+| `DEMO_MODE` | Mode démo public (voir « Démo et déploiement ») | Non | désactivé |
+| `DEMO_DAILY_QUOTA` | Questions par adresse IP et par jour en mode démo | Non | 20 |
+| `CORS_ORIGIN` | Origine autorisée si le frontend est servi ailleurs | Non | - |
+| `VITE_API_BASE` | URL de l'API, au build du frontend hébergé à part | Non | `/api` |
+
+## Démo et déploiement
+
+Le `Dockerfile` produit une image autonome : interface React compilée servie par Flask
+(gunicorn), corpus d'exemple indexé au premier démarrage, `DEMO_MODE=1`. Seule
+`OPENAI_API_KEY` est à fournir, comme secret, à l'exécution.
+
+```bash
+OPENAI_API_KEY=sk-... docker compose up --build   # http://localhost:7860
+docker compose down
+```
+
+Sans clé, l'interface s'affiche mais `/api/chat` renvoie 503 (« Serveur non configuré »).
+
+En mode démo :
+
+- seuls le chat, la configuration et la lecture des résultats d'évaluation répondent ;
+  Gmail, Google Drive, Notion, YouTube, Copilot, MCP et le lancement d'une évaluation
+  renvoient 403 ; une demande de vidéo dans le chat est traitée comme une question
+  ordinaire (pas de recherche YouTube côté serveur) ;
+- chaque adresse IP a un quota de questions par jour (`DEMO_DAILY_QUOTA`) ; au-delà,
+  `/api/chat` renvoie 429 avec un message lisible dans l'interface ;
+- une question coûte au plus deux appels au LLM (reformulation et réponse) : re-ranking
+  et compression désactivés, 10 sources au maximum ;
+- l'historique de conversation n'est pas partagé entre visiteurs.
+
+Hébergement :
+
+- **Hugging Face Spaces** (SDK Docker) ou **Render** (service web Docker) : pousser le
+  dépôt, déclarer `OPENAI_API_KEY` en secret. L'image écoute sur `$PORT` (7860 par défaut).
+  Sur Hugging Face, le `README.md` du Space doit commencer par l'en-tête YAML
+  `sdk: docker` et `app_port: 7860`.
+- **Frontend sur Vercel** (optionnel, si l'API est hébergée à part) : répertoire racine
+  `frontend/`, variable de build `VITE_API_BASE=https://<api>/api` ; côté API,
+  `CORS_ORIGIN=https://<frontend>.vercel.app`. `frontend/vercel.json` renvoie les routes
+  de l'application vers `index.html`.
 
 ## Depannage
 

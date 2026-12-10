@@ -1,0 +1,11 @@
+# Lancer la demo en local : OPENAI_API_KEY=sk-... docker compose up --build
+# puis ouvrir http://localhost:7860 ; arreter avec docker compose down.
+services:
+  rag-master1:
+    build: .
+    image: rag-master1-demo
+    ports:
+      - "7860:7860"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEMO_DAILY_QUOTA: ${DEMO_DAILY_QUOTA:-20}

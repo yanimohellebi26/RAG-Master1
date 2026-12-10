@@ -1,0 +1,29 @@
+# Secrets et donnees personnelles
+.env
+.env.*
+!.env.example
+credentials/
+data/gmail_categories.json
+
+# Environnements, caches, builds
+.git
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.vite
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Bases vectorielles locales et corpus prive
+chroma_db*
+Master1
+
+# Outils et plans locaux
+.claude
+.planning
+PLAN_PORTFOLIO.md

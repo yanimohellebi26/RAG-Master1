@@ -7,7 +7,9 @@
  * - Adding auth headers later is trivial
  */
 
-const BASE = '/api'
+// '/api' (meme origine, ou proxy Vite en dev) par defaut ; une URL absolue
+// (ex. https://mon-backend.onrender.com/api) si le frontend est heberge a part.
+const BASE = import.meta.env.VITE_API_BASE || '/api'
 
 /** Generic JSON POST. */
 async function post(endpoint, body) {

@@ -10,73 +10,15 @@ Ce test valide la chaine complete (chargement, decoupage, indexation, recherche
 hybride, reformulation, streaming SSE) sans cle API. La qualite des reponses du
 vrai modele se mesure avec l'evaluation (python -m scripts.evaluate), qui
 necessite OPENAI_API_KEY.
+
+Les fixtures example_documents / example_chunks / example_store et
+l'embedding HashingEmbeddings sont definis dans conftest.py.
 """
 
-import hashlib
 import json
-import math
-import os
-from pathlib import Path
 
 import pytest
-from langchain_community.vectorstores import Chroma
-from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-EXAMPLE_CORPUS = PROJECT_ROOT / "examples" / "corpus"
-
-
-class HashingEmbeddings(Embeddings):
-    """Embedding lexical deterministe : sac de mots projete par hachage, normalise."""
-
-    def __init__(self, dim: int = 512) -> None:
-        self.dim = dim
-
-    def _embed(self, text: str) -> list[float]:
-        from core.retrieval import _tokenize
-
-        vec = [0.0] * self.dim
-        for token in _tokenize(text):
-            idx = int(hashlib.md5(token.encode("utf-8")).hexdigest(), 16) % self.dim
-            vec[idx] += 1.0
-        norm = math.sqrt(sum(v * v for v in vec)) or 1.0
-        return [v / norm for v in vec]
-
-    def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return [self._embed(t) for t in texts]
-
-    def embed_query(self, text: str) -> list[float]:
-        return self._embed(text)
-
-
-@pytest.fixture
-def example_documents(monkeypatch):
-    """Charge le corpus d'exemple avec le chargeur de l'indexeur."""
-    import core.indexer as indexer
-
-    monkeypatch.setattr(indexer, "COURSES_DIR", EXAMPLE_CORPUS)
-    docs, processed, current = indexer.load_all_documents()
-    return docs, processed, current
-
-
-@pytest.fixture
-def example_chunks(example_documents):
-    docs, _, _ = example_documents
-    splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=100)
-    return splitter.split_documents(docs)
-
-
-@pytest.fixture
-def example_store(tmp_path, example_chunks):
-    return Chroma.from_documents(
-        example_chunks,
-        HashingEmbeddings(),
-        persist_directory=str(tmp_path / "chroma"),
-    )
 
 
 def test_example_corpus_is_loaded_with_metadata(example_documents):
