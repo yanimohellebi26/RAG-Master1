@@ -148,10 +148,11 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé OpenAI, la suite tourne entièrement hors ligne : 12 tests passent
-(BM25, utilitaires d'indexation, métriques de recherche, et un test de bout en bout
+Sans clé OpenAI, la suite tourne entièrement hors ligne : 24 tests passent
+(BM25, utilitaires d'indexation, métriques de recherche, un test de bout en bout
 corpus d'exemple → ChromaDB → `POST /api/chat` avec un embedding lexical et un
-modèle de chat factices, voir `tests/test_offline_pipeline.py`). Les 13 tests qui
+modèle de chat factices, voir `tests/test_offline_pipeline.py`, et les restrictions
+du mode démo, voir `tests/test_demo_mode.py`). Les 13 tests qui
 appellent l'API OpenAI sont sautés ; ils s'exécutent si `OPENAI_API_KEY` est défini.
 
 ```bash
