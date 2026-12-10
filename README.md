@@ -141,14 +141,18 @@ web_app.py             # Serveur Flask
 ## Tests
 
 ```bash
-# Tous les tests
-pytest
+python -m pytest -q
+```
 
-# Tests avec couverture
-pytest --cov=core --cov=evaluation --cov=tools
+Sans clé OpenAI, la suite tourne entièrement hors ligne : 12 tests passent
+(BM25, utilitaires d'indexation, métriques de recherche, et un test de bout en bout
+corpus d'exemple → ChromaDB → `POST /api/chat` avec un embedding lexical et un
+modèle de chat factices, voir `tests/test_offline_pipeline.py`). Les 13 tests qui
+appellent l'API OpenAI sont sautés ; ils s'exécutent si `OPENAI_API_KEY` est défini.
 
-# Tests specifiques
-pytest tests/test_rag.py::TestRetrieval -v
+```bash
+# Un groupe de tests précis
+python -m pytest tests/test_rag.py::TestRetrieval -v
 ```
 
 ## Evaluation

@@ -79,10 +79,18 @@ def compute_file_hash(filepath: str) -> str:
 
 
 def should_exclude_path(filepath: str, base_dir: Path) -> bool:
-    """Check if a file path matches any excluded pattern."""
+    """Check if a file path matches any excluded pattern.
+
+    Patterns are tested against the relative path and against each of its
+    components, so directory patterns (``.git``, ``venv``...) exclude every
+    file they contain.
+    """
     rel_path = os.path.relpath(filepath, base_dir)
+    parts = Path(rel_path).parts
     for pattern in EXCLUDED_PATTERNS:
-        if fnmatch.fnmatch(rel_path, pattern) or fnmatch.fnmatch(os.path.basename(filepath), pattern):
+        if fnmatch.fnmatch(rel_path, pattern) or any(
+            fnmatch.fnmatch(part, pattern) for part in parts
+        ):
             return True
     return False
 
