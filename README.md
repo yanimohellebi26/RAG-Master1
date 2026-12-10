@@ -299,4 +299,5 @@ Ce dépôt est la version avec interface web et évaluation chiffrée.
 
 ## Licence
 
-MIT License -- Voir [LICENSE](LICENSE) pour details
+Code sous licence MIT, voir [LICENSE](LICENSE). Le dépôt ne contient aucun support de
+cours : les fiches de `examples/corpus/` ont été rédigées pour la démonstration.
