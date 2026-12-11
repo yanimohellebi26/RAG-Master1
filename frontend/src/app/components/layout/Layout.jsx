@@ -10,6 +10,7 @@ import { Outlet, NavLink } from 'react-router-dom'
 import Sidebar from '../ui/Sidebar'
 import { useApp } from '../../../contexts/AppContext'
 import { useChat } from '../../../contexts/ChatContext'
+import { DEMO_OFFLINE, REPO_URL } from '../../../demo/flags'
 
 /* ---------- Inline SVG icon components ---------- */
 
@@ -207,18 +208,22 @@ export default function Layout() {
               <IconChart />
               Evaluation
             </NavLink>
-            <NavLink to="/youtube" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <IconPlay />
-              YouTube
-            </NavLink>
-            <NavLink to="/gdrive" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <IconCloud />
-              Drive
-            </NavLink>
-            <NavLink to="/gmail" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <IconEnvelope />
-              Gmail
-            </NavLink>
+            {!DEMO_OFFLINE && (
+              <>
+                <NavLink to="/youtube" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                  <IconPlay />
+                  YouTube
+                </NavLink>
+                <NavLink to="/gdrive" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                  <IconCloud />
+                  Drive
+                </NavLink>
+                <NavLink to="/gmail" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                  <IconEnvelope />
+                  Gmail
+                </NavLink>
+              </>
+            )}
           </nav>
           <h1 className="topbar-title">
             RAG — Master 1
@@ -229,6 +234,15 @@ export default function Layout() {
             </button>
           </div>
         </header>
+
+        {DEMO_OFFLINE && (
+          <div className="demo-banner" role="note">
+            <strong>Démo hors ligne</strong> — recherche BM25 dans votre navigateur sur un
+            corpus d'exemple de trois fiches ; réponses extractives, sans modèle de langage
+            ni clé API. Version complète (GPT-4o-mini, recherche hybride, Copilot, MCP) :{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">code source et installation</a>.
+          </div>
+        )}
 
         {/* Page content rendered by React Router */}
         <Outlet />

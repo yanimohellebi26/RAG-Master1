@@ -185,8 +185,8 @@ TOOL_LABELS: dict[str, str] = {
     "concepts": "Concepts",
     "flashcards": "Flashcards",
     "mindmap": "Mind Map",
-    "video": "\ud83c\udfa5 Vid\u00e9o",
-    "notion": "\ud83d\udcdd Notion",
+    "video": "\U0001f3a5 Vid\u00e9o",
+    "notion": "\U0001f4dd Notion",
 }
 
 # ---------------------------------------------------------------------------

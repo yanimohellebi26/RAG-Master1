@@ -1,0 +1,37 @@
+{
+ "subjects": [
+  "Algorithmique",
+  "Intelligence Artificielle",
+  "Logique & Prolog"
+ ],
+ "copilot_available": false,
+ "copilot_ready": false,
+ "copilot_models": [],
+ "tool_labels": {
+  "quiz": "Quiz",
+  "table": "Tableau",
+  "chart": "Graphique",
+  "concepts": "Concepts",
+  "flashcards": "Flashcards",
+  "mindmap": "Mind Map",
+  "video": "🎥 Vidéo",
+  "notion": "📝 Notion"
+ },
+ "demo": {
+  "mode": "offline",
+  "files": [
+   "cours_apprentissage.txt",
+   "cours_prolog.txt",
+   "cours_tris.txt"
+  ],
+  "num_chunks": 12,
+  "suggestions": [
+   "Quelle est la complexité du tri fusion ?",
+   "Pourquoi le tri rapide n'est-il pas stable ?",
+   "Expliquer l'unification en Prolog",
+   "Que fait la coupure (cut) en Prolog ?",
+   "Différence entre apprentissage supervisé et non supervisé",
+   "Comment limiter le surapprentissage ?"
+  ]
+ }
+}

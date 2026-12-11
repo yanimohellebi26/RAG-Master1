@@ -7,6 +7,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { fetchLatestEval, fetchEvalHistory, runEvaluation } from '../services/api'
+import { DEMO_OFFLINE } from '../demo/flags'
 import '../app/components/ui/EvaluationModal.css'
 
 export default function EvaluationPage() {
@@ -56,10 +57,21 @@ export default function EvaluationPage() {
     <div className="eval-page" style={{ padding: '2rem', overflowY: 'auto', flex: 1 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <h2 className="gradient-text" style={{ fontSize: '1.5rem' }}>Evaluation du systeme RAG</h2>
-        <button className="btn btn-primary" onClick={handleRun} disabled={loading}>
-          {loading ? 'Evaluation en cours...' : 'Lancer l\'evaluation'}
-        </button>
+        {!DEMO_OFFLINE && (
+          <button className="btn btn-primary" onClick={handleRun} disabled={loading}>
+            {loading ? 'Evaluation en cours...' : 'Lancer l\'evaluation'}
+          </button>
+        )}
       </div>
+
+      {DEMO_OFFLINE && results && (
+        <p style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          Résultats enregistrés le {results.timestamp?.slice(0, 10)} ({results.total_questions} questions ;
+          génération et jugement par gpt-4o-mini) sur les cours du Master 1, qui ne sont pas inclus
+          dans le dépôt. La démo affiche ce fichier tel quel et ne peut pas relancer l'évaluation
+          (<code>python -m scripts.evaluate</code>, clé API requise).
+        </p>
+      )}
 
       {loading && (
         <div className="loading-state" style={{ textAlign: 'center', padding: '3rem' }}>

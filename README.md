@@ -135,7 +135,8 @@ mcp/                   # Serveurs MCP
 └── discovery.py       # Decouverte automatique
 tests/                 # Tests unitaires et integration
 frontend/              # Interface React (Vite)
-scripts/               # Scripts utilitaires (index, evaluate, verify)
+├── src/demo/          # Démo hors ligne : BM25 dans le navigateur, données exportées
+scripts/               # Scripts utilitaires (index, evaluate, verify, export_demo)
 examples/corpus/       # Corpus d'exemple (3 fiches rédigées pour la démo)
 docs/                  # Documentation du projet
 config.yaml            # Configuration indexation & MCP
@@ -148,16 +149,20 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé OpenAI, la suite tourne entièrement hors ligne : 24 tests passent
+Sans clé OpenAI, la suite tourne entièrement hors ligne : 28 tests passent
 (BM25, utilitaires d'indexation, métriques de recherche, un test de bout en bout
 corpus d'exemple → ChromaDB → `POST /api/chat` avec un embedding lexical et un
-modèle de chat factices, voir `tests/test_offline_pipeline.py`, et les restrictions
-du mode démo, voir `tests/test_demo_mode.py`). Les 13 tests qui
+modèle de chat factices, voir `tests/test_offline_pipeline.py`, les restrictions
+du mode démo, voir `tests/test_demo_mode.py`, et la fraîcheur des données de la démo
+hors ligne, voir `tests/test_demo_export.py`). Les 13 tests qui
 appellent l'API OpenAI sont sautés ; ils s'exécutent si `OPENAI_API_KEY` est défini.
 
 ```bash
 # Un groupe de tests précis
 python -m pytest tests/test_rag.py::TestRetrieval -v
+
+# Frontend : portage JavaScript de BM25 de la démo hors ligne (13 tests, node --test)
+cd frontend && npm test
 ```
 
 ## Évaluation
@@ -267,8 +272,38 @@ mcp:
 | `DEMO_DAILY_QUOTA` | Questions par adresse IP et par jour en mode démo | Non | 20 |
 | `CORS_ORIGIN` | Origine autorisée si le frontend est servi ailleurs | Non | - |
 | `VITE_API_BASE` | URL de l'API, au build du frontend hébergé à part | Non | `/api` |
+| `VITE_DEMO_OFFLINE` | `1` : build de la démo statique hors ligne (`npm run build:demo`) | Non | désactivé |
 
 ## Démo et déploiement
+
+### Démo en ligne (hors ligne, sans clé)
+
+La démo publique est un site statique (Vercel) : l'interface React fonctionne sans
+serveur ni clé API, sur le corpus d'exemple. Ce qu'elle fait réellement :
+
+- **Recherche** : la composante BM25 de la recherche hybride, exécutée dans le navigateur.
+  `python -m scripts.export_demo` charge et découpe le corpus d'exemple avec le chargeur
+  de l'indexeur (passages de 600 caractères), construit l'index avec
+  `core.retrieval.BM25Index` et l'écrit dans `frontend/src/demo/data/` ; le navigateur
+  ne fait que tokeniser la question et calculer les scores (`frontend/src/demo/bm25.js`).
+  Les accents sont retirés des deux côtés, le corpus d'exemple étant écrit sans accents.
+  `npm test` vérifie que les classements sont identiques à ceux de Python.
+- **Réponse** : extractive. Aucun modèle de langage n'est appelé : l'interface affiche
+  les trois passages les mieux classés, mots de la question surlignés, avec leurs scores.
+- **Page Évaluation** : les résultats enregistrés du 9 février 2026 (ci-dessus), en
+  lecture seule.
+- **Absent de la démo** : reformulation de la requête, recherche sémantique, re-ranking,
+  compression, génération par `gpt-4o-mini`, outils Copilot, YouTube, Drive, Gmail,
+  Notion. Ils demandent un serveur et une clé : voir l'installation ci-dessus ou l'image
+  Docker ci-dessous.
+
+```bash
+python -m scripts.export_demo           # après une modification du corpus d'exemple
+cd frontend && npm run build:demo       # build statique (VITE_DEMO_OFFLINE=1)
+npx vercel deploy --prod --yes          # depuis frontend/, vercel.json lance build:demo
+```
+
+### Version complète en Docker (avec clé)
 
 Le `Dockerfile` produit une image autonome : interface React compilée servie par Flask
 (gunicorn), corpus d'exemple indexé au premier démarrage, `DEMO_MODE=1`. Seule
@@ -299,10 +334,9 @@ Hébergement :
   dépôt, déclarer `OPENAI_API_KEY` en secret. L'image écoute sur `$PORT` (7860 par défaut).
   Sur Hugging Face, le `README.md` du Space doit commencer par l'en-tête YAML
   `sdk: docker` et `app_port: 7860`.
-- **Frontend sur Vercel** (optionnel, si l'API est hébergée à part) : répertoire racine
-  `frontend/`, variable de build `VITE_API_BASE=https://<api>/api` ; côté API,
-  `CORS_ORIGIN=https://<frontend>.vercel.app`. `frontend/vercel.json` renvoie les routes
-  de l'application vers `index.html`.
+- **Frontend hébergé à part** (optionnel, si l'API est hébergée ailleurs) : build
+  `npm run build` (et non `build:demo`, que `frontend/vercel.json` impose sur Vercel)
+  avec `VITE_API_BASE=https://<api>/api` ; côté API, `CORS_ORIGIN=https://<frontend>`.
 
 ## Depannage
 

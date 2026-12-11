@@ -3,6 +3,8 @@ import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import hljs from 'highlight.js'
 import { useChat } from '../../../contexts/ChatContext'
+import { useApp } from '../../../contexts/AppContext'
+import { DEMO_OFFLINE } from '../../../demo/flags'
 import IndexVideoButton from '../ui/IndexVideoButton'
 import SaveToNotionButton from '../ui/SaveToNotionButton'
 import './ChatArea.css'
@@ -258,6 +260,7 @@ function IconSend({ size = 18, className = '' }) {
 
 export default function ChatArea({ onOpenCopilot }) {
   const { messages, sendMessage, isStreaming } = useChat()
+  const { config } = useApp()
   const [input, setInput] = useState('')
   const messagesEndRef = useRef(null)
   const textareaRef = useRef(null)
@@ -291,7 +294,7 @@ export default function ChatArea({ onOpenCopilot }) {
     }
   }
 
-  const suggestions = [
+  const suggestions = config?.demo?.suggestions || [
     "Quelle est la complexité du tri fusion ?",
     "Expliquer l'unification en Prolog",
     "Qu'est-ce que le pattern MVC ?",
@@ -308,7 +311,9 @@ export default function ChatArea({ onOpenCopilot }) {
             </div>
             <h2 className="welcome-title gradient-text">Assistant RAG — Master 1</h2>
             <p className="welcome-subtitle">
-              Posez vos questions sur vos cours : Algo, IA, Logique, Systèmes Distribués...
+              {config?.demo
+                ? "Posez une question sur les fiches d'exemple : algorithmes de tri, apprentissage automatique, Prolog."
+                : 'Posez vos questions sur vos cours : Algo, IA, Logique, Systèmes Distribués...'}
             </p>
             <div className="welcome-suggestions">
               {suggestions.map((suggestion, idx) => (
@@ -449,7 +454,7 @@ export default function ChatArea({ onOpenCopilot }) {
         )}
       </div>
 
-      {messages.length > 0 && messages[messages.length - 1].role === 'assistant' && (
+      {!DEMO_OFFLINE && messages.length > 0 && messages[messages.length - 1].role === 'assistant' && (
         <div className="copilot-actions">
           <button className="btn btn-secondary btn-sm" onClick={onOpenCopilot}>
             Outils Copilot

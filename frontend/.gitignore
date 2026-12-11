@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Liaison locale au projet Vercel (npx vercel link)
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -52,7 +52,11 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+      # Portage JS de BM25 (demo hors ligne) : memes classements que core.retrieval.
+      - run: npm test
       - run: npm run build
+      # Build de la demo statique deployee sur Vercel (VITE_DEMO_OFFLINE=1).
+      - run: npm run build:demo
 
   secrets:
     name: Secrets (gitleaks)
