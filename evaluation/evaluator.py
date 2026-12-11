@@ -17,8 +17,6 @@ from typing import Any
 from dataclasses import dataclass, field, asdict
 
 import numpy as np
-
-logger = logging.getLogger(__name__)
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import Chroma
 from langchain_core.prompts import ChatPromptTemplate
@@ -33,7 +31,6 @@ from core.constants import (
     META_FILENAME,
     DEFAULT_MATIERE,
     DEFAULT_DOC_TYPE,
-    DEFAULT_NB_SOURCES,
     FETCH_K_MULTIPLIER,
     SEARCH_TYPE_MMR,
     SYSTEM_PROMPT,
@@ -51,6 +48,8 @@ from core.constants import (
     EVAL_MAX_ANSWER_JUDGE,
     EVAL_MAX_EMBED_LENGTH,
 )
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Evaluation dataset -- ground-truth Q&A pairs per subject

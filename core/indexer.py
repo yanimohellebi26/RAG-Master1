@@ -16,8 +16,6 @@ import fnmatch
 from pathlib import Path
 from collections import Counter
 
-logger = logging.getLogger(__name__)
-
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
@@ -25,7 +23,6 @@ from langchain_community.vectorstores import Chroma
 
 from core.config import (
     OPENAI_API_KEY,
-    CONFIG,
     COURSES_DIR,
     CHROMA_DIR,
     CHUNK_SIZE,
@@ -58,7 +55,7 @@ from core.constants import (
     FILE_HASH_CHUNK_SIZE,
 )
 
-# Filename keywords -> document type classification (from constants)
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -79,10 +76,18 @@ def compute_file_hash(filepath: str) -> str:
 
 
 def should_exclude_path(filepath: str, base_dir: Path) -> bool:
-    """Check if a file path matches any excluded pattern."""
+    """Check if a file path matches any excluded pattern.
+
+    Patterns are tested against the relative path and against each of its
+    components, so directory patterns (``.git``, ``venv``...) exclude every
+    file they contain.
+    """
     rel_path = os.path.relpath(filepath, base_dir)
+    parts = Path(rel_path).parts
     for pattern in EXCLUDED_PATTERNS:
-        if fnmatch.fnmatch(rel_path, pattern) or fnmatch.fnmatch(os.path.basename(filepath), pattern):
+        if fnmatch.fnmatch(rel_path, pattern) or any(
+            fnmatch.fnmatch(part, pattern) for part in parts
+        ):
             return True
     return False
 
@@ -388,7 +393,7 @@ def main(incremental: bool = False, force_full: bool = False) -> None:
 
     mode_str = "incrementale" if incremental else "complete"
     print(f"\nIndexation {mode_str} terminee dans {CHROMA_DIR}/")
-    print("   streamlit run app.py")
+    print("   Lancer l'application : python web_app.py")
 
 
 # ---------------------------------------------------------------------------

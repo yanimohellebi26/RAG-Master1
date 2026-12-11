@@ -1,0 +1,29 @@
+Intelligence Artificielle - Fiche de synthese : apprentissage automatique
+(Texte d'exemple redige pour la demonstration du projet, sans lien avec un support de cours officiel.)
+
+Apprentissage supervise
+L'apprentissage supervise utilise des donnees etiquetees : chaque exemple d'entrainement associe
+une entree a la sortie attendue. Le modele apprend une fonction qui predit la sortie a partir de
+l'entree. On distingue la classification (sortie discrete, par exemple spam ou non spam) et la
+regression (sortie continue, par exemple le prix d'un logement).
+
+Apprentissage non supervise
+L'apprentissage non supervise travaille sur des donnees sans etiquette. Il cherche une structure
+dans les donnees : regroupement (clustering, par exemple k-means), reduction de dimension (ACP),
+detection d'anomalies.
+
+Surapprentissage
+Un modele surapprend lorsqu'il memorise les donnees d'entrainement au lieu de generaliser : son
+erreur est faible sur l'entrainement mais elevee sur des donnees nouvelles. Pour le limiter on
+utilise un jeu de validation, la validation croisee, la regularisation (L1, L2), l'arret precoce
+ou davantage de donnees.
+
+Evaluation d'un classifieur
+La precision mesure la part de predictions positives qui sont correctes. Le rappel mesure la part
+d'exemples positifs retrouves par le modele. Le score F1 est la moyenne harmonique de la precision
+et du rappel. La matrice de confusion croise classes reelles et classes predites.
+
+Algorithme des k plus proches voisins (k-NN)
+Pour classer un nouvel exemple, k-NN cherche les k exemples d'entrainement les plus proches selon
+une distance (souvent euclidienne) et retient la classe majoritaire parmi eux. Il n'y a pas de
+phase d'entrainement a proprement parler, mais la prediction coute cher sur de grands jeux de donnees.

@@ -12,6 +12,7 @@ import secrets
 
 from flask import Flask
 
+from api.demo import init_demo_mode, is_demo_mode
 from api.services.rag import rag_service
 from api.blueprints.chat import chat_bp
 from api.blueprints.copilot import copilot_bp
@@ -55,6 +56,11 @@ def create_app() -> Flask:
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         return response
 
+    # -- Public demo restrictions (DEMO_MODE=1) -----------------------------
+    demo = is_demo_mode()
+    if demo:
+        init_demo_mode(app)
+
     # -- Initialise shared services -----------------------------------------
     rag_service.init_app(app)
 
@@ -69,8 +75,9 @@ def create_app() -> Flask:
     app.register_blueprint(gdrive_bp, url_prefix="/api")
     app.register_blueprint(gmail_bp, url_prefix="/api")
 
-    # -- Initialise MCP registry --------------------------------------------
-    _init_mcp(app)
+    # -- Initialise MCP registry (inutile en demo : endpoints MCP desactives) --
+    if not demo:
+        _init_mcp(app)
 
     # -- SPA catch-all routes -----------------------------------------------
     _register_spa_routes(app, dist_dir)

@@ -10,14 +10,14 @@ Tests couverts:
 
 import os
 import pytest
-from pathlib import Path
 
 from langchain_core.documents import Document
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-# Skip all tests if no API key
-pytestmark = pytest.mark.skipif(
+# Only the tests that call the OpenAI API are skipped without a key;
+# the pure-Python ones (BM25, metrics, indexer utils) always run.
+requires_openai = pytest.mark.skipif(
     not OPENAI_API_KEY,
     reason="OPENAI_API_KEY not found in environment",
 )
@@ -27,6 +27,7 @@ pytestmark = pytest.mark.skipif(
 # Unit Tests - Indexation
 # ---------------------------------------------------------------------------
 
+@requires_openai
 class TestIndexation:
     """Tests for document indexation."""
 
@@ -62,6 +63,7 @@ class TestIndexation:
 # Unit Tests - Retrieval
 # ---------------------------------------------------------------------------
 
+@requires_openai
 class TestRetrieval:
     """Tests for document retrieval."""
 
@@ -94,6 +96,7 @@ class TestRetrieval:
 class TestRAGImprovements:
     """Tests for RAG improvement components."""
 
+    @requires_openai
     def test_query_rewrite(self, llm):
         from core.retrieval import rewrite_query
 
@@ -110,6 +113,7 @@ class TestRAGImprovements:
         assert len(results) > 0
         assert results[0][1] > 0
 
+    @requires_openai
     def test_hybrid_search(self, vectorstore, sample_documents):
         from core.retrieval import BM25Index, hybrid_search
 
@@ -118,6 +122,7 @@ class TestRAGImprovements:
         assert len(results) > 0
         assert all(isinstance(doc, Document) for doc in results)
 
+    @requires_openai
     def test_compress_documents(self, llm, sample_documents):
         from core.retrieval import compress_documents
 
@@ -135,6 +140,7 @@ class TestRAGImprovements:
 # Integration Tests - Full RAG Pipeline
 # ---------------------------------------------------------------------------
 
+@requires_openai
 class TestFullPipeline:
     """Integration tests for the complete RAG pipeline."""
 
@@ -190,6 +196,7 @@ class TestFullPipeline:
 class TestEvaluation:
     """Tests for the evaluation system."""
 
+    @requires_openai
     def test_evaluation_metrics_computation(self, llm, embeddings):
         from evaluation.evaluator import evaluate_answer
 
@@ -220,6 +227,7 @@ class TestEvaluation:
         assert 0 <= metrics.subject_match_ratio <= 1
         assert 0 <= metrics.keyword_hit_ratio <= 1
 
+    @requires_openai
     @pytest.mark.slow
     def test_full_evaluation_run(self, vectorstore, llm):
         from evaluation.evaluator import run_evaluation, EVAL_DATASET
@@ -252,7 +260,7 @@ class TestIndexerUtils:
         test_file.write_text("Hello World")
 
         hash1 = compute_file_hash(str(test_file))
-        assert len(hash1) == 32
+        assert len(hash1) == 64  # SHA-256 hex digest
 
         hash2 = compute_file_hash(str(test_file))
         assert hash1 == hash2
@@ -267,7 +275,10 @@ class TestIndexerUtils:
         base = tmp_path
         assert should_exclude_path(str(base / "__pycache__" / "file.pyc"), base)
         assert should_exclude_path(str(base / ".git" / "config"), base)
+        assert should_exclude_path(str(base / "Algo" / "node_modules" / "notes.txt"), base)
+        assert should_exclude_path(str(base / "IA" / "venv" / "lib" / "data.csv"), base)
         assert not should_exclude_path(str(base / "docs" / "file.pdf"), base)
+        assert not should_exclude_path(str(base / "Algo" / "cours_venv_intro.pdf"), base)
 
 
 # ---------------------------------------------------------------------------

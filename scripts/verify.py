@@ -65,7 +65,8 @@ except Exception as e:
 # 4. Verifier tools/
 print("\n[4/6] Module tools/...")
 try:
-    from tools.copilot import copilot_generate, is_copilot_ready, TOOL_LABELS
+    from core.constants import TOOL_LABELS
+    from tools.copilot import copilot_generate, is_copilot_ready
     print(f"   tools.copilot OK ({len(TOOL_LABELS)} outils)")
     print(f"   Copilot SDK: {'disponible' if is_copilot_ready() else 'non installe'}")
 except Exception as e:
@@ -80,9 +81,9 @@ try:
     from api.blueprints.copilot import copilot_bp
     from api.blueprints.evaluation import eval_bp
     from api.blueprints.config import config_bp
-    print(f"   api.create_app OK")
-    print(f"   api.services.rag OK")
-    print(f"   4 blueprints registered OK")
+    print("   api.create_app OK")
+    print("   api.services.rag OK")
+    print("   4 blueprints registered OK")
 except Exception as e:
     errors.append(f"Erreur api/: {e}")
 

@@ -195,7 +195,6 @@ class YouTubeService:
         Generator that yields SSE-style dicts for streaming analysis.
         Yields: {"type": "transcript", ...}, {"type": "token", ...}, {"type": "done"}
         """
-        import json
         from api.services.rag import rag_service
 
         transcript = self.get_transcript(video_url)

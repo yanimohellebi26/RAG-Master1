@@ -7,11 +7,28 @@
  * - Adding auth headers later is trivial
  */
 
-const BASE = '/api'
+import { DEMO_OFFLINE } from '../demo/flags'
+
+// '/api' (meme origine, ou proxy Vite en dev) par defaut ; une URL absolue
+// (ex. https://mon-backend.onrender.com/api) si le frontend est heberge a part.
+const BASE = import.meta.env.VITE_API_BASE || '/api'
+
+/**
+ * fetch() vers l'API. Dans la demo hors ligne (VITE_DEMO_OFFLINE=1), la
+ * requete est servie dans le navigateur par src/demo/offline.js, charge a la
+ * demande : il n'est pas inclus dans le build normal.
+ */
+async function apiFetch(endpoint, init) {
+  if (DEMO_OFFLINE) {
+    const { handleRequest } = await import('../demo/offline.js')
+    return handleRequest(endpoint, init)
+  }
+  return fetch(`${BASE}${endpoint}`, init)
+}
 
 /** Generic JSON POST. */
 async function post(endpoint, body) {
-  const res = await fetch(`${BASE}${endpoint}`, {
+  const res = await apiFetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -25,7 +42,7 @@ async function post(endpoint, body) {
 
 /** Generic JSON GET. */
 async function get(endpoint) {
-  const res = await fetch(`${BASE}${endpoint}`)
+  const res = await apiFetch(endpoint)
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: res.statusText }))
     throw new Error(err.error || res.statusText)
@@ -50,7 +67,7 @@ export function fetchConfig() {
  * The caller is responsible for reading the stream.
  */
 export async function sendChatMessage(payload) {
-  const res = await fetch(`${BASE}/chat`, {
+  const res = await apiFetch('/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -121,7 +138,7 @@ export function fetchYouTubeHistory(subject) {
 }
 
 export async function deleteYouTubeVideo(videoId) {
-  const res = await fetch(`${BASE}/youtube/history/${encodeURIComponent(videoId)}`, {
+  const res = await apiFetch(`/youtube/history/${encodeURIComponent(videoId)}`, {
     method: 'DELETE',
   })
   if (!res.ok) {
@@ -136,7 +153,7 @@ export async function deleteYouTubeVideo(videoId) {
  * Returns a ReadableStream reader for the caller to consume.
  */
 export async function analyzeYouTubeStream(payload) {
-  const res = await fetch(`${BASE}/youtube/analyze/stream`, {
+  const res = await apiFetch('/youtube/analyze/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -253,7 +270,7 @@ export async function sendGmailEmail(payload) {
     for (const file of payload.attachments) {
       formData.append('attachments', file)
     }
-    const res = await fetch(`${BASE}/gmail/send`, {
+    const res = await apiFetch('/gmail/send', {
       method: 'POST',
       body: formData,
     })
@@ -279,7 +296,7 @@ export function categorizeGmailEmail(uid, category) {
 }
 
 export async function uncategorizeGmailEmail(uid) {
-  const res = await fetch(`${BASE}/gmail/categorize/${encodeURIComponent(uid)}`, {
+  const res = await apiFetch(`/gmail/categorize/${encodeURIComponent(uid)}`, {
     method: 'DELETE',
   })
   if (!res.ok) {

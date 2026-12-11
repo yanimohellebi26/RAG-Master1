@@ -16,7 +16,6 @@ from core.constants import (
     COPILOT_SESSION_TIMEOUT,
     COPILOT_DEFAULT_MODEL,
     COPILOT_AVAILABLE_MODELS,
-    TOOL_LABELS,
 )
 
 # ---------------------------------------------------------------------------

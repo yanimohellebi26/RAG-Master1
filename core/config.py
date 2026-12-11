@@ -56,8 +56,10 @@ CONFIG: dict = load_config()
 # Derived paths and values (used across modules)
 # ---------------------------------------------------------------------------
 
-COURSES_DIR: Path = PROJECT_ROOT / CONFIG["courses_dir"]
-CHROMA_DIR: Path = PROJECT_ROOT / CONFIG["chroma_dir"]
+# Les variables d'environnement RAG_COURSES_DIR / RAG_CHROMA_DIR priment sur
+# config.yaml (ex. RAG_COURSES_DIR=examples/corpus pour le corpus d'exemple).
+COURSES_DIR: Path = PROJECT_ROOT / os.getenv("RAG_COURSES_DIR", CONFIG["courses_dir"])
+CHROMA_DIR: Path = PROJECT_ROOT / os.getenv("RAG_CHROMA_DIR", CONFIG["chroma_dir"])
 EVAL_RESULTS_DIR: Path = PROJECT_ROOT / "eval_results"
 
 CHUNK_SIZE: int = CONFIG["chunk_size"]

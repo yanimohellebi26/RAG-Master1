@@ -1,0 +1,13 @@
+[
+ {
+  "filename": "eval_20260209_221942.json",
+  "timestamp": "2026-02-09T22:19:42",
+  "overall_score": 0.8419,
+  "avg_faithfulness": 0.9076923076923078,
+  "avg_relevance": 1.0,
+  "avg_completeness": 0.9538461538461539,
+  "avg_semantic_similarity": 0.7247759717184524,
+  "avg_keyword_coverage": 0.8533882783882784,
+  "total_questions": 13
+ }
+]

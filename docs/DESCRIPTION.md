@@ -20,8 +20,10 @@ Le systeme combine deux moteurs complementaires :
 
 1. **Indexation** -- Les documents du dossier `Master1/` (PDF, TXT, CSV) sont
    decoupes en chunks puis vectorises dans ChromaDB via `text-embedding-3-small`.
-2. **Recherche** -- A chaque question, les passages les plus pertinents sont
-   retrouves par recherche MMR (Maximal Marginal Relevance).
+2. **Recherche** -- La question est d'abord reformulee par le LLM, puis les
+   passages sont retrouves par recherche hybride : MMR (Maximal Marginal
+   Relevance) sur les embeddings et BM25 sur les mots, fusionnes par Reciprocal
+   Rank Fusion. Re-ranking et compression par LLM sont disponibles en option.
 3. **Generation** -- Le LLM produit une reponse structuree en francais, en
    s'appuyant uniquement sur le contexte recupere.
 4. **Outils visuels** -- L'etudiant peut, en un clic, generer du contenu
@@ -32,7 +34,8 @@ Le systeme combine deux moteurs complementaires :
 
 | Composant            | Role                                |
 |----------------------|-------------------------------------|
-| Streamlit            | Interface web                       |
+| React + Vite         | Interface web                       |
+| Flask                | API (streaming SSE des reponses)    |
 | LangChain            | Orchestration du pipeline RAG       |
 | ChromaDB             | Base vectorielle                    |
 | OpenAI               | Embeddings + LLM principal          |
@@ -41,6 +44,7 @@ Le systeme combine deux moteurs complementaires :
 ## Utilisation rapide
 
 ```bash
-python indexer.py        # indexer les cours
-streamlit run app.py     # lancer l'interface
+python -m scripts.index          # indexer les cours
+python web_app.py                # lancer l'API Flask
+cd frontend && npm run dev       # lancer l'interface React
 ```

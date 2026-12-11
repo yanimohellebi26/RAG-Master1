@@ -1,0 +1,29 @@
+Algorithmique - Fiche de synthese : algorithmes de tri
+(Texte d'exemple redige pour la demonstration du projet, sans lien avec un support de cours officiel.)
+
+Tri fusion (merge sort)
+Le tri fusion applique le principe "diviser pour regner". Le tableau est coupe en deux moities,
+chaque moitie est triee recursivement, puis les deux moities triees sont fusionnees en une seule
+sequence triee. La fusion parcourt les deux moities avec deux indices et recopie a chaque etape
+le plus petit des deux elements courants.
+Complexite en temps : O(n log n) dans le meilleur, le moyen et le pire cas, car l'arbre de
+recursion a une hauteur de log n et chaque niveau effectue un travail lineaire.
+Complexite en espace : O(n), a cause du tableau auxiliaire utilise pendant la fusion.
+Le tri fusion est stable : deux elements egaux gardent leur ordre relatif.
+
+Tri rapide (quicksort)
+Le tri rapide choisit un pivot, partitionne le tableau en deux zones (elements plus petits et
+elements plus grands que le pivot), puis trie recursivement chaque zone.
+Complexite moyenne : O(n log n). Pire cas : O(n^2), atteint lorsque le pivot est toujours le plus
+petit ou le plus grand element, par exemple sur un tableau deja trie avec un pivot pris en premiere
+position. Un pivot aleatoire ou la mediane de trois elements rend ce pire cas tres improbable.
+Le tri rapide trie en place (memoire O(log n) pour la pile de recursion) mais il n'est pas stable.
+
+Tri par insertion
+Le tri par insertion insere chaque element a sa place dans la partie deja triee du tableau.
+Complexite : O(n^2) dans le pire cas, O(n) si le tableau est deja trie. Il est efficace sur de
+petits tableaux et sert souvent de cas de base dans les implementations hybrides (Timsort).
+
+Borne inferieure
+Tout tri par comparaisons effectue Omega(n log n) comparaisons dans le pire cas : un arbre de
+decision binaire qui distingue les n! permutations possibles a une hauteur au moins log2(n!).

@@ -29,7 +29,7 @@ build/
 *.swo
 
 # ChromaDB (base vectorielle persistante)
-chroma_db/
+chroma_db*/
 
 # Autres
 .DS_Store
@@ -41,6 +41,12 @@ Master1/
 # Node.js
 frontend/node_modules/
 frontend/dist/
+
+# Cache Vite (pre-bundling des dependances)
+.vite/
+
+# Donnees personnelles generees a l'execution (apercus de mails)
+data/gmail_categories.json
 
 # Pytest
 .pytest_cache/

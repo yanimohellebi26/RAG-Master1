@@ -1,5 +1,6 @@
 import React from 'react'
 import { useApp } from '../../../contexts/AppContext'
+import { DEMO_OFFLINE } from '../../../demo/flags'
 import './Sidebar.css'
 
 export default function Sidebar({ open, onClose, onClearChat }) {
@@ -129,6 +130,13 @@ export default function Sidebar({ open, onClose, onClearChat }) {
             </svg>
             Pipeline RAG
           </h3>
+          {DEMO_OFFLINE ? (
+            <p className="text-xs" style={{ color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              Démo hors ligne : BM25 seul, dans le navigateur. Reformulation, recherche
+              sémantique, re-ranking et compression appellent l'API OpenAI et ne sont
+              disponibles qu'en installation locale.
+            </p>
+          ) : (
           <div className="toggle-group">
             <label className="toggle-row">
               <span className="toggle-label">Reformulation de requête</span>
@@ -163,9 +171,11 @@ export default function Sidebar({ open, onClose, onClearChat }) {
               />
             </label>
           </div>
+          )}
         </div>
 
-        {/* Copilot */}
+        {/* Copilot (indisponible dans la demo hors ligne) */}
+        {!DEMO_OFFLINE && (
         <div className="sidebar-section">
           <h3 className="section-title">
             {/* Bot / sparkle icon */}
@@ -213,6 +223,7 @@ export default function Sidebar({ open, onClose, onClearChat }) {
             </>
           )}
         </div>
+        )}
 
         {/* Actions */}
         <div className="sidebar-section">
@@ -243,7 +254,9 @@ export default function Sidebar({ open, onClose, onClearChat }) {
       </div>
 
       <div className="sidebar-footer">
-        <small>LangChain + ChromaDB + OpenAI</small>
+        <small>
+          {DEMO_OFFLINE ? 'Démo hors ligne · BM25 dans le navigateur' : 'LangChain + ChromaDB + OpenAI'}
+        </small>
       </div>
     </aside>
   )

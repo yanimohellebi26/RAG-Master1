@@ -34,7 +34,7 @@ export default function SaveToNotionButton({ messages, sources, subjects }) {
         if (!statusRes.connected && statusRes.has_token) {
           await connectNotion()
         }
-      } catch (err) {
+      } catch {
         // Continue anyway, save-synthesis will handle auth errors
       }
 

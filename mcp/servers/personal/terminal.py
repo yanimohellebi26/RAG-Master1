@@ -6,7 +6,6 @@ Controle du terminal local : executer des commandes, gerer l'environnement.
 
 from __future__ import annotations
 
-from typing import Any
 
 from mcp.base import BaseMCPServer, MCPToolDefinition
 

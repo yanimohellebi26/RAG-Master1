@@ -134,6 +134,22 @@
   margin: 0.5rem 0;
 }
 
+/* Passages cites (reponses extractives de la demo hors ligne) */
+.message-text blockquote p {
+  margin-bottom: 0.5rem;
+}
+
+.message-text blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.message-text mark {
+  background: rgba(232, 129, 58, 0.25);
+  color: var(--text-primary);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
 .message-text code {
   background: var(--surface-hover);
   padding: 0.2em 0.4em;

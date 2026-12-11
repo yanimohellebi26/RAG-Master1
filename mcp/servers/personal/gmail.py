@@ -7,7 +7,6 @@ Utilise le GmailService (IMAP/SMTP + App Password) en interne.
 
 from __future__ import annotations
 
-from typing import Any
 
 from mcp.base import BaseMCPServer, MCPToolDefinition
 
