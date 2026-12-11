@@ -1,0 +1,6 @@
+# Fichiers non envoyes a Vercel (le build distant refait npm ci et build:demo)
+.env*
+.vercel
+.vite
+node_modules
+dist
