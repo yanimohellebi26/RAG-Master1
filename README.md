@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml)
 
+**Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)** — version statique hors
+ligne : recherche BM25 dans le navigateur sur trois fiches d'exemple, réponses extractives,
+sans modèle de langage ni clé API (détails dans « [Démo et déploiement](#démo-et-déploiement) »).
+
 Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pour répondre aux questions sur les cours du **Master 1 Informatique** — Université de Bourgogne.
 
 ![Interface de chat : filtre par matière, nombre de sources et options du pipeline RAG](docs/screenshots/chat.png)
