@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pytest
 from dotenv import load_dotenv
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
@@ -19,8 +18,6 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
-
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE_CORPUS = PROJECT_ROOT / "examples" / "corpus"
@@ -80,7 +77,8 @@ def example_store(tmp_path, example_chunks):
 
 
 # ---------------------------------------------------------------------------
-# OpenAI fixtures (tests marked requires_openai)
+# Live fixtures (tests marked requires_llm): Gemini via Vertex AI or OpenAI,
+# whichever core.llm finds in the environment
 # ---------------------------------------------------------------------------
 
 
@@ -94,21 +92,18 @@ def temp_chroma_dir():
 
 @pytest.fixture
 def embeddings():
-    """Create embeddings instance for tests."""
-    return OpenAIEmbeddings(
-        model="text-embedding-3-small",
-        openai_api_key=OPENAI_API_KEY,
-    )
+    """Embeddings of the configured provider."""
+    from core.llm import get_embeddings
+
+    return get_embeddings()
 
 
 @pytest.fixture
 def llm():
-    """Create LLM instance for tests."""
-    return ChatOpenAI(
-        model="gpt-4o-mini",
-        temperature=0.1,
-        openai_api_key=OPENAI_API_KEY,
-    )
+    """Chat model of the configured provider."""
+    from core.llm import get_chat_model
+
+    return get_chat_model()
 
 
 @pytest.fixture

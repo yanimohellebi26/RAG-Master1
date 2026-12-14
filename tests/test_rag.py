@@ -8,18 +8,18 @@ Tests couverts:
 - Evaluation
 """
 
-import os
 import pytest
 
 from langchain_core.documents import Document
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+from core.llm import is_configured
 
-# Only the tests that call the OpenAI API are skipped without a key;
-# the pure-Python ones (BM25, metrics, indexer utils) always run.
-requires_openai = pytest.mark.skipif(
-    not OPENAI_API_KEY,
-    reason="OPENAI_API_KEY not found in environment",
+# Only the tests that call an LLM API (Gemini via Vertex AI, or OpenAI) are
+# skipped without a key; the pure-Python ones (BM25, metrics, indexer utils)
+# always run.
+requires_llm = pytest.mark.skipif(
+    not is_configured(),
+    reason="no LLM key (VERTEX_API_KEY + VERTEX_PROJECT, or OPENAI_API_KEY)",
 )
 
 
@@ -27,7 +27,7 @@ requires_openai = pytest.mark.skipif(
 # Unit Tests - Indexation
 # ---------------------------------------------------------------------------
 
-@requires_openai
+@requires_llm
 class TestIndexation:
     """Tests for document indexation."""
 
@@ -63,7 +63,7 @@ class TestIndexation:
 # Unit Tests - Retrieval
 # ---------------------------------------------------------------------------
 
-@requires_openai
+@requires_llm
 class TestRetrieval:
     """Tests for document retrieval."""
 
@@ -96,7 +96,7 @@ class TestRetrieval:
 class TestRAGImprovements:
     """Tests for RAG improvement components."""
 
-    @requires_openai
+    @requires_llm
     def test_query_rewrite(self, llm):
         from core.retrieval import rewrite_query
 
@@ -113,7 +113,7 @@ class TestRAGImprovements:
         assert len(results) > 0
         assert results[0][1] > 0
 
-    @requires_openai
+    @requires_llm
     def test_hybrid_search(self, vectorstore, sample_documents):
         from core.retrieval import BM25Index, hybrid_search
 
@@ -122,7 +122,7 @@ class TestRAGImprovements:
         assert len(results) > 0
         assert all(isinstance(doc, Document) for doc in results)
 
-    @requires_openai
+    @requires_llm
     def test_compress_documents(self, llm, sample_documents):
         from core.retrieval import compress_documents
 
@@ -140,7 +140,7 @@ class TestRAGImprovements:
 # Integration Tests - Full RAG Pipeline
 # ---------------------------------------------------------------------------
 
-@requires_openai
+@requires_llm
 class TestFullPipeline:
     """Integration tests for the complete RAG pipeline."""
 
@@ -196,7 +196,7 @@ class TestFullPipeline:
 class TestEvaluation:
     """Tests for the evaluation system."""
 
-    @requires_openai
+    @requires_llm
     def test_evaluation_metrics_computation(self, llm, embeddings):
         from evaluation.evaluator import evaluate_answer
 
@@ -227,7 +227,7 @@ class TestEvaluation:
         assert 0 <= metrics.subject_match_ratio <= 1
         assert 0 <= metrics.keyword_hit_ratio <= 1
 
-    @requires_openai
+    @requires_llm
     @pytest.mark.slow
     def test_full_evaluation_run(self, vectorstore, llm):
         from evaluation.evaluator import run_evaluation, EVAL_DATASET

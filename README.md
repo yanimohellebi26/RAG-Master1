@@ -12,7 +12,7 @@ Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pou
 
 ## Fonctionnalités
 
-### RAG Principal (OpenAI)
+### RAG Principal (Gemini via Vertex AI, ou OpenAI)
 - **Chat conversationnel** avec historique de session sécurisé
 - **Filtrage par matière** pour cibler les recherches
 - **Pipeline avancé** : query rewriting, hybrid search (BM25 + sémantique), re-ranking
@@ -36,7 +36,8 @@ Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pou
 ## Architecture
 
 ```
-OpenAI (gpt-4o-mini)          GitHub Copilot SDK
+Gemini 3.5 Flash (Vertex AI)  GitHub Copilot SDK
+ ou OpenAI gpt-4o-mini              |
        |                            |
    RAG principal              Outils visuels
    (reponses)             (quiz, tableaux, graphs)
@@ -55,7 +56,8 @@ OpenAI (gpt-4o-mini)          GitHub Copilot SDK
 
 - Python 3.10+
 - Node.js 18+ (pour le frontend React)
-- Cle API OpenAI ([obtenir une cle](https://platform.openai.com/api-keys))
+- Une clé LLM : Gemini via Vertex AI (clé en mode express + identifiant du projet Google
+  Cloud) ou OpenAI ([obtenir une cle](https://platform.openai.com/api-keys))
 - GitHub Copilot (CLI) -- optionnel pour les outils visuels
 - 2GB+ RAM (pour ChromaDB et embeddings)
 
@@ -79,11 +81,25 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Editer `.env` et ajouter votre cle API :
+Editer `.env` et renseigner **l'un des deux** fournisseurs :
 
 ```
+# Gemini via Vertex AI (clé en mode express)
+VERTEX_API_KEY=...
+VERTEX_PROJECT=mon-projet-gcp
+VERTEX_LOCATION=global
+GEMINI_MODEL=gemini-3.5-flash
+
+# ou OpenAI
 OPENAI_API_KEY=sk-...
 ```
+
+Avec Vertex, le chat passe par l'endpoint compatible OpenAI de Vertex AI (même client
+`ChatOpenAI`, modèle `google/gemini-3.5-flash`, réflexion réglée sur `minimal`) et les
+embeddings par `gemini-embedding-001` (3072 dimensions). Si les deux clés sont présentes,
+Vertex est utilisé, sauf `LLM_PROVIDER=openai`. Le choix est fait dans `core/llm.py`.
+Les deux modèles d'embedding n'ont pas la même dimension : après un changement de
+fournisseur, réindexer avec `python -m scripts.index -f`.
 
 ### 3. Indexer les cours
 
@@ -96,6 +112,13 @@ RAG_COURSES_DIR=examples/corpus RAG_CHROMA_DIR=chroma_db_example python -m scrip
 ```
 
 Lancer ensuite l'application avec les mêmes variables d'environnement.
+
+Essai de bout en bout du 14 décembre 2026, avec Gemini 3.5 Flash et
+`gemini-embedding-001` : indexation des trois fiches (un passage chacune avec
+`chunk_size: 3000`), puis `POST /api/chat` sur le serveur Flask. À la question « Quelle est
+la complexité du tri fusion et pourquoi ? », la réponse explique O(n log n) par la
+hauteur de l'arbre de récursion et le coût linéaire de la fusion, en citant
+`cours_tris.txt` ; 2,2 s pour la reformulation et la recherche, 8,3 s au total.
 
 **Vos propres documents.** Placer les fichiers (PDF, TXT, CSV) dans `Master1/`,
 un sous-dossier par matière (noms de dossiers → matières dans `config.yaml`) :
@@ -153,13 +176,15 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé OpenAI, la suite tourne entièrement hors ligne : 28 tests passent
+Sans clé, la suite tourne entièrement hors ligne : 38 tests passent
 (BM25, utilitaires d'indexation, métriques de recherche, un test de bout en bout
 corpus d'exemple → ChromaDB → `POST /api/chat` avec un embedding lexical et un
 modèle de chat factices, voir `tests/test_offline_pipeline.py`, les restrictions
 du mode démo, voir `tests/test_demo_mode.py`, et la fraîcheur des données de la démo
-hors ligne, voir `tests/test_demo_export.py`). Les 13 tests qui
-appellent l'API OpenAI sont sautés ; ils s'exécutent si `OPENAI_API_KEY` est défini.
+hors ligne, voir `tests/test_demo_export.py`, et le choix du fournisseur LLM avec des
+réponses HTTP simulées, voir `tests/test_llm.py`). Les 13 tests qui appellent un LLM sont
+sautés ; ils s'exécutent avec l'un ou l'autre fournisseur configuré dans `.env` (51 tests
+passés avec Gemini via Vertex AI le 14 décembre 2026).
 
 ```bash
 # Un groupe de tests précis
@@ -178,7 +203,8 @@ python -m scripts.evaluate     # ou bouton « Lancer l'évaluation » de la page
 Le jeu d'évaluation (`EVAL_DATASET` dans `evaluation/evaluator.py`) compte 13 questions
 couvrant 10 matières, chacune avec une réponse attendue et des mots-clés. Configuration :
 10 sources, reformulation de la requête et recherche hybride, sans re-ranking ni
-compression ; génération et jugement par `gpt-4o-mini` (température 0 pour le juge),
+compression ; génération et jugement par le modèle du fournisseur configuré (température
+0 pour le juge). Les résultats ci-dessous ont été obtenus avec OpenAI : `gpt-4o-mini` et
 embeddings `text-embedding-3-small`.
 
 | Métrique | Calcul |
@@ -267,7 +293,12 @@ mcp:
 
 | Variable | Description | Requis | Defaut |
 |----------|-------------|--------|--------|
-| `OPENAI_API_KEY` | Cle API OpenAI | Oui | - |
+| `VERTEX_API_KEY` | Clé Vertex AI (mode express) pour Gemini | Vertex ou OpenAI | - |
+| `VERTEX_PROJECT` | Projet Google Cloud de la clé Vertex | avec `VERTEX_API_KEY` | - |
+| `VERTEX_LOCATION` | Région Vertex AI | Non | `global` |
+| `GEMINI_MODEL` | Modèle de chat Gemini | Non | `gemini-3.5-flash` |
+| `OPENAI_API_KEY` | Cle API OpenAI | Vertex ou OpenAI | - |
+| `LLM_PROVIDER` | `openai` ou `vertex` si les deux clés sont présentes | Non | `vertex` |
 | `FLASK_SECRET_KEY` | Secret Flask sessions | Non | Auto-genere |
 | `FLASK_ENV` | Environnement | Non | development |
 | `RAG_COURSES_DIR` | Dossier des documents à indexer | Non | `courses_dir` de `config.yaml` (`./Master1`) |
@@ -297,7 +328,7 @@ serveur ni clé API, sur le corpus d'exemple. Ce qu'elle fait réellement :
 - **Page Évaluation** : les résultats enregistrés du 9 février 2026 (ci-dessus), en
   lecture seule.
 - **Absent de la démo** : reformulation de la requête, recherche sémantique, re-ranking,
-  compression, génération par `gpt-4o-mini`, outils Copilot, YouTube, Drive, Gmail,
+  compression, génération par un LLM, outils Copilot, YouTube, Drive, Gmail,
   Notion. Ils demandent un serveur et une clé : voir l'installation ci-dessus ou l'image
   Docker ci-dessous.
 
@@ -310,11 +341,12 @@ npx vercel deploy --prod --yes          # depuis frontend/, vercel.json lance bu
 ### Version complète en Docker (avec clé)
 
 Le `Dockerfile` produit une image autonome : interface React compilée servie par Flask
-(gunicorn), corpus d'exemple indexé au premier démarrage, `DEMO_MODE=1`. Seule
-`OPENAI_API_KEY` est à fournir, comme secret, à l'exécution.
+(gunicorn), corpus d'exemple indexé au premier démarrage, `DEMO_MODE=1`. Seule la clé
+LLM (`VERTEX_API_KEY` et `VERTEX_PROJECT`, ou `OPENAI_API_KEY`) est à fournir, comme
+secret, à l'exécution ; `docker compose` la lit dans `.env`.
 
 ```bash
-OPENAI_API_KEY=sk-... docker compose up --build   # http://localhost:7860
+docker compose up --build   # http://localhost:7860
 docker compose down
 ```
 
@@ -335,7 +367,7 @@ En mode démo :
 Hébergement :
 
 - **Hugging Face Spaces** (SDK Docker) ou **Render** (service web Docker) : pousser le
-  dépôt, déclarer `OPENAI_API_KEY` en secret. L'image écoute sur `$PORT` (7860 par défaut).
+  dépôt, déclarer la clé LLM en secret. L'image écoute sur `$PORT` (7860 par défaut).
   Sur Hugging Face, le `README.md` du Space doit commencer par l'en-tête YAML
   `sdk: docker` et `app_port: 7860`.
 - **Frontend hébergé à part** (optionnel, si l'API est hébergée ailleurs) : build
@@ -346,7 +378,8 @@ Hébergement :
 
 | Erreur | Solution |
 |--------|----------|
-| "Cle API OpenAI introuvable" | Verifier que `.env` contient `OPENAI_API_KEY` |
+| "Aucune cle LLM configuree" | Renseigner `VERTEX_API_KEY` + `VERTEX_PROJECT`, ou `OPENAI_API_KEY`, dans `.env` |
+| "Collection expecting embedding with dimension ..." | Index construit avec l'autre fournisseur : `python -m scripts.index -f` |
 | "Base vectorielle introuvable" | Lancer `python -m scripts.index` |
 | "SDK Copilot non installe" | Optionnel : `pip install github-copilot-sdk` |
 | Performance lente | Reduire `nb_sources`, desactiver rerank/compress |
@@ -362,7 +395,7 @@ en commun :
 | | RAG Master 1 (ce dépôt) | RAG-M1 |
 |---|---|---|
 | Orchestration | pipeline RAG unique (LangChain) | orchestrateur et agents spécialisés (LlamaIndex) |
-| Embeddings | OpenAI `text-embedding-3-small` | modèles Hugging Face (sentence-transformers) |
+| Embeddings | `gemini-embedding-001` (Vertex AI) ou OpenAI `text-embedding-3-small` | modèles Hugging Face (sentence-transformers) |
 | Base vectorielle | ChromaDB (fichiers locaux) | Qdrant (Docker) |
 | Recherche | reformulation, hybride BM25 + MMR, re-ranking LLM en option | re-ranking BGE-M3 (FlagEmbedding) |
 | Interface | API Flask (SSE) + interface React | CLI (Typer) et API FastAPI |

@@ -1,5 +1,6 @@
-# Lancer la demo en local : OPENAI_API_KEY=sk-... docker compose up --build
-# puis ouvrir http://localhost:7860 ; arreter avec docker compose down.
+# Lancer la demo en local : docker compose up --build (cles lues dans .env :
+# VERTEX_API_KEY + VERTEX_PROJECT, ou OPENAI_API_KEY), puis ouvrir
+# http://localhost:7860 ; arreter avec docker compose down.
 services:
   rag-master1:
     build: .
@@ -7,5 +8,9 @@ services:
     ports:
       - "7860:7860"
     environment:
+      VERTEX_API_KEY: ${VERTEX_API_KEY:-}
+      VERTEX_PROJECT: ${VERTEX_PROJECT:-}
+      VERTEX_LOCATION: ${VERTEX_LOCATION:-global}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       DEMO_DAILY_QUOTA: ${DEMO_DAILY_QUOTA:-20}

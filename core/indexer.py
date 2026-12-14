@@ -18,11 +18,10 @@ from collections import Counter
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 
+from core import llm as llm_provider
 from core.config import (
-    OPENAI_API_KEY,
     COURSES_DIR,
     CHROMA_DIR,
     CHUNK_SIZE,
@@ -36,7 +35,6 @@ from core.config import (
     SUBJECT_NAMES,
 )
 from core.constants import (
-    EMBEDDING_MODEL,
     META_MATIERE,
     META_DOC_TYPE,
     META_FILENAME,
@@ -264,12 +262,14 @@ def delete_documents_by_filepath(vectorstore, filepaths: set[str]) -> int:
 
 def main(incremental: bool = False, force_full: bool = False) -> None:
     """Run the full indexation pipeline."""
-    if not OPENAI_API_KEY:
-        sys.exit("OPENAI_API_KEY not found in .env")
+    if not llm_provider.is_configured():
+        sys.exit(llm_provider.NO_PROVIDER_MESSAGE)
 
     print("=" * 55)
     print("Indexation RAG - Master 1 Informatique")
     print("=" * 55)
+    print(f"Corpus     : {COURSES_DIR}")
+    print(f"Embeddings : {llm_provider.embedding_model_name()} ({llm_provider.provider()})")
 
     index_exists = CHROMA_DIR.exists()
 
@@ -283,10 +283,7 @@ def main(incremental: bool = False, force_full: bool = False) -> None:
         print("\nPas d'index existant, indexation complete...")
         incremental = False
 
-    embeddings = OpenAIEmbeddings(
-        model=EMBEDDING_MODEL,
-        openai_api_key=OPENAI_API_KEY,
-    )
+    embeddings = llm_provider.get_embeddings()
 
     existing_hashes = {}
     vectorstore = None

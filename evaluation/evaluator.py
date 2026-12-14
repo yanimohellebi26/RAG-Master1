@@ -17,15 +17,15 @@ from typing import Any
 from dataclasses import dataclass, field, asdict
 
 import numpy as np
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import Chroma
+from langchain_core.embeddings import Embeddings
+from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
 
-from core.config import OPENAI_API_KEY, CHROMA_DIR, EVAL_RESULTS_DIR
+from core import llm as llm_provider
+from core.config import CHROMA_DIR, EVAL_RESULTS_DIR
 from core.constants import (
-    LLM_MODEL,
     LLM_JUDGE_TEMPERATURE,
-    EMBEDDING_MODEL,
     META_MATIERE,
     META_DOC_TYPE,
     META_FILENAME,
@@ -324,7 +324,7 @@ def compute_keyword_ratio(text: str, keywords: list[str]) -> float:
 def compute_semantic_similarity(
     text_a: str,
     text_b: str,
-    embeddings: OpenAIEmbeddings,
+    embeddings: Embeddings,
 ) -> float:
     """Compute cosine similarity between two texts using embeddings."""
     try:
@@ -371,8 +371,8 @@ def evaluate_answer(
     generated_answer: str,
     context: str,
     keywords: list[str],
-    llm: ChatOpenAI,
-    embeddings: OpenAIEmbeddings | None = None,
+    llm: BaseChatModel,
+    embeddings: Embeddings | None = None,
 ) -> AnswerMetrics:
     """Compute answer-quality metrics using LLM-as-judge, keywords, and semantic similarity."""
     metrics = AnswerMetrics(answer_length=len(generated_answer))
@@ -425,7 +425,7 @@ def evaluate_answer(
 
 def run_evaluation(
     vectorstore: Chroma,
-    llm: ChatOpenAI,
+    llm: BaseChatModel,
     dataset: list[dict[str, Any]] | None = None,
     nb_sources: int = 10,
     progress_callback=None,
@@ -446,16 +446,8 @@ def run_evaluation(
         except ImportError:
             pass
 
-    judge_llm = ChatOpenAI(
-        model=LLM_MODEL,
-        temperature=LLM_JUDGE_TEMPERATURE,
-        openai_api_key=OPENAI_API_KEY,
-    )
-
-    eval_embeddings = OpenAIEmbeddings(
-        model=EMBEDDING_MODEL,
-        openai_api_key=OPENAI_API_KEY,
-    )
+    judge_llm = llm_provider.get_chat_model(temperature=LLM_JUDGE_TEMPERATURE)
+    eval_embeddings = llm_provider.get_embeddings()
 
     eval_prompt = CPT.from_messages([
         ("system", SYSTEM_PROMPT),
@@ -625,27 +617,20 @@ def main() -> None:
     print("Evaluation du systeme RAG - Master 1")
     print("=" * 55)
 
-    if not OPENAI_API_KEY:
-        print("ERREUR: Cle API OpenAI introuvable dans .env")
+    if not llm_provider.is_configured():
+        print(f"ERREUR: {llm_provider.NO_PROVIDER_MESSAGE}")
         return
 
     if not CHROMA_DIR.exists():
         print("ERREUR: Base vectorielle introuvable. Lancez: python -m scripts.index")
         return
 
-    embeddings = OpenAIEmbeddings(
-        model=EMBEDDING_MODEL,
-        openai_api_key=OPENAI_API_KEY,
-    )
+    embeddings = llm_provider.get_embeddings()
     vectorstore = Chroma(
         persist_directory=str(CHROMA_DIR),
         embedding_function=embeddings,
     )
-    judge_llm = ChatOpenAI(
-        model=LLM_MODEL,
-        temperature=LLM_JUDGE_TEMPERATURE,
-        openai_api_key=OPENAI_API_KEY,
-    )
+    judge_llm = llm_provider.get_chat_model(temperature=LLM_JUDGE_TEMPERATURE)
 
     from core.retrieval import BM25Index
     from langchain_core.documents import Document as LCDoc

@@ -1,6 +1,7 @@
 # Image de demonstration : API Flask + interface React compilee, corpus d'exemple.
 # Compatible Hugging Face Spaces (Docker, port 7860, utilisateur 1000) et Render
-# (variable PORT). Secret a fournir a l'execution : OPENAI_API_KEY.
+# (variable PORT). Secret a fournir a l'execution : VERTEX_API_KEY
+# (+ VERTEX_PROJECT) ou OPENAI_API_KEY.
 
 # --- Etape 1 : build du frontend -------------------------------------------
 FROM node:22-alpine AS frontend
