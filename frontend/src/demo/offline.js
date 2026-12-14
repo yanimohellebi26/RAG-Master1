@@ -7,8 +7,9 @@
  * - GET /config, /eval/latest, /eval/history : fichiers JSON exportes par
  *   scripts/export_demo.py (resultats d'evaluation enregistres, non relances) ;
  * - POST /chat : recherche BM25 dans le navigateur sur le corpus d'exemple,
- *   puis reponse extractive (phrases des passages trouves), au format SSE de
- *   l'API Flask. Aucun modele de langage n'est appele ;
+ *   puis reponse redigee par Gemini via la fonction Vercel api/answer.js, au
+ *   format SSE de l'API Flask. Si la fonction ne repond pas (pas de cle,
+ *   quota, serveur de dev Vite), reponse extractive : les passages trouves ;
  * - toute autre route : 403, comme le mode demo du backend.
  */
 
@@ -69,7 +70,7 @@ function formatAnswer(excerpts, subjects) {
   }
 
   const parts = [
-    "_Démo hors ligne : aucun modèle de langage n'est appelé. Voici les passages " +
+    "_Le modèle de langage n'a pas répondu (quota ou réseau). Voici les passages " +
       "du corpus d'exemple les mieux classés par BM25 pour cette question, mots de " +
       'la question surlignés._',
     ...excerpts.map((ex, i) => formatPassage(ex, i + 1)),
@@ -86,7 +87,28 @@ function sseEvent(payload) {
   return `data: ${JSON.stringify(payload)}\n\n`
 }
 
-function chat(body) {
+const MODEL_LABELS = {
+  'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite',
+  'gemini-3.5-flash': 'Gemini 3.5 Flash',
+}
+
+// Réponse rédigée par le modèle (api/answer.js), ou null pour garder la réponse extractive.
+async function generate(question, subjects, nbSources) {
+  try {
+    const response = await fetch('/api/answer', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ question, subjects, nb_sources: nbSources }),
+    })
+    if (!response.ok) return null
+    const data = await response.json()
+    return data.answer ? data : null
+  } catch {
+    return null
+  }
+}
+
+async function chat(body) {
   const start = performance.now()
   const question = String(body?.question || '').trim()
   if (!question) return jsonResponse({ error: 'Question vide' }, 400)
@@ -110,7 +132,11 @@ function chat(body) {
     .join('\n\n---\n\n')
   const retrievalTime = (performance.now() - start) / 1000
 
-  const answer = formatAnswer(extractAnswer(index, question, results), subjects)
+  const generated = passages.length ? await generate(question, subjects, nbSources) : null
+  const answer = generated
+    ? `${generated.answer}\n\n_Réponse rédigée par ${MODEL_LABELS[generated.model] || generated.model} ` +
+      `à partir des ${passages.length} passages retrouvés par BM25 dans votre navigateur._`
+    : formatAnswer(extractAnswer(index, question, results), subjects)
   const totalTime = (performance.now() - start) / 1000
 
   const stream = [
@@ -119,7 +145,7 @@ function chat(body) {
       sources,
       retrieval_time: Number(retrievalTime.toFixed(3)),
       rewritten_query: question,
-      steps: ['bm25_search'],
+      steps: generated ? ['bm25_search', 'generation'] : ['bm25_search'],
       num_docs: passages.length,
       context: context.slice(0, 3000),
     }),

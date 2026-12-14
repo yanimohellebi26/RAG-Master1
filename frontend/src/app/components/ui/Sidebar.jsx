@@ -132,9 +132,9 @@ export default function Sidebar({ open, onClose, onClearChat }) {
           </h3>
           {DEMO_OFFLINE ? (
             <p className="text-xs" style={{ color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              Démo hors ligne : BM25 seul, dans le navigateur. Reformulation, recherche
-              sémantique, re-ranking et compression appellent l'API OpenAI et ne sont
-              disponibles qu'en installation locale.
+              Démo : BM25 dans le navigateur, puis réponse rédigée par Gemini à partir des
+              passages trouvés. Reformulation, recherche sémantique, re-ranking et compression
+              ne sont disponibles qu'en installation locale.
             </p>
           ) : (
           <div className="toggle-group">
@@ -255,7 +255,7 @@ export default function Sidebar({ open, onClose, onClearChat }) {
 
       <div className="sidebar-footer">
         <small>
-          {DEMO_OFFLINE ? 'Démo hors ligne · BM25 dans le navigateur' : 'LangChain + ChromaDB + OpenAI'}
+          {DEMO_OFFLINE ? 'Démo · BM25 et Gemini' : 'LangChain + ChromaDB + OpenAI'}
         </small>
       </div>
     </aside>

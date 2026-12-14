@@ -26,4 +26,9 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // Fonction Vercel et tests : exécutés par Node.
+    files: ['api/**/*.js', 'tests/**/*.js'],
+    languageOptions: { globals: { ...globals.node } },
+  },
 ])
