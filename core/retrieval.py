@@ -208,8 +208,15 @@ def hybrid_search(
     if bm25_index is None:
         return semantic_docs
 
-    bm25_results = bm25_index.query(query, k=k)
-    bm25_docs = [doc for doc, _ in bm25_results]
+    # The vector store applies filter_dict itself; BM25 sees every document,
+    # so its results are filtered here before keeping the top k.
+    if filter_dict:
+        bm25_results = bm25_index.query(query, k=len(bm25_index.documents))
+        bm25_docs = [
+            doc for doc, _ in bm25_results if _matches_filter(doc, filter_dict)
+        ][:k]
+    else:
+        bm25_docs = [doc for doc, _ in bm25_index.query(query, k=k)]
 
     scores: dict[str, float] = {}
     doc_map: dict[str, Document] = {}
@@ -434,3 +441,22 @@ def _extract_json(text: str) -> dict | None:
 def _doc_identity(doc: Document) -> str:
     """Build a simple identity key for RRF deduplication."""
     return doc.metadata.get(META_FILENAME, "") + ":" + doc.page_content[:100]
+
+
+def _matches_filter(doc: Document, filter_dict: dict) -> bool:
+    """Apply a Chroma-style metadata filter to a document held in memory.
+
+    Supports the forms used by the app: ``{"key": value}``,
+    ``{"key": {"$eq": value}}`` and ``{"key": {"$in": [...]}}``, every key
+    having to match.
+    """
+    for key, condition in filter_dict.items():
+        value = doc.metadata.get(key)
+        if isinstance(condition, dict):
+            if "$in" in condition and value not in condition["$in"]:
+                return False
+            if "$eq" in condition and value != condition["$eq"]:
+                return False
+        elif value != condition:
+            return False
+    return True

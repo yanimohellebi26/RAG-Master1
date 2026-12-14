@@ -172,7 +172,8 @@ def chat() -> Response:
     # would only surface as a broken connection on the client side.
     if not svc.is_configured:
         return jsonify({
-            "error": "Serveur non configure : OPENAI_API_KEY absente.",
+            "error": "Serveur non configure : aucune cle LLM "
+                     "(VERTEX_API_KEY ou OPENAI_API_KEY).",
         }), 503
 
     def generate():

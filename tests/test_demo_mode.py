@@ -125,13 +125,15 @@ def test_chat_without_api_key_returns_503(monkeypatch, demo_client):
     """Sans cle ni index, erreur JSON lisible avant le flux (et non un 500)."""
     import api.services.rag as rag_module
 
-    monkeypatch.setattr(rag_module, "OPENAI_API_KEY", None)
+    for var in ("VERTEX_API_KEY", "VERTEX_PROJECT", "OPENAI_API_KEY"):
+        monkeypatch.delenv(var, raising=False)
     monkeypatch.setattr(rag_module.rag_service, "_vectorstore", None)
     monkeypatch.setattr(rag_module.rag_service, "_llm", None)
 
     resp = _ask(demo_client, "Quelle est la complexite du tri fusion ?", "198.51.100.9")
     assert resp.status_code == 503
-    assert "OPENAI_API_KEY" in resp.get_json()["error"]
+    error = resp.get_json()["error"]
+    assert "VERTEX_API_KEY" in error and "OPENAI_API_KEY" in error
 
 
 def test_demo_mode_is_off_by_default(monkeypatch):

@@ -10,13 +10,11 @@ from typing import Any
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document as LCDoc
 from langchain_core.messages import AIMessage, HumanMessage
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_openai import ChatOpenAI
 
-from core.config import CHROMA_DIR, OPENAI_API_KEY
+from core import llm as llm_provider
+from core.config import CHROMA_DIR
 from core.constants import (
-    EMBEDDING_MODEL,
-    LLM_MODEL,
-    LLM_TEMPERATURE,
     MAX_CHAT_HISTORY_LENGTH,
     META_DOC_TYPE,
     META_FILENAME,
@@ -49,39 +47,23 @@ class RAGService:
     @property
     def is_configured(self) -> bool:
         """True if the vectorstore and the LLM can be used (key set or injected)."""
-        return bool(OPENAI_API_KEY) or (
+        return llm_provider.is_configured() or (
             self._vectorstore is not None and self._llm is not None
         )
 
     @property
     def vectorstore(self) -> Chroma:
         if self._vectorstore is None:
-            if not OPENAI_API_KEY:
-                raise RuntimeError(
-                    "OPENAI_API_KEY not set. Add it to your .env file."
-                )
-            embeddings = OpenAIEmbeddings(
-                model=EMBEDDING_MODEL,
-                openai_api_key=OPENAI_API_KEY,
-            )
             self._vectorstore = Chroma(
                 persist_directory=str(CHROMA_DIR),
-                embedding_function=embeddings,
+                embedding_function=llm_provider.get_embeddings(),
             )
         return self._vectorstore
 
     @property
     def llm(self) -> ChatOpenAI:
         if self._llm is None:
-            if not OPENAI_API_KEY:
-                raise RuntimeError(
-                    "OPENAI_API_KEY not set. Add it to your .env file."
-                )
-            self._llm = ChatOpenAI(
-                model=LLM_MODEL,
-                temperature=LLM_TEMPERATURE,
-                openai_api_key=OPENAI_API_KEY,
-            )
+            self._llm = llm_provider.get_chat_model()
         return self._llm
 
     @property

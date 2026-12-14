@@ -1,14 +1,14 @@
 #!/bin/sh
-# Indexe le corpus d'exemple au premier demarrage (la cle OpenAI n'est
-# disponible qu'a l'execution), puis lance l'API avec gunicorn.
+# Indexe le corpus d'exemple au premier demarrage (la cle LLM, Vertex AI ou
+# OpenAI, n'est disponible qu'a l'execution), puis lance l'API avec gunicorn.
 set -e
 
 if [ ! -d "$RAG_CHROMA_DIR" ]; then
-    if [ -n "$OPENAI_API_KEY" ]; then
+    if [ -n "$VERTEX_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; then
         echo "Indexation du corpus d'exemple ($RAG_COURSES_DIR -> $RAG_CHROMA_DIR)..."
         python -m scripts.index
     else
-        echo "ATTENTION : OPENAI_API_KEY absente, corpus non indexe ; le chat ne repondra pas." >&2
+        echo "ATTENTION : ni VERTEX_API_KEY ni OPENAI_API_KEY, corpus non indexe ; le chat ne repondra pas." >&2
     fi
 fi
 
