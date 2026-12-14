@@ -9,7 +9,7 @@ Les appels OpenAI sont remplaces par :
 Ce test valide la chaine complete (chargement, decoupage, indexation, recherche
 hybride, reformulation, streaming SSE) sans cle API. La qualite des reponses du
 vrai modele se mesure avec l'evaluation (python -m scripts.evaluate), qui
-necessite OPENAI_API_KEY.
+necessite une cle LLM (Vertex AI ou OpenAI).
 
 Les fixtures example_documents / example_chunks / example_store et
 l'embedding HashingEmbeddings sont definis dans conftest.py.
@@ -63,6 +63,25 @@ def test_subject_filter(example_store):
     )
     assert results
     assert all(r.metadata["matiere"] == "Logique & Prolog" for r in results)
+
+
+@pytest.mark.parametrize("filter_dict", [
+    {"matiere": {"$in": ["Logique & Prolog"]}},  # forme envoyee par /api/chat
+    {"matiere": "Logique & Prolog"},
+])
+def test_hybrid_search_applies_subject_filter_to_bm25(example_store, example_chunks, filter_dict):
+    """Le filtre par matiere vaut aussi pour la partie BM25 de la recherche hybride."""
+    from core.retrieval import BM25Index, hybrid_search
+
+    # Mots des fiches de tris et d'apprentissage : sans filtre, BM25 remonte
+    # ces fiches-la, hors de la matiere demandee. k depasse le nombre de chunks
+    # Prolog, sinon les resultats semantiques (filtres) occupent toutes les places.
+    results = hybrid_search(
+        "complexite tri fusion apprentissage supervise", example_store,
+        BM25Index(example_chunks), k=10, filter_dict=filter_dict,
+    )
+    assert results
+    assert {r.metadata["matiere"] for r in results} == {"Logique & Prolog"}
 
 
 def test_chat_endpoint_end_to_end(monkeypatch, example_store, example_chunks):
