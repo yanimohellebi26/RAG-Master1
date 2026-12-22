@@ -30,12 +30,20 @@ from langchain_core.embeddings import Embeddings
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 import core.config  # noqa: F401  -- loads .env before the variables are read
-from core.constants import EMBEDDING_MODEL, LLM_MODEL, LLM_TEMPERATURE
+from core.constants import (
+    EMBEDDING_MODEL,
+    LLM_JUDGE_TEMPERATURE,
+    LLM_MODEL,
+    LLM_TEMPERATURE,
+)
 
 PROVIDER_VERTEX = "vertex"
 PROVIDER_OPENAI = "openai"
 
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
+# Evaluation judge: another model than the one that writes the answers. Same
+# family, so a shared bias remains possible (see the limits in the README).
+DEFAULT_GEMINI_JUDGE_MODEL = "gemini-3.8-flash"
 VERTEX_EMBEDDING_MODEL = "gemini-embedding-001"
 
 # One retry and a bounded wait: a stuck request must not hang a chat stream.
@@ -79,6 +87,17 @@ def chat_model_name() -> str:
     return LLM_MODEL
 
 
+def judge_model_name() -> str:
+    """Model id of the evaluation judge (``JUDGE_MODEL`` to change it).
+
+    On Vertex the default differs from the chat model. With OpenAI the chat
+    model also judges unless ``JUDGE_MODEL`` is set.
+    """
+    if provider() == PROVIDER_VERTEX:
+        return f"google/{_env('JUDGE_MODEL', DEFAULT_GEMINI_JUDGE_MODEL)}"
+    return _env("JUDGE_MODEL", LLM_MODEL)
+
+
 def embedding_model_name() -> str:
     if provider() == PROVIDER_VERTEX:
         return VERTEX_EMBEDDING_MODEL
@@ -109,12 +128,16 @@ def vertex_predict_url(project: str, location: str, model: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def get_chat_model(temperature: float = LLM_TEMPERATURE) -> ChatOpenAI:
+def get_chat_model(
+    temperature: float = LLM_TEMPERATURE,
+    model: str | None = None,
+    reasoning_effort: str = "minimal",
+) -> ChatOpenAI:
     """Chat model of the configured provider (raises if none is configured)."""
     name = provider()
     if name == PROVIDER_VERTEX:
         return ChatOpenAI(
-            model=chat_model_name(),
+            model=model or chat_model_name(),
             temperature=temperature,
             # Ignored by Vertex: the OpenAI client always sends a bearer token,
             # the real key goes in the x-goog-api-key header.
@@ -125,19 +148,31 @@ def get_chat_model(temperature: float = LLM_TEMPERATURE) -> ChatOpenAI:
             default_headers={"x-goog-api-key": _env("VERTEX_API_KEY")},
             # Gemini thinks before answering and that counts against the
             # output budget: "minimal" skips it (short, uncut answers).
-            reasoning_effort="minimal",
+            reasoning_effort=reasoning_effort,
             timeout=REQUEST_TIMEOUT_S,
             max_retries=MAX_RETRIES,
         )
     if name == PROVIDER_OPENAI:
         return ChatOpenAI(
-            model=LLM_MODEL,
+            model=model or LLM_MODEL,
             temperature=temperature,
             api_key=_env("OPENAI_API_KEY"),
             timeout=REQUEST_TIMEOUT_S,
             max_retries=MAX_RETRIES,
         )
     raise RuntimeError(NO_PROVIDER_MESSAGE)
+
+
+def get_judge_model() -> ChatOpenAI:
+    """Evaluation judge: temperature 0, short reasoning before the score.
+
+    ``low`` rather than ``minimal``: Gemini 3.8 Flash refuses ``minimal``.
+    """
+    return get_chat_model(
+        temperature=LLM_JUDGE_TEMPERATURE,
+        model=judge_model_name(),
+        reasoning_effort="low",
+    )
 
 
 # ---------------------------------------------------------------------------

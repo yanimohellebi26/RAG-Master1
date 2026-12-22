@@ -1,0 +1,280 @@
+L'analyse en composantes principales (ACP ou PCA en anglais pour ), ou, selon le domaine d'application, transformation de Karhunen–Loève (KLT) ou transformation de Hotelling, est une méthode de la famille de l'analyse des données et plus généralement de la  statistique multivariée, qui consiste à transformer des variables liées entre elles (dites « corrélées » en statistique) en nouvelles variables décorrélées les unes des autres. Ces nouvelles variables sont nommées « composantes principales » ou axes principaux. Elle permet au statisticien de résumer l'information en réduisant le nombre de variables.
+
+Il s'agit d'une approche à la fois géométrique (les variables étant représentées dans un nouvel espace, selon des directions d'inertie maximale) et statistique (la recherche portant sur des axes indépendants expliquant au mieux la variabilité — la variance — des données). Lorsqu'on veut compresser un ensemble de  variables aléatoires, les  premiers axes de l'analyse en composantes principales sont un meilleur choix, du point de vue de l'inertie ou de la variance.
+
+L'outil mathématique est appliqué dans d'autres domaines que les statistiques et est parfois appelé décomposition orthogonale aux valeurs propres ou POD ().
+
+Histoire
+
+L'ACP prend sa source dans un article de Karl Pearson publié en 1901. Le père du test du χ² y prolonge ses travaux dans le domaine de la régression et des corrélations entre plusieurs variables. Pearson utilise ces corrélations non plus pour expliquer une variable à partir des autres (comme en régression), mais pour décrire et résumer l'information contenue dans ces variables.
+
+Toutefois, c'est dans les années 1930 que l'ACP est formalisée par l'économiste et statisticien américain Harold Hotelling. Il développe par la suite l'analyse canonique des corrélations, généralisation des analyses factorielles dont fait partie l'ACP.
+
+Les champs d'application de l'ACP sont aujourd'hui multiples, allant de la biologie à la recherche économique et sociale, et plus récemment le traitement d'images et l'Apprentissage Automatique. L'ACP est majoritairement utilisée pour:
+ décrire et visualiser des données ;
+ les décorréler ; la nouvelle base est constituée d'axes qui ne sont pas corrélés entre eux ;
+ les débruiter, en considérant que les axes que l'on décide doublier sont des axes bruités.
+ effectuer une réduction de dimension des données d'entrainement en Apprentissage Automatique
+
+Sous le nom de méthode de décomposition orthogonales aux valeurs propres, elle est également utilisée :
+ pour réduire la taille de modèle d'éléments finis.
+
+ Quelques exemples introductifs
+
+Premier exemple
+
+On considère un objet en trois dimensions et on cherche à le représenter au mieux en deux dimensions. L'ACP va alors déterminer les deux axes qui expliquent le mieux la dispersion de l'objet, autrement dit l'inertie du nuage des points qui le compose. Ainsi, comme dans la figure ci-contre, la projection des points sur le plan formé par ces deux axes respectera au mieux la forme du nuage de point initial.
+
+Second exemple
+
+On possède des données sur les températures moyennes mensuelles de différentes villes de France et on cherche à résumer le climat français. Intuitivement, les villes les plus chaudes en janvier le sont aussi en juillet. Les variables sont donc corrélées positivement entre elles et l'ACP mettra en évidence un premier axe opposant les villes chaudes aux villes froides. Toutefois, ces variables ne sont pas parfaitement corrélées car il existe des différences entre les villes dans l'écart entre les températures hivernales et estivales. L'ACP dégagera alors un second axe opposant les villes selon l'amplitude des températures (climat océanique ou continental).
+
+ Données
+
+On applique généralement une ACP sur un ensemble de N variables aléatoires X1, …, XN connues à partir d'un échantillon de  réalisations conjointes de ces variables.
+
+Cet échantillon de ces N variables aléatoires peut être structuré dans une matrice M, à K lignes et N colonnes.
+
+Chaque variable aléatoire Xn, dont X1, n, …, XK, n sont des réalisations indépendantes, a une moyenne  et un écart type σXn.
+
+ Poids
+Chaque réalisation conjointe des variables est associée à un poids . Ces poids, qui sont des nombres positifs dont la somme vaut 1, sont représentés par une matrice diagonale D de taille K :
+
+Dans le cas le plus courant, les poids sont égaux et  où  est la matrice identité. Toutefois, on peut parfois vouloir appliquer des poids différents (cas des échantillons redressés, des données regroupées...).
+
+ Transformations de l'échantillon
+
+Le vecteur  est le centre de gravité du nuage de points ; on le note souvent g.
+On a  où  désigne le vecteur de  dont toutes les coordonnées sont égales à 1.
+
+La matrice M est généralement centrée sur le centre de gravité :
+ .
+
+Elle peut être aussi réduite :
+ .
+
+Le choix de réduire ou non le nuage de points (i.e. les K réalisations de la variable aléatoire (X1, …, XN)) est un choix de modèle :
+ si l'on ne réduit pas le nuage : une variable à forte variance va « tirer » tout l'effet de l'ACP à elle ;
+ si l'on réduit le nuage : une variable qui n'est qu'un bruit va se retrouver avec une variance apparente égale à une variable informative.
+Si les variables aléatoires sont dans des unités différentes, la réduction est obligatoire.
+
+ Calcul des covariances et des corrélations
+
+Dans le cas de poids uniformes (), une fois la matrice  transformée en  ou , il suffit de la multiplier par sa transposée pour obtenir:
+
+ la matrice de variance-covariance des X1, …, XN si M n'est pas réduite : ;
+ la matrice de corrélation des X1, …, XN si M est réduite : .
+
+Ces deux matrices sont carrées (de taille N), symétriques, et réelles. Elles sont donc diagonalisables dans une base orthonormée en vertu du théorème spectral.
+
+De façon plus générale, dans le cas de poids non uniformes, la matrice de variance-covariance s'écrit .
+
+De plus, si l'on note  la matrice diagonale des inverses des écarts-types:
+
+alors on a:
+ .
+La matrice des coefficients de corrélation linéaire entre les N variables prises deux à deux, notée R''', s'écrit:
+.
+
+ Critère d'inertie
+
+Dans la suite de cet article, nous considèrerons que le nuage est transformé (centré et réduit si besoin est). Chaque Xn est donc remplacé par  ou . Nous utiliserons donc la matrice  pour noter  ou  suivant le cas.
+
+Le principe de l'ACP est de trouver un axe u, issu d'une combinaison linéaire des Xn, tel que la variance du nuage autour de cet axe soit maximale.
+
+Pour bien comprendre, imaginons que la variance de u soit égale à la variance du nuage; on aurait alors trouvé une combinaison des Xn qui contient toute la diversité du nuage original (en tout cas toute la part de sa diversité captée par la variance).
+
+Un critère couramment utilisé est la variance de l'échantillon (on veut maximiser la variance expliquée par le vecteur u). Pour les physiciens, cela a plutôt le sens de maximiser l'inertie expliquée par u (c'est-à-dire minimiser l'inertie du nuage autour de u).
+
+ Projection
+
+Etant donné un vecteur unitaire u, nous cherchons finalement u tel que la projection du nuage sur  ait une variance maximale.
+La projection de l'échantillon des X sur u s'écrit :
+
+la variance empirique de  vaut donc :
+
+où C est la matrice de covariance.
+
+Comme nous avons vu plus haut que C est diagonalisable dans une base orthonormée, notons P le changement de base associé et  la matrice diagonale formée de son spectre :
+
+Les valeurs  de la diagonale de  sont rangées en ordre décroissant. Le vecteur unitaire u qui maximise  est un vecteur propre de C associé à la valeur propre  ; on a alors :
+
+La valeur propre  est la variance empirique sur le premier axe de l'ACP.
+
+Il est aussi possible de démontrer ce résultat en maximisant la variance empirique des données projetées sur u sous la contrainte que u soit de norme 1 (par un multiplicateur de Lagrange ) :
+
+On continue la recherche du deuxième axe de projection w sur le même principe en imposant qu'il soit orthogonal à u.
+
+ Diagonalisation
+
+La diagonalisation de la matrice de corrélation (ou de covariance si on se place dans un modèle non réduit), nous a permis d'écrire que le vecteur qui explique le plus d'inertie du nuage est le premier vecteur propre. De même le deuxième vecteur qui explique la plus grande part de l'inertie restante est le deuxième vecteur propre, etc.
+
+Nous avons vu en outre que la variance expliquée par le k-ième vecteur propre vaut λk.
+
+Finalement, la question de l'ACP se ramène à un problème de diagonalisation de la matrice de corrélation.
+
+ Optimisation numérique
+
+Numériquement, la matrice M étant rectangulaire, il peut être plus économique de la décomposer en valeurs singulières, puis de recombiner la décomposition obtenue, plutôt que de diagonaliser M M.
+
+ ACP et variables qualitatives
+
+En ACP, il est fréquent que l’on veuille introduire des variables qualitatives supplémentaires. Par exemple, on a mesuré de nombreuses variables quantitatives sur des plantes. Pour ces plantes, on dispose aussi de variables qualitatives, par exemple l’espèce à laquelle appartient la plante. On soumet ces données à une ACP des variables quantitatives. Lors de l’analyse des résultats, il est naturel de chercher à relier les composantes principales à la variable qualitative espèce.
+Pour cela on produit les résultats suivants :
+ identification, sur les plans factoriels, des différentes espèces en les représentant par exemple par des couleurs différentes ;
+ représentation, sur les plans factoriels, des centres de gravité des plantes appartenant à une même espèce ;
+ indication, pour chaque centre de gravité et pour chaque axe, d'une probabilité critique pour juger de la significativité de l’écart entre un centre de gravité et l’origine.
+
+Tous ces résultats constituent ce que l’on appelle introduire une variable qualitative en supplémentaire. Cette procédure est détaillée dans ,  et .
+
+Peu de logiciels offrent cette possibilité de façon « automatique ». C’est le cas de SPAD qui historiquement, à la suite des travaux de Ludovic Lebart, a été le premier logiciel à le proposer, et de R avec le package FactoMineR.
+
+ Résultats théoriques
+
+Si les sections précédentes ont travaillé sur un échantillon issu de la loi conjointe suivie par X1, …, XN, que dire de la validité de nos conclusions sur n'importe quel autre échantillon issu de la même loi ?
+
+Plusieurs résultats théoriques permettent de répondre au moins partiellement à cette question, essentiellement en se positionnant par rapport à une distribution gaussienne comme référence.
+
+ Méthodes voisines et extensions : la famille factorielle
+L’analyse en composantes principales est la plus connue des méthodes factorielles ; d’autres méthodes factorielles existent pour analyser d’autres types de tableau. À chaque fois, le principe général est le même.
+
+ On considère deux nuages de points, l’un associé aux lignes du tableau analysé et l’autre aux colonnes de ce tableau.
+ Ces deux nuages sont liés par des relations de dualité : ils ont la même inertie totale ;
+ Chacun de ces nuages est projeté sur ses directions d’inertie maximum.
+ D’un nuage à l’autre, les directions d’inertie de même rang sont liées par des relations de dualité (ou de transition) : elles ont la même inertie et les coordonnées des projections sur l’une se déduisent des coordonnées des projections sur l’autre.
+
+ Analyse factorielle des correspondances (AFC)
+Elle s’applique à des tableaux de contingence c'est-à-dire des tableaux croisant deux variables qualitatives. Ce type de tableau est très différent de celui analysé par ACP : en particulier, les lignes et les colonnes jouent des rôles symétriques alors que la distinction entre lignes et colonnes (c'est-à-dire entre individus et variables) est majeure en ACP.
+
+ Analyse des correspondances multiples (ACM)
+Elle s’applique à des tableaux dans lesquels un ensemble d’individus est décrit par un ensemble de variables qualitatives. Ce type de tableau est donc voisin de celui analysé en ACP, les variables quantitatives étant remplacées par des variables qualitatives. L’ACM est souvent vue comme un cas particulier de l’ACP mais ce point de vue est très réducteur. L’ACM possède suffisamment de propriétés spécifiques pour être considérée comme une méthode à part entière.
+
+On peut aussi présenter l’ACM à partir de l’ACP comme cela est fait dans . L’intérêt est de relier entre eux les ressorts de l’ACP et ceux de l’ACM ce qui ouvre la voie au traitement simultané des deux types de variables (cf. AFDM et AFM ci-après)
+
+ Analyse factorielle de données mixtes (AFDM)
+Les données sont constituées par un ensemble d’individus pour lesquels on dispose de plusieurs variables, comme en ACP ou en ACM. Mais, ici, les variables sont aussi bien quantitatives que qualitatives.
+L’analyse factorielle de données mixtes traite simultanément les deux types de variables en leur faisant jouer un rôle actif. L’AFDM est décrite dans  et .
+
+ Analyse factorielle multiple (AFM)
+Les données sont, ici encore, constituées par un ensemble d’individus pour lesquels on dispose de plusieurs variables. Mais cette fois, outre qu’elles peuvent être quantitatives et/ou qualitatives, les variables sont structurées en groupes. Ce peut être, par exemple, les différents thèmes d’un questionnaire. L’AFM prend en compte cette structure en groupes dans l’analyse de ces données. L’AFM est décrite en détail dans  et .
+
+ Iconographie des corrélations
+
+Il est souvent difficile d’interpréter les composantes principales lorsque les données comprennent beaucoup de variables d’origines pluridisciplinaires, ou lorsque certaines variables sont qualitatives. Cela conduit l’utilisateur de l’ACP à une délicate élimination de plusieurs variables. Si des observations ou des variables ont un impact  excessif sur la direction des axes, il convient de les retirer et de les projeter ensuite en éléments supplémentaires.
+De plus, il faut éviter d'interpréter les proximités entre les points proches du centre du plan factoriel.
+
+L’iconographie des corrélations, au contraire, qui n’est pas une projection sur un système d’axes (ce n'est donc pas une analyse factorielle), ne présente pas ces inconvénients. On peut donc conserver toutes les variables.
+
+Le principe du diagramme est de souligner les  corrélations « remarquables » de la matrice de corrélation, par un trait plein (corrélation positive) ou pointillé (corrélation négative).
+Une forte corrélation n’est pas « remarquable » si elle n’est pas directe, mais causée par l’effet d’une tierce variable. Inversement de faibles corrélations peuvent être « remarquables ». Par exemple, si une variable Y dépend de plusieurs variables indépendantes, les corrélations de Y avec chacune d’entre elles sont faibles et pourtant « remarquables ».
+
+ Applications
+
+ Compression
+L'Analyse en Composantes Principales est usuellement utilisée comme outil de compression linéaire. Le principe est alors de ne retenir que les n premiers vecteurs propres issus de la diagonalisation de la matrice de corrélation (ou covariance), lorsque l'inertie du nuage projeté sur ces n vecteurs représente qn pour cent de l'inertie du nuage original, on dit qu'on a un taux de compression de 1 - qn pour cent, ou que l'on a compressé à qn pour cent. Un taux de compression usuel est de 20 %.
+
+Les autres méthodes de compressions statistiques habituelles sont:
+ l'analyse en composantes indépendantes ;
+ les cartes auto-adaptatives (SOM,  en anglais) ; appelées aussi cartes de Kohonen ;
+ l'analyse en composantes curvilignes ;
+ la compression par ondelettes.
+
+Il est possible d'utiliser le résultat d'une ACP pour construire une classification statistique des variables aléatoires X1, …, XN, en utilisant la distance suivante (Cn, n est la corrélation entre Xn et Xn ):
+
+ Analyse de séries dynamiques d'images
+L'ACP, désignée en général dans le milieu du traitement du signal et de l'analyse d'images plutôt sous son nom de Transformée de Karhunen-Loève (TKL) est utilisée pour analyser les séries dynamiques d'images, c'est-à-dire une succession d'images représentant la cartographie d'une grandeur physique, comme les scintigraphies dynamiques en médecine nucléaire, qui permettent d'observer par gamma-caméra le fonctionnement d'organes comme le cœur ou les  reins.
+
+Dans une série de P images, chaque pixel est considéré comme un point d'un espace affine de dimension P dont les coordonnées sont la valeur du pixel pour chacune des P images au cours du temps. Le nuage ainsi formé par tous les points de l'image peut être analysé par l'ACP, (il forme un hyper-ellipsoïde à P dimensions) ce qui permet de déterminer ses axes principaux.
+
+En exprimant tous les points dans le repère orthogonal à P dimensions des axes de l'ACP, on passe ainsi de la série temporelle d'origine (les pixels représentent la valeur en fonction du temps) à une nouvelle série (également de P images) dans l'espace de Karhunen-Loève : c'est la Transformée de Karhunen-Loève, qui est une opération réversible : on parle de « TKL » et de « TKL inverse » ou « TLK ».
+
+La compression est possible car l'information est contenue presque entièrement sur les premiers axes de l'ACP. Mais la notion de « compression » sous-entend que les autres images correspondant aux autres axes sont volontairement ignorées. La TKL étant réversible, la suppression arbitraire des axes les moins énergétiques constitue alors un filtrage permettant de réduire le bruit temporel de la série d'images.
+
+Concrètement, l'application de TKL + suppression des axes les moins significatifs + TKL permet de supprimer le fourmillement apparent (bruit temporel) d'une série animée d'images.
+
+En imagerie médicale fonctionnelle, on améliore ainsi la qualité visuelle de la visualisation scintigraphique du cycle cardiaque moyen.
+
+Par ailleurs, l'analyse de l'importance respective des valeurs propres de l'ACP permet d'approcher le nombre de fonctionnements physiologiques différents. On a ainsi pu montrer que le cœur sain peut être entièrement représenté avec 2 images (2 axes de l'ACP contiennent toute l'information utile), alors que pour certaines pathologies l'information utile s'étale sur 3 images.
+
+ Analyse d'images multi-spectrales
+Comme pour l'application précédente, la longueur d'onde remplaçant juste le temps, la TKL a été proposée à plusieurs reprises pour extraire l'information utile d'une série d'images monochromes représentant les intensités pour des longueurs d'onde différentes. De telles images peuvent être issues de microscopie optique classique, confocale ou SNOM (Microscope optique en champ proche).
+
+ Évolution de la topographie
+De la même manière, la TKL permet de mettre en évidence des cinétiques différentes lors de l'analyse topographique dynamique, c'est-à-dire l'analyse de l'évolution du relief au cours du temps. Elle permet alors de déceler des phénomènes invisibles par simple observation visuelle, mais se distinguant par une cinétique légèrement différente (par exemple pollution d'une surface rugueuse par un dépôt).
+
+ Apprentissage Automatique
+L'ACP est une des techniques permettant la réduction de dimension, très utile en Apprentissage Automatique pour améliorer la qualité des modèles, et faciliter leur calcul.
+
+ Logiciels
+
+ Python
+Avec scikit-learn et le dataset Iris import plotly.express as px
+
+df = px.data.iris()
+features = ["sepal_width", "sepal_length", "petal_width", "petal_length"]
+
+fig = px.scatter_matrix(
+    df,
+    dimensions=features,
+    color="species"
+)
+fig.update_traces(diagonal_visible=False)
+fig.show()Affichage des données brutes du dataset (4 variables)
+
+import plotly.express as px
+from sklearn.decomposition import PCA
+
+df = px.data.iris()
+features = ["sepal_width", "sepal_length", "petal_width", "petal_length"]
+
+pca = PCA()
+components = pca.fit_transform(df[features])
+labels = {
+    str(i): f"PC {i+1} ({var:.1f}%)"
+    for i, var in enumerate(pca.explained_variance_ratio_ * 100)
+}
+
+fig = px.scatter_matrix(
+    components,
+    labels=labels,
+    dimensions=range(4),
+    color=df["species"]
+)
+fig.update_traces(diagonal_visible=False)
+fig.show()Affichage des données PCA du dataset. La PC1 explique à elle seule 92,5% de la variance du dataset. Avec PC1 et PC2, on peut expliquer 97,8% de la variance du jeu de données. On peut donc utiliser seulement 2 variables pour expliquer le jeu de données sans trop d'erreur.
+
+ R
+Le package R FactoMineR inclut, en particulier, outre l'ACP, toutes les extensions décrites plus haut : AFC, ACM, AFDM et AFM). Ce logiciel est relié au livre .
+
+Citons également les packages ade4 et adegraphics qui permettent d'analyser et visualiser (ACP inter, intra classe, etc.) des données issues de problématiques biologiques.
+
+ Exemple sous R
+L'objectif est de réaliser une ACP sur des données physico-chimiques récoltées par 30 stations le long du Doubs.
+
+Il y a 7 variables physico-chimiques d’intérêt, mesurées au niveau des 30 stations : le pH, la dureté de l’eau, le phosphate, le nitrate, l'ammoniaque, l'oxygène et la demande biologique en oxygène. Quelles données sont corrélées ? Peut-on représenter la pollution le long de la rivière ?
+
+Les données étant exprimées dans des unités différentes, nous avons intérêt à réaliser une ACP normée (centrée et réduite) sur les 7 variables physico-chimiques.
+library(ade4)
+library(adegraphics)
+data(doubs)
+ACP <- dudi.pca(doubs$env[,5:11], center = T, scale = T, scannf=FALSE, nf = 2)
+#On récupère les 5 variables physico-chimiques, on centre les données, on les réduit, on définit le nombre d'axes pour l'ACP à 2)
+ACP$eig #On récupère les valeurs propres
+s.corcircle(ACP$co, xax = 1, yax = 2) #On affiche le cercle des corrélations sur le premier plan factoriel de l'ACP
+s.label(ACP$li, xax = 1, yax = 2) #On affiche les stations dans le premier plan factoriel de l'ACP
+s.value(doubs$xy,ACP$li[,1], symbol = "circle", col = c("blue","brown"))#Les stations sont symbolisées par des cercles pour la valeur du 1er axe de l'ACP (la pollution). Les stations peu polluées sont en bleu, les stations plus polluées sont en marronL'interprétation de l'ACP sur le premier axe du  montre une corrélation négative entre le taux d'oxygène et la présence de polluants. Avec , on peut représenter les stations avec leurs valeurs sur cet axe de pollution, symbolisées par des cercles de différentes couleurs.
+
+ Notes et références
+
+ Voir aussi
+
+ Bibliographie
+
+ Jean-Paul Benzécri ; Analyse des données. T2 (leçons sur l'analyse factorielle et la reconnaissance des formes et travaux du Laboratoire de statistique de l'Université de Paris 6. T. 2 : l'analyse des correspondances), Dunod Paris Bruxelles Montréal, 1973
+ Jean-Paul Benzécri et Al. Pratique de l'analyse des données. T1 (analyse des correspondances. Exposé élémentaire), Dunod Paris, 1984,
+ Jean-Paul Benzécri et Al. Pratique de l'analyse des données. T2 (abrégé théorique. Études de cas modèle), Dunod Paris, 1984
+
+ Ludovic Lebart, Morineau Alain, Piron Marie; Statistique exploratoire multidimensionnelle, Dunod Paris, 1995
+
+ Mathieu Rouaud ; Probabilités, statistiques et analyses multicritères Un livre de 290 pages qui traite de l'ACP (les principes et de nombreux exemples concernant, entre autres, les isolants thermiques et les eaux minérales). Version numérique libre et gratuite.
+ Michel Volle, Analyse des données'', Economica, , 1997,

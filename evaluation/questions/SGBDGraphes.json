@@ -1,0 +1,90 @@
+[
+ {
+  "id": "sgbdgraphes-01",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Quelle différence y a-t-il entre la façon dont une base graphe relie deux enregistrements et une clé étrangère d'un SGBD relationnel ?",
+  "answerable": true,
+  "expected_answer": "Une base orientée graphe parcourt les relations par des pointeurs physiques, alors qu'une clé étrangère n'offre qu'un pointeur logique.",
+  "source": {
+   "file": "SGBDGraphes/base_de_donnees_orientee_graphe.txt",
+   "passage": "les bases de données orientées graphes permettent de parcourir les relations grâce à des pointeurs physiques, ce qui n'est pas le cas des clefs étrangères (des bases relationnelles) qui offrent uniquement des pointeurs logiques."
+  }
+ },
+ {
+  "id": "sgbdgraphes-02",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Neo4j refuse d'effacer un nœud parce qu'il est encore connecté à d'autres. Quelle instruction permet de l'enlever d'un seul coup avec tous ses liens ?",
+  "answerable": true,
+  "expected_answer": "La commande detach delete n, qui supprime le nœud et toutes ses relations.",
+  "source": {
+   "file": "SGBDGraphes/neo4j.txt",
+   "passage": "Il est impossible de supprimer un nœud tant qu'il existera des relations entre ce nœud et un autre. Pour supprimer un nœud et toutes ses relations automatiquement, il existe la commande detach delete n."
+  }
+ },
+ {
+  "id": "sgbdgraphes-03",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "En 2010, quelle part des informaticiens interrogés dans une enquête ignorait jusqu'à l'existence du NoSQL ?",
+  "answerable": true,
+  "expected_answer": "44 % des professionnels de l'informatique sondés n'avaient jamais entendu parler de NoSQL.",
+  "source": {
+   "file": "SGBDGraphes/nosql.txt",
+   "passage": "Lors d'un sondage réalisé en 2010 auprès de professionnels de l'informatique, 44 % des sondés répondaient encore qu'ils n'avaient jamais entendu parler de NoSQL."
+  }
+ },
+ {
+  "id": "sgbdgraphes-04",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Une base RDF ne stocke que les filiations d'une famille. Sans passer par une mise à jour, quelle forme de requête SPARQL produit de nouveaux triplets pour les liens entre oncles et neveux, absents au départ ?",
+  "answerable": true,
+  "expected_answer": "Une requête CONSTRUCT, qui permet d'ajouter des relations comme oncle-neveu non déclarées explicitement dans le graphe initial.",
+  "source": {
+   "file": "SGBDGraphes/sparql.txt",
+   "passage": "Par exemple sur un graphe RDF contenant des informations généalogiques, on pourra par une requête SELECT trouver les parents ou grands-parents d'une personne donnée, et par des requêtes CONSTRUCT ajouter des relations frère-sœur, cousin-cousine, oncle-neveu, qui ne seraient pas explicitement déclarées dans le graphe initial."
+  }
+ },
+ {
+  "id": "sgbdgraphes-05",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Quel profil d'OWL 2 choisir pour un vocabulaire documentaire peu complexe mais peuplé d'énormément d'instances ?",
+  "answerable": true,
+  "expected_answer": "Le profil OWL 2 QL (Query Language), prévu pour les ontologies simples comportant un grand nombre d'individus, comme un thésaurus.",
+  "source": {
+   "file": "SGBDGraphes/web_ontology_language.txt",
+   "passage": "OWL 2 QL (Query Language - pour les ontologies simples avec un grand nombre d'individus, comme un thésaurus par exemple)"
+  }
+ },
+ {
+  "id": "sgbdgraphes-06",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Quel volume de triplets RDF a-t-on obtenu en publiant sous cette forme les Wikipédias anglophone, germanophone et francophone au printemps 2006 ?",
+  "answerable": true,
+  "expected_answer": "47 millions de triplets.",
+  "source": {
+   "file": "SGBDGraphes/resource_description_framework.txt",
+   "passage": "Wikipédia : en avril 2006, le contenu des espaces de noms 0 et 14 (catégories) des versions anglaises, allemande et française a été rendu disponible sous la forme de 47 millions de triplets."
+  }
+ },
+ {
+  "id": "sgbdgraphes-07",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Sur quel port réseau un serveur Neo4j écoute-t-il par défaut les connexions du protocole Bolt ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : Bolt, port, 7687, 7474. Aucune mention du protocole Bolt ni des ports de Neo4j ; les seuls numéros de port cités concernent le DNS (53, 853) et la description générale de TCP et UDP. Le plus proche est SGBDGraphes/neo4j.txt, qui décrit le modèle, Cypher et les usages de Neo4j sans parler de connexion réseau."
+ },
+ {
+  "id": "sgbdgraphes-08",
+  "folder": "SGBDGraphes",
+  "subject": "SGBD Graphes",
+  "question": "Quel langage le W3C a-t-il recommandé en 2017 pour décrire, sous forme de « shapes », les contraintes qu'un graphe RDF doit respecter ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : SHACL, ShEx, shape, valider, validation de graphe, contraintes sur le monde, 2017. Aucune mention de SHACL ; 2017 n'apparaît que pour Microsoft SQL Server. Le plus proche : les articles RDF, RDF Schema et OWL, qui présentent d'autres recommandations du W3C (vocabulaires et ontologies), pas un langage de contraintes de forme."
+ }
+]

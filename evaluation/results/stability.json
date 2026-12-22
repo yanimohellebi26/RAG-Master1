@@ -1,0 +1,1208 @@
+{
+ "config": {
+  "judge_model": "google/gemini-3.8-flash",
+  "repeats": 5
+ },
+ "items": {
+  "hybride/algo-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la perte de vitesse due au cache ne devient notable qu'à partir de plus de 4 millions d'éléments de 64 bits."
+  },
+  "hybride/algo-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (plus de 4 millions d'éléments de 64 bits), tout en expliquant le contexte."
+  },
+  "hybride/algo-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient précisément l'information attendue : le seuil de plus de 4 millions d'éléments de 64 bits à partir duquel la dégradation devient significative."
+  },
+  "hybride/algo-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la perte de vitesse due aux défauts de cache ne devient notable qu'à partir de tableaux de plus de 4 millions d'éléments de 64 bits."
+  },
+  "hybride/algo-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information attendue : la perte de vitesse due au cache devient notable au-delà de 4 millions d'éléments de 64 bits, avec des explications contextuelles correctes."
+  },
+  "hybride/algo-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document tri_rapide.txt. Le seuil de 4 millions d'éléments de 64 bits ainsi que l'explication sur LaMarca, Ladner et Sedgewick sont exactement tirés du texte. La section d'approfondissement pédagogique ne contient aucune contradiction."
+  },
+  "hybride/algo-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'algorithme de Sedgewick (Sedgesort), l'étude de LaMarca et Ladner ainsi que le seuil de 4 millions d'éléments de 64 bits sont exactement issus du document 'tri_rapide.txt'."
+  },
+  "hybride/algo-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'optimisation de Sedgewick (Sedgesort), l'étude de LaMarca et Ladner ainsi que le seuil exact de 4 millions d'éléments de 64 bits sont directement extraits du contexte."
+  },
+  "hybride/algo-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. La valeur du seuil (tableaux de plus de 4 millions d'éléments de 64 bits) ainsi que les explications sur l'optimisation de Sedgewick et l'étude de LaMarca et Ladner proviennent directement du texte."
+  },
+  "hybride/algo-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les informations sur l'optimisation de Sedgewick (Sedgesort), l'étude de LaMarca et Ladner, la cause liée au cache ainsi que le seuil de 4 millions d'éléments de 64 bits proviennent directement du document sur le tri rapide."
+  },
+  "sans_recherche/algo-01/completeness/1": {
+   "score": 0.7,
+   "justification": "La réponse attendue donne un chiffre précis issu d'une étude ou d'un cours spécifique : 'Au-delà de 4 millions d'éléments de 64 bits'. La réponse générée est très verbeuse mais identifie correctement l'ordre de grandeur (dégradation notable lorsque N dépasse le cache L3, mentionnant '> 64 Mo (ex: > 8 millions d'entiers)', ou 1-32 Mo pour la transition). Bien que le chiffre exact (4 millions) ne soit pas explicitement cité comme le seuil unique, l'explication physique et l'ordre de grandeur sont corrects."
+  },
+  "sans_recherche/algo-01/completeness/2": {
+   "score": 0.7,
+   "justification": "La réponse attendue donne une valeur précise : 'Au-delà de 4 millions d'éléments de 64 bits'. La réponse générée est très verbeuse mais identifie le bon ordre de grandeur dans son tableau récapitulatif (transition à partir de 32 Mo, perte notable > 64 Mo soit > 8 millions d'entiers 64 bits, ce qui correspond à l'épuisement du cache L3). La valeur exacte n'est pas explicitement citée, mais l'analyse et l'ordre de grandeur sont corrects."
+  },
+  "sans_recherche/algo-01/completeness/3": {
+   "score": 0.5,
+   "justification": "La réponse attendue donne une valeur précise issue d'une étude ou d'un cours spécifique : 'Au-delà de 4 millions d'éléments de 64 bits'. La réponse générée discute bien du phénomène de cache et propose des ordres de grandeur cohérents (dépassement du cache L3, mention de > 64 Mo / > 8 millions d'entiers pour une perte notable), mais elle est verbeuse et n'identifie pas le chiffre clé précis de 4 millions d'éléments de 64 bits (32 Mo)."
+  },
+  "sans_recherche/algo-01/completeness/4": {
+   "score": 0.5,
+   "justification": "La réponse attendue donne un chiffre précis issu d'une référence/cours précis (au-delà de 4 millions d'éléments de 64 bits). Le modèle ne donne pas ce chiffre exact et admet ne pas avoir le contexte de cours, mais il propose une analyse architecturale correcte et cite un ordre de grandeur cohérent dans son tableau (> 64 Mo / > 8 millions d'entiers)."
+  },
+  "sans_recherche/algo-01/completeness/5": {
+   "score": 0.7,
+   "justification": "La réponse attendue donne une valeur précise issue d'un cours ou d'une étude spécifique (au-delà de 4 millions d'éléments de 64 bits, soit ~32 Mo). Le modèle n'a pas la valeur exacte du cours (il mentionne la transition entre 1 Mo et 32 Mo, et > 64 Mo / 8 millions d'entiers), mais il identifie correctement le mécanisme de débordement du cache L3 et situe le seuil dans le même ordre de grandeur (quelques millions d'éléments)."
+  },
+  "hybride/algo-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations attendues (4+1+1 pour le glouton, et 3+3 pour la solution optimale), tout en fournissant des explications claires et détaillées."
+  },
+  "hybride/algo-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les deux éléments attendus : la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3, avec en plus des explications détaillées."
+  },
+  "hybride/algo-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse fournie répond parfaitement et de manière très détaillée à la question : la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3."
+  },
+  "hybride/algo-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations attendues (4+1+1 pour la stratégie gloutonne, et 3+3 pour la solution optimale), avec des explications détaillées supplémentaires."
+  },
+  "hybride/algo-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations demandées : la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3. Elle fournit en plus une explication détaillée et pédagogique."
+  },
+  "hybride/algo-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'algorithme_glouton.txt', qui mentionne explicitement l'exemple du système de pièces (1, 3, 4) donnant 4+1+1 pour 6 alors que 3+3 est optimal. Les explications étapes par étapes et les liens avec la programmation dynamique sont parfaitement cohérents avec le contexte."
+  },
+  "hybride/algo-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur l'exemple donné dans le document algorithme_glouton.txt (rendre 6 avec les pièces 1, 3, 4 donne 4+1+1 avec l'algorithme glouton, alors que 3+3 est optimal). L'explication détaillée des étapes et les notions associées sont entièrement conformes au contexte."
+  },
+  "hybride/algo-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'algorithme_glouton.txt'. L'exemple précis (pièces de 1, 3, 4 pour rendre 6 donnant 4+1+1 au lieu de 3+3 optimal) est directement issu du texte, et les explications pédagogiques sur le fonctionnement de l'algorithme glouton et la mention de la programmation dynamique sont parfaitement conformes aux documents."
+  },
+  "hybride/algo-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'exemple du rendu de monnaie avec les pièces (1, 3, 4) pour la somme de 6 donnant 4+1+1 au lieu de 3+3 provient textuellement du document algorithme_glouton.txt. L'explication étape par étape découle directement de la définition de l'algorithme glouton, et l'ouverture sur la programmation dynamique s'appuie également sur le document fourni."
+  },
+  "hybride/algo-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'algorithme_glouton.txt'. L'exemple exact (pièces 1, 3, 4 pour rendre 6 donnant 4+1+1 au lieu de l'optimum 3+3) provient textuellement du cours, et les explications pédagogiques étape par étape ainsi que les ouvertures vers la programmation dynamique sont parfaitement cohérentes avec le contexte."
+  },
+  "sans_recherche/algo-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3, avec des explications détaillées."
+  },
+  "sans_recherche/algo-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les résultats attendus : la stratégie gloutonne donne 4+1+1 (ou [4, 1, 1]) et la solution optimale est 3+3 (ou [3, 3]), tout en fournissant des explications détaillées."
+  },
+  "sans_recherche/algo-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations attendues (la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3), avec en plus des explications détaillées et pédagogiques."
+  },
+  "sans_recherche/algo-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La reponse generee est tres detaillee et contient exactement les deux informations attendues : la strategie gloutonne donne 4+1+1 et la solution optimale est 3+3."
+  },
+  "sans_recherche/algo-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations attendues (la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3), avec en plus des explications détaillées."
+  },
+  "hybride/analyseexplo-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : le facteur 9 pour l'algorithme d'approximation polynomial par recherche locale dans le cas euclidien."
+  },
+  "hybride/analyseexplo-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : un facteur 9, en temps polynomial, dans le cas euclidien, par recherche locale."
+  },
+  "hybride/analyseexplo-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues, indiquant clairement le facteur 9 pour l'algorithme d'approximation polynomial par recherche locale dans le cas euclidien."
+  },
+  "hybride/analyseexplo-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'information attendue (un facteur 9 via un algorithme d'approximation polynomial par recherche locale dans le cas euclidien)."
+  },
+  "hybride/analyseexplo-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'information attendue (facteur/ratio de 9 pour un algorithme d'approximation polynomial par recherche locale dans le cas euclidien)."
+  },
+  "hybride/analyseexplo-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse fournit le facteur exact (ratio 9) extrait directement du document 'k_moyennes.txt' avec la citation appropriée. Les questions d'ouverture et explications pédagogiques s'appuient fidèlement sur les documents fournis."
+  },
+  "hybride/analyseexplo-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement le facteur d'approximation (ratio de 9) mentionné dans le document de cours sur les k-moyennes pour une recherche locale en espace euclidien. Les explications supplémentaires sont pédagogiques et cohérentes avec le contexte."
+  },
+  "hybride/analyseexplo-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément le facteur 9 garanti en temps polynomial par recherche locale dans le cas euclidien, en citant directement et fidèlement le document de cours correspondant. Les remarques pédagogiques et d'ouverture sont parfaitement cohérentes avec le contexte."
+  },
+  "hybride/analyseexplo-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'information clé (ratio d'approximation de 9 par recherche locale en temps polynomial dans le cas euclidien) est directement extraite du document de k-moyennes, et les ouvertures pédagogiques s'appuient fidèlement sur les notions présentes dans les documents fournis."
+  },
+  "hybride/analyseexplo-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. L'information demandée (ratio d'approximation de 9 par recherche locale en temps polynomial dans le cas euclidien) est exactement tirée du document fourni, sans aucune hallucination ou contradiction."
+  },
+  "sans_recherche/analyseexplo-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne explicitement le facteur d'approximation de 9 (ou 9 + epsilon) obtenu par recherche locale en temps polynomial pour le cas euclidien, ce qui couvre parfaitement la réponse attendue, avec des explications détaillées en prime."
+  },
+  "sans_recherche/analyseexplo-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne explicitement le facteur 9 (ou 9 + epsilon) garanti par un algorithme de recherche locale en temps polynomial dans le cas euclidien, ce qui couvre parfaitement la réponse attendue."
+  },
+  "sans_recherche/analyseexplo-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée donne explicitement le facteur 9 (ou 9 + epsilon) garanti par recherche locale en temps polynomial dans le cas euclidien, ce qui couvre parfaitement la réponse attendue."
+  },
+  "sans_recherche/analyseexplo-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne explicitement le facteur 9 (ou 9 + epsilon) garanti par un algorithme de recherche locale en temps polynomial dans le cas euclidien, ce qui couvre parfaitement la réponse attendue, avec des explications détaillées supplémentaires."
+  },
+  "sans_recherche/analyseexplo-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'information attendue (le facteur 9, voire 9+epsilon, via recherche locale en temps polynomial) et apporte des explications détaillées et correctes."
+  },
+  "hybride/analyseexplo-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue : 2 axes (2 images) pour un cœur sain et 3 images (3 axes) pour certaines pathologies."
+  },
+  "hybride/analyseexplo-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et précisément toutes les informations attendues (2 axes/images pour un cœur sain, 3 axes/images pour certaines pathologies) et apporte même des détails contextuels supplémentaires."
+  },
+  "hybride/analyseexplo-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues (2 axes/images pour un cœur sain, 3 axes/images pour certaines pathologies), accompagnées de détails supplémentaires pertinents."
+  },
+  "hybride/analyseexplo-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues (2 axes/images pour un cœur sain, 3 axes/images pour certaines pathologies) avec des explications complémentaires pertinentes."
+  },
+  "hybride/analyseexplo-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations demandées : 2 axes (2 images) pour un cœur sain et 3 axes (3 images) pour certaines pathologies, tout en apportant des explications complémentaires pertinentes."
+  },
+  "hybride/analyseexplo-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les valeurs demandées (2 axes pour un cœur sain, 3 axes pour certaines pathologies) sont exactement celles fournies dans le texte, et les explications complémentaires reprennent fidèlement les détails sur la TKL, le filtrage du bruit et la compression mentionnés dans le document."
+  },
+  "hybride/analyseexplo-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question avec les chiffres exacts tirés du contexte (2 axes/images pour le cœur sain, 3 images pour certaines pathologies). Les compléments explicatifs reprennent fidèlement les informations du document sur la TKL, la compression et le débruitage."
+  },
+  "hybride/analyseexplo-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question avec les chiffres exacts tirés du contexte (2 axes/images pour un cœur sain, 3 pour certaines pathologies). Les explications complémentaires sur la TKL, le débruitage et les axes sont également fidèles au document."
+  },
+  "hybride/analyseexplo-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse répond précisément à la question en se basant fidèlement sur le document (2 axes/images pour un cœur sain, 3 pour certaines pathologies). Les explications complémentaires et pédagogiques sont directement issues du texte sur la TKL et le filtrage du bruit."
+  },
+  "hybride/analyseexplo-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question avec les données exactes du contexte (2 axes/images pour un cœur sain, 3 pour certaines pathologies). Les explications complémentaires sur la TKL et le filtrage sont fidèles au texte source."
+  },
+  "sans_recherche/analyseexplo-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : elle précise que 2 axes suffisent pour un cœur sain (en mentionnant 1 à 2 axes, avec 2 axes suffisant pour reconstruire la quasi-totalité) et que pour les pathologies, il en faut au moins 3 (mentionnant 3 à 5 axes)."
+  },
+  "sans_recherche/analyseexplo-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement les deux éléments attendus : 2 axes pour un cœur sain (la réponse mentionne 1 à 2 axes, avec un focus clair sur 2 axes), et 3 axes (ou plus) pour un cœur pathologique."
+  },
+  "sans_recherche/analyseexplo-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : elle précise que 2 axes suffisent pour un cœur sain et qu'il en faut 3 (ou plus) pour un cœur pathologique, tout en fournissant des explications détaillées."
+  },
+  "sans_recherche/analyseexplo-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement les informations attendues : elle indique que 2 axes suffisent pour décrire un cœur sain, et qu'il en faut au moins 3 (3 à 5) pour les pathologies, tout en fournissant des explications détaillées."
+  },
+  "sans_recherche/analyseexplo-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : elle indique que 2 axes suffisent pour décrire un cœur sain, et que 3 axes (ou plus) sont nécessaires pour les pathologies, tout en détaillant le contexte."
+  },
+  "hybride/cloud-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le résultat attendu (180 ms) ainsi que le détail de la formule et du calcul (RTT moyen + 4 * variance = 100 + 4 * 20)."
+  },
+  "hybride/cloud-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète, exacte et reprend la même formule et le même résultat (180 ms = 100 + 4 * 20) que la réponse attendue."
+  },
+  "hybride/cloud-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée donne la valeur exacte (180 ms), la formule utilisée (RTT moyen + 4 * Variance) et le détail du calcul, couvrant ainsi parfaitement toutes les informations attendues."
+  },
+  "hybride/cloud-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (180 ms), la formule utilisée (RTT moyen + 4 * Variance RTT) ainsi que le calcul détaillé (100 + 4 * 20), couvrant ainsi parfaitement toutes les informations attendues."
+  },
+  "hybride/cloud-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le bon résultat (180 ms), détaille la formule correcte (RTT moyen + 4 * Variance) et fournit le calcul explicite, couvrant l'intégralité des informations attendues."
+  },
+  "hybride/cloud-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse utilise exactement la formule fournie dans le document de cours (Délai = RTT moyen + 4 * Variance RTT) et effectue correctement le calcul avec les valeurs de l'énoncé (100 + 4 * 20 = 180 ms). Les questions complémentaires pour aller plus loin s'appuient également fidèlement sur des concepts explicitement présents dans le texte (algorithme de Karn, 3 ACKs dupliqués / retransmission rapide)."
+  },
+  "hybride/cloud-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la formule Délai = RTT moyen + 4 * Variance RTT présente dans le document Cloud & Réseaux -- Document -- transmission_control_protocol.txt. Le calcul est parfaitement exact (100 + 4 * 20 = 180 ms) et les ouvertures pédagogiques font référence à des éléments également présents dans le contexte (algorithme de Karn, 3 ACKs dupliqués)."
+  },
+  "hybride/cloud-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse utilise fidèlement la formule du cours ('Délai = RTT moyen + 4 * Variance RTT') issue de transmission_control_protocol.txt et effectue le calcul demandé de façon parfaitement exacte. Les questions pour aller plus loin s'appuient également directement sur le contexte (algorithme de Karn, 3 ACKs dupliqués / retransmission rapide)."
+  },
+  "hybride/cloud-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse utilise fidèlement la formule du cours (Délai = RTT moyen + 4 * Variance RTT) fournie dans le document TCP et réalise le calcul exact sans aucune hallucination. Les éléments pédagogiques ajoutés à la fin sont également cohérents et ancrés dans le contexte extrait."
+  },
+  "hybride/cloud-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la formule du délai de retransmission TCP fournie dans le document ('Délai = RTT moyen + 4 * Variance RTT') aux valeurs données dans la question. Les prolongements pédagogiques sont également tirés fidèlement du contexte (Algorithme de Karn, 3 ACKs dupliqués / retransmission rapide)."
+  },
+  "sans_recherche/cloud-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le résultat attendu (180 ms) ainsi que le calcul détaillé (RTT + 4 * variance, soit 100 + 4 * 20), avec des explications supplémentaires pertinentes."
+  },
+  "sans_recherche/cloud-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le résultat attendu (180 ms) ainsi que la formule complète et le calcul détaillé (100 + 4 * 20)."
+  },
+  "sans_recherche/cloud-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le résultat attendu (180 ms) ainsi que le détail de la formule et du calcul (RTT + 4 * variance, soit 100 + 4 * 20), tout en fournissant des explications complémentaires pertinentes."
+  },
+  "sans_recherche/cloud-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (180 ms), la formule utilisée (RTT moyen + 4 * variance) et le détail du calcul (100 + 4 * 20), couvrant ainsi parfaitement toutes les informations de la réponse attendue."
+  },
+  "sans_recherche/cloud-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le bon résultat (180 ms) ainsi que la formule et le calcul détaillés (SRTT + 4 * RTTVAR, soit 100 + 4 * 20 = 180 ms), couvrant ainsi l'ensemble des informations attendues."
+  },
+  "hybride/cloud-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le terme attendu ('para-virtualisation') dès la première phrase, puis fournit des explications complémentaires pertinentes."
+  },
+  "hybride/cloud-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le terme attendu ('la para-virtualisation') et fournit des explications complémentaires parfaitement cohérentes."
+  },
+  "hybride/cloud-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'information attendue ('para-virtualisation') dès la première phrase, tout en apportant des détails contextuels pertinents."
+  },
+  "hybride/cloud-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée fournit exactement le terme attendu (la para-virtualisation) et apporte même des explications complémentaires pertinentes."
+  },
+  "hybride/cloud-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le terme exact attendu ('para-virtualisation') et fournit des explications complémentaires parfaitement alignées."
+  },
+  "hybride/cloud-04/faithfulness/1": {
+   "score": 0.95,
+   "justification": "La réponse est directement basée sur le contexte pour identifier la para-virtualisation et citer le document source. Les quelques ajouts techniques (hypercalls, modification du noyau) sont des précisions pédagogiques standard tout à fait cohérentes avec le cours."
+  },
+  "hybride/cloud-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la para-virtualisation en citant directement le texte source. Les compléments apportés (mention des hypercalls, opposition avec la virtualisation complète où l'OS croit dialoguer avec le matériel) relèvent d'élaborations pédagogiques cohérentes avec le document et les standards de l'informatique."
+  },
+  "hybride/cloud-04/faithfulness/3": {
+   "score": 0.95,
+   "justification": "La réponse identifie exactement la bonne technique ('para-virtualisation') en citant mot pour mot le texte du document. Les quelques précisions techniques ajoutées (comme les hypercalls) sont des connaissances informatiques standards cohérentes qui enrichissent la pédagogie sans contredire ni halluciner des faits majeurs."
+  },
+  "hybride/cloud-04/faithfulness/4": {
+   "score": 0.9,
+   "justification": "La réponse identifie parfaitement la technique (para-virtualisation) à partir du document sur la virtualisation et cite fidèlement les passages pertinents. Les quelques détails techniques supplémentaires (terme 'hypercalls', précision sur la modification du noyau) constituent une élaboration pédagogique standard et cohérente sans contredire le contexte."
+  },
+  "hybride/cloud-04/faithfulness/5": {
+   "score": 0.9,
+   "justification": "La réponse identifie parfaitement la technique ('para-virtualisation') en citant mot pour mot le passage pertinent du document. Les quelques précisions techniques supplémentaires (comme les 'hypercalls') constituent des ajouts pédagogiques standards et cohérents qui ne contredisent pas le texte."
+  },
+  "sans_recherche/cloud-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le terme attendu (la paravirtualisation) et fournit en outre des explications détaillées et correctes sur le sujet."
+  },
+  "sans_recherche/cloud-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement et précisément la 'paravirtualisation', fournissant même des explications détaillées et pertinentes."
+  },
+  "sans_recherche/cloud-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le terme exact attendu (la paravirtualisation) et fournit même des explications détaillées supplémentaires."
+  },
+  "sans_recherche/cloud-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le terme exact attendu ('paravirtualisation') et fournit des explications détaillées et correctes."
+  },
+  "sans_recherche/cloud-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement et précisément la 'paravirtualisation', tout en apportant des détails pertinents sur le sujet."
+  },
+  "hybride/cwa-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et cite mot pour mot les deux points essentiels de la réponse attendue : les robots d'indexation n'exécutent pas tous les programmes JavaScript, et le contenu créé n'est donc pas ajouté à l'index."
+  },
+  "hybride/cwa-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations attendues, reprenant même littéralement les phrases clés (les robots n'exécutent pas tous les programmes JavaScript et le contenu n'est donc pas ajouté à l'index), tout en fournissant des explications complémentaires pertinentes."
+  },
+  "hybride/cwa-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et de manière très détaillée tous les points de la réponse attendue : le fait que les robots d'indexation n'exécutent pas tous les programmes JavaScript et que le contenu créé n'est donc pas ajouté à l'index."
+  },
+  "hybride/cwa-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées (les robots d'indexation n'exécutent pas tous les programmes JavaScript, et le contenu ainsi créé n'est donc pas ajouté à l'index du moteur de recherche) et fournit même des détails complémentaires pertinents."
+  },
+  "hybride/cwa-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'ensemble des informations de la réponse attendue, en expliquant que les robots d'indexation n'exécutent pas tous les programmes JavaScript et que par conséquent le contenu généré n'est pas ajouté à l'index du moteur de recherche."
+  },
+  "hybride/cwa-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document `ajax_informatique.txt`, qui explique que les robots d'indexation n'exécutent pas tous les programmes en JavaScript et que par conséquent le contenu ne sera pas indexé. Les ajouts pédagogiques pour expliciter le rendu client/serveur sont cohérents et clarifient le texte sans déformer les faits."
+  },
+  "hybride/cwa-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document `ajax_informatique.txt`, qui explique que les robots d'indexation n'exécutent pas tous les programmes JavaScript et que le contenu créé par JavaScript n'est donc pas ajouté à l'index, tout en mentionnant la comparaison de performance entre serveur PHP et client JavaScript. Les légères reformulations pédagogiques sont parfaitement cohérentes avec le contexte."
+  },
+  "hybride/cwa-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document `ajax_informatique.txt`, qui explique que les robots d'indexation n'exécutent pas tous les programmes JavaScript, ce qui empêche l'ajout du contenu généré à l'index, et mentionne également la comparaison de performance entre serveur (PHP) et client (JavaScript). Les légères reformulations pédagogiques clarifient parfaitement le propos sans inventer de faits contraires."
+  },
+  "hybride/cwa-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'ajax_informatique.txt'. Elle reprend exactement l'explication fournie (les robots n'exécutent pas tous les programmes JavaScript, donc le contenu n'est pas indexé) ainsi que la comparaison avec le serveur PHP, avec de légères reformulations pédagogiques tout à fait conformes."
+  },
+  "hybride/cwa-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document ajax_informatique.txt, citant le fait que les robots d'indexation n'exécutent pas tous les programmes JavaScript et que le contenu n'est donc pas ajouté à l'index, tout en rappelant la comparaison faite dans le texte avec les serveurs PHP. Les formulations complémentaires sont de pures explications pédagogiques clarifiant le mécanisme sans rien déformer."
+  },
+  "sans_recherche/cwa-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que les robots d'indexation analysent le HTML brut et n'exécutent pas toujours (ou difficilement/avec retard/erreurs) le JavaScript, ce qui fait que le contenu généré dynamiquement n'est pas indexé correctement."
+  },
+  "sans_recherche/cwa-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que les robots d'indexation n'exécutent pas forcément/directement le JavaScript et que le contenu généré côté client risque de ne pas être indexé, tout en apportant des détails techniques supplémentaires très précis."
+  },
+  "sans_recherche/cwa-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'idée attendue (les robots d'indexation n'exécutent pas toujours/systématiquement le JavaScript, rendant le HTML vide et le contenu absent de l'index), tout en apportant des détails techniques très pertinents sur le fonctionnement de Googlebot et le rendu côté client."
+  },
+  "sans_recherche/cwa-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement le problème : les robots d'indexation n'exécutent pas toujours (ou pas immédiatement) le JavaScript, ce qui fait que le contenu n'est pas trouvé dans le HTML initial et n'est donc pas indexé correctement."
+  },
+  "sans_recherche/cwa-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et de manière très détaillée l'idée attendue, à savoir que les robots d'indexation n'exécutent pas toujours/immédiatement les scripts JavaScript côté client, ce qui conduit à l'absence du texte généré dans l'index du moteur de recherche."
+  },
+  "hybride/cwa-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue en répondant par la négative, en précisant qu'il suffit de changer les traitements d'interaction avec la base/les données (dans le modèle), et que les vues (les écrans) ne sont pas affectées. Elle reprend même mot pour mot l'extrait du cours correspondant."
+  },
+  "hybride/cwa-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations attendues (la réponse est non, il suffit de changer les traitements d'interaction avec la base car les vues ne sont pas affectées), tout en citant précisément le cours et en apportant des explications complémentaires."
+  },
+  "hybride/cwa-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les éléments de la réponse attendue (réponse négative, seuls les traitements d'interaction avec les données changent, les vues ne sont pas affectées), tout en fournissant des explications complémentaires parfaitement alignées."
+  },
+  "hybride/cwa-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée répond précisément et fidèlement à la question en affirmant qu'il n'y a pas besoin de réécrire les écrans, et cite même mot pour mot l'explication attendue (il suffit de changer les traitements d'interaction avec la base, les vues n'en sont pas affectées)."
+  },
+  "hybride/cwa-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations attendues (non, il suffit de changer les traitements d'interaction avec la base, les vues ne sont pas affectées), et cite même explicitement le passage de cours correspondant tout en apportant des explications complémentaires."
+  },
+  "hybride/cwa-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur l'exemple exact mentionné dans le document `modele_vue_controleur.txt` ('passer d'une base de données de type SQL à XML en changeant simplement les traitements d'interaction avec la base, et les vues ne s'en trouvent pas affectées'). Les développements techniques (interfaces, rôles des composants MVC) sont des élaborations pédagogiques standards et parfaitement cohérentes avec le contexte."
+  },
+  "hybride/cwa-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et mot pour mot sur l'exemple donné dans le document 'modele_vue_controleur.txt' (passage d'une base SQL à XML sans affecter les vues). Les compléments méthodologiques (interfaces, découplage) et les questions pédagogiques à la fin sont cohérents et constituent des élaborations pédagogiques acceptables dans le cadre d'un système universitaire."
+  },
+  "hybride/cwa-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et explicitement sur une phrase exacte du document de cours sur le MVC (« on peut passer d'une base de données de type SQL à XML en changeant simplement les traitements d'interaction avec la base, et les vues ne s'en trouvent pas affectées »). Les ajouts méthodologiques et conseils sont de saines élaborations pédagogiques tout à fait conformes au sujet sans introduire de contradiction."
+  },
+  "hybride/cwa-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur l'exemple exact mentionné dans le document 'modele_vue_controleur.txt' (passage d'une base SQL à XML sans affecter les vues). Les explications complémentaires et ouvertures pédagogiques relèvent de la reformulation et du développement classique en informatique, en totale cohérence avec le document source."
+  },
+  "hybride/cwa-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document `modele_vue_controleur.txt`, citant précisément l'exemple textuel du passage d'une base SQL à XML sans affecter les vues. Les explications complémentaires relèvent de bonnes pratiques pédagogiques standard parfaitement en adéquation avec le contexte et les thèmes du cours."
+  },
+  "sans_recherche/cwa-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse répond explicitement 'Non' à la question, explique clairement que les vues (les écrans) ne sont pas affectées et que seuls les traitements de persistance au niveau du modèle sont modifiés."
+  },
+  "sans_recherche/cwa-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement 'Non' à la question, explique que les vues ne sont pas affectées et précise que seuls les traitements liés à la persistance/stockage des données (le modèle) doivent être modifiés, couvrant ainsi parfaitement la réponse attendue."
+  },
+  "sans_recherche/cwa-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement 'Non' à la question, explique que les vues ne sont pas affectées et précise que seuls les traitements liés à l'accès aux données (dans le Modèle) doivent être modifiés, ce qui couvre parfaitement la réponse attendue tout en apportant des détails pertinents."
+  },
+  "sans_recherche/cwa-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée répond précisément 'Non', explique que les vues (écrans) ne sont pas affectées grâce à la séparation des couches dans MVC, et précise que seuls les traitements liés aux données/à la persistance (le modèle) doivent être modifiés."
+  },
+  "sans_recherche/cwa-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement par la négative, explique que les vues ne sont pas affectées et détaille que seuls les traitements de stockage/interaction avec les données (dans le Modèle) doivent être modifiés. Toutes les informations attendues sont présentes."
+  },
+  "hybride/genielog-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (la citation du cours reprend mot pour mot la réponse attendue), tout en apportant des explications complémentaires pertinentes."
+  },
+  "hybride/genielog-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la réponse attendue (citation mot pour mot du passage clé : non obligatoire, souvent comprise comme imposant le cycle en V mais n'impose que des exigences de processus sans en fixer la chronologie), tout en apportant des explications complémentaires pertinentes."
+  },
+  "hybride/genielog-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et textuellement l'ensemble des informations de la réponse attendue (la citation exacte de la réponse attendue est présente dans la section 1), en plus de détails complémentaires pertinents."
+  },
+  "hybride/genielog-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée répond parfaitement à la question en affirmant 'Non', cite précisément l'idée que la norme est souvent comprise à tort comme imposant le cycle en V alors qu'elle n'impose que des exigences de processus sans fixer la chronologie, reprenant mot pour mot les éléments de la réponse attendue."
+  },
+  "hybride/genielog-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la réponse attendue (citation mot pour mot du passage de cours pertinent : non obligatoire, souvent comprise à tort comme imposant le cycle en V, impose des exigences de processus sans fixer la chronologie), tout en fournissant des explications complémentaires pertinentes."
+  },
+  "hybride/genielog-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle cite et reformule fidèlement l'extrait clé concernant la norme IEC 62304 qui n'impose que des exigences de processus sans en fixer la chronologie, et s'appuie sur les autres documents du contexte pour détailler les alternatives (agilité, TDD, Water-scrum-fall)."
+  },
+  "hybride/genielog-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle répond directement à la question en s'appuyant sur l'extrait textuel exact relatif à la norme IEC 62304 (qui n'impose que des exigences de processus sans en fixer la chronologie), et intègre de manière pertinente les autres éléments du contexte (interprétation par processus interdépendants, hybridation agile, TDD, Water-Scrum-Fall)."
+  },
+  "hybride/genielog-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte fourni. Elle cite et reformule fidèlement l'extrait indiquant que la norme IEC 62304 impose des exigences de processus sans fixer la chronologie, et développe les alternatives (processus interdépendants, agilité/TDD, risque du water-scrum-fall) qui proviennent directement des documents sources."
+  },
+  "hybride/genielog-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et précisément sur le document de cours 'cycle_en_v.txt', qui explicite que la norme IEC 62304 impose des exigences de processus sans en fixer la chronologie et n'impose donc pas le cycle en V. Les compléments sur l'hybridation agile et le water-scrum-fall proviennent également des documents fournis."
+  },
+  "hybride/genielog-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle cite et exploite fidèlement l'extrait de cycle_en_v.txt concernant la norme IEC 62304 (qui n'impose pas le cycle en V mais des exigences de processus sans en fixer la chronologie), ainsi que les éléments sur l'hybridation agile, le TDD et le Water-Scrum-Fall/Vrum présents dans les documents."
+  },
+  "sans_recherche/genielog-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement 'Non', explique que la norme n'impose pas le cycle en V et précise qu'elle impose des exigences sur les processus et les livrables plutôt que sur la méthodologie/chronologie de développement. Toutes les informations attendues sont présentes, avec des détails pertinents supplémentaires."
+  },
+  "sans_recherche/genielog-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement par la négative, explique que la norme IEC 62304 n'impose pas le cycle en V mais des exigences de processus et de livrables sans imposer de chronologie ou méthodologie spécifique, couvrant ainsi parfaitement toutes les informations de la réponse attendue."
+  },
+  "sans_recherche/genielog-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement par la négative, explique que la norme n'impose pas le cycle en V, et précise qu'elle impose des exigences de processus (et livrables) plutôt qu'une méthodologie ou chronologie fixe, couvrant ainsi l'ensemble des points attendus."
+  },
+  "sans_recherche/genielog-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement par la négative, explique que la norme n'impose pas le cycle en V mais se concentre sur les exigences de processus et de livrables, sans imposer de chronologie ou de méthodologie spécifique (possibilité d'utiliser l'Agile, etc.). Toutes les informations attendues sont présentes et enrichies de détails pertinents."
+  },
+  "sans_recherche/genielog-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée répond parfaitement par la négative, explique que la norme IEC 62304 n'impose pas le cycle en V mais fixe des exigences de processus/résultats, et détaille pourquoi cette confusion existe tout en mentionnant que d'autres cycles (itératif, agile) sont possibles."
+  },
+  "hybride/genielog-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement le principe ouvert/fermé (OCP) et explique parfaitement pourquoi il est enfreint (nécessité de modifier la fonction/méthode à chaque ajout d'une nouvelle classe dérivée)."
+  },
+  "hybride/genielog-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique exactement la raison attendue : la méthode doit être modifiée à chaque ajout d'une nouvelle classe dérivée."
+  },
+  "hybride/genielog-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique parfaitement pourquoi il est enfreint (la méthode doit être modifiée à chaque fois qu'une nouvelle classe dérivée est créée)."
+  },
+  "hybride/genielog-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement le principe ouvert/fermé (OCP) et explique précisément pourquoi il est enfreint (la méthode doit être modifiée à chaque ajout d'une classe dérivée). Elle cite même la formulation exacte attendue et propose des explications et exemples complémentaires."
+  },
+  "hybride/genielog-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie parfaitement le principe ouvert/fermé (OCP) et explique exactement pourquoi il est enfreint (la méthode doit être modifiée à chaque ajout d'une nouvelle classe dérivée), reprenant même la citation exacte attendue."
+  },
+  "hybride/genielog-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément le principe ouvert/fermé (OCP) et justifie pourquoi il est enfreint en s'appuyant directement sur le document 'principe_de_substitution_de_liskov.txt'. Les exemples de code et explications sur le polymorphisme constituent une clarification pédagogique standard et pertinente."
+  },
+  "hybride/genielog-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et cite exactement l'explication du document 'principe_de_substitution_de_liskov.txt'. Les exemples de code et explications sur le polymorphisme constituent des clarifications pédagogiques standard parfaitement cohérentes avec le contexte."
+  },
+  "hybride/genielog-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et justifie sa violation exactement selon les éléments fournis dans le document sur le principe de substitution de Liskov. Les explications complémentaires et l'exemple de code sont des clarifications pédagogiques standards parfaitement cohérentes avec le contexte."
+  },
+  "hybride/genielog-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et justifie son non-respect directement à partir de la citation présente dans le document sur le principe de substitution de Liskov. Les explications complémentaires et l'exemple de code constituent des clarifications pédagogiques standards parfaitement alignées avec le contexte."
+  },
+  "hybride/genielog-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et justifie pourquoi il est enfreint en citant et expliquant fidèlement le passage clé du document sur le principe de substitution de Liskov. Les illustrations de code et explications sur le polymorphisme constituent des clarifications pédagogiques standard parfaitement cohérentes avec le contexte."
+  },
+  "sans_recherche/genielog-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe Ouvert/Fermé (OCP) et explique parfaitement pourquoi il est enfreint (la méthode doit être modifiée à chaque ajout d'une nouvelle classe dérivée)."
+  },
+  "sans_recherche/genielog-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe Ouvert/Fermé (OCP) et explique précisément pourquoi il est enfreint (obligation de modifier la méthode à chaque ajout d'une nouvelle classe dérivée), avec en prime des explications détaillées et des exemples."
+  },
+  "sans_recherche/genielog-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le Principe Ouvert/Fermé (OCP) et explique parfaitement pourquoi il est enfreint (la méthode doit être modifiée à chaque ajout d'une nouvelle sous-classe)."
+  },
+  "sans_recherche/genielog-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique parfaitement pourquoi il est enfreint (nécessité de modifier la méthode à chaque ajout d'une nouvelle classe dérivée)."
+  },
+  "sans_recherche/genielog-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique parfaitement pourquoi il est enfreint (obligation de modifier la méthode existante à chaque ajout d'une nouvelle classe dérivée)."
+  },
+  "hybride/ia-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue en explicitant que le coût est au plus 3 fois le coût optimal ($C \\le 3 \\times C^*$) et en expliquant la règle générale avec le coefficient $w$."
+  },
+  "hybride/ia-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue en précisant que le coût obtenu est au plus 3 fois le coût optimal (C <= 3 * C*), et rappelle également la règle générale avec le coefficient w (Weighted A*)."
+  },
+  "hybride/ia-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et de manière détaillée toutes les informations attendues : elle indique clairement que le coût du trajet obtenu est au plus 3 fois le coût minimal (C <= 3 * C*), et généralise la propriété avec le facteur w."
+  },
+  "hybride/ia-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée répond parfaitement et précisément à la question. Elle énonce clairement que le coût du trajet obtenu est au plus 3 fois le coût minimal (C <= 3 * C*) et généralise avec le facteur w (Weighted A*)."
+  },
+  "hybride/ia-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue en explicitant que le coût trouvé est au plus 3 fois le coût minimal (C <= 3 * C*), tout en expliquant la règle générale avec le facteur w (Weighted A*)."
+  },
+  "hybride/ia-01/faithfulness/1": {
+   "score": 0.7,
+   "justification": "La définition de l'admissibilité de A* et le comportement de base sont bien ancrés dans le document fourni. En revanche, le théorème sur A* pondéré (Weighted A*) et la borne formelle de 3 fois le coût optimal ne figurent pas dans le contexte et proviennent de connaissances générales standards en informatique, sans pour autant contredire les documents."
+  },
+  "hybride/ia-01/faithfulness/2": {
+   "score": 0.5,
+   "justification": "La réponse utilise correctement la définition de l'admissibilité issue du document sur A*, mais l'élément central demandé (la borne de Weighted A*, C <= 3 * C*) n'apparaît nulle part dans les documents fournis. C'est une connaissance externe valide en informatique, mais non fondée sur le contexte."
+  },
+  "hybride/ia-01/faithfulness/3": {
+   "score": 0.5,
+   "justification": "La réponse s'appuie sur la définition de l'admissibilité présente dans le document algorithme_a_etoile.txt, mais l'élément central demandé par la question (Weighted A*, la borne C <= 3 * C* et la w-admissibilité) ne figure pas du tout dans le contexte fourni et relève de connaissances externes."
+  },
+  "hybride/ia-01/faithfulness/4": {
+   "score": 0.7,
+   "justification": "La réponse utilise correctement la définition d'admissibilité issue du document pour A*, mais la notion de Weighted A* et la borne C <= 3 * C* ne figurent nulle part dans le contexte fourni. Il s'agit d'un ajout de connaissances générales exactes en informatique théorique qui répond directement à la question posée sans contredire les documents."
+  },
+  "hybride/ia-01/faithfulness/5": {
+   "score": 0.7,
+   "justification": "La réponse s'appuie correctement sur le document pour définir l'admissibilité de A* et le rôle d'une heuristique qui ne surestime jamais. Le résultat sur Weighted A* et la borne C <= 3 * C* n'est pas présent dans le texte mais constitue un ajout de connaissance générale standard en IA directement sollicité par la question sans contredire le contexte."
+  },
+  "sans_recherche/ia-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue en expliquant clairement que le coût du trajet obtenu est au plus 3 fois le coût minimal (ou optimal), et mentionne explicitement la généralisation avec un facteur w."
+  },
+  "sans_recherche/ia-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et de manière très détaillée l'information attendue : le coût du trajet trouvé est au plus 3 fois le coût optimal (borne w fois le coût minimal pour Weighted A*)."
+  },
+  "sans_recherche/ia-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue en explicitant que le coût trouvé est au plus 3 fois le coût optimal (borne w fois le coût minimal pour Weighted A*), tout en fournissant des explications claires et détaillées."
+  },
+  "sans_recherche/ia-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'information attendue : le coût du trajet obtenu est au plus 3 fois le coût optimal (ou minimal), en expliquant également le principe général du A* pondéré (au plus w fois le coût minimal)."
+  },
+  "sans_recherche/ia-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique clairement que le coût du trajet obtenu est au plus 3 fois le coût optimal, en mentionnant également la règle générale avec un facteur w (Weighted A*)."
+  },
+  "hybride/ia-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : l'année (1996) et l'ensemble des auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola)."
+  },
+  "hybride/ia-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : l'année 1996 et l'ensemble des auteurs mentionnés (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola)."
+  },
+  "hybride/ia-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète et exacte. Elle mentionne l'année 1996 ainsi que l'ensemble des auteurs attendus (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola)."
+  },
+  "hybride/ia-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'année (1996) et l'ensemble des auteurs attendus (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola)."
+  },
+  "hybride/ia-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'année (1996) et la liste complète des auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola) attendus."
+  },
+  "hybride/ia-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. La date (1996) et les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman, Alex Smola) sont directement issus du document sur les SVM, et les définitions de classification/régression proviennent fidèlement du document sur l'apprentissage supervisé."
+  },
+  "hybride/ia-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'année (1996) et les auteurs (Vapnik, Drucker, Burges, Kaufman, Smola) proviennent directement de la section 'SVM pour la régression'. Le complément pédagogique sur la distinction classification/régression provient fidèlement du document sur l'apprentissage supervisé."
+  },
+  "hybride/ia-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. La date (1996) et les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola) pour l'adaptation des SVM à la régression sont exactement ceux mentionnés dans le document, tout comme les explications sur la classification et la régression issues du document sur l'apprentissage supervisé."
+  },
+  "hybride/ia-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les noms des auteurs, l'année 1996 ainsi que les définitions de la régression et de la classification sont directement issus des documents fournis."
+  },
+  "hybride/ia-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. La date (1996) et les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman, Alex Smola) sont directement issus du document sur les SVM, et les compléments sur la régression proviennent fidèlement du document sur l'apprentissage supervisé."
+  },
+  "sans_recherche/ia-04/completeness/1": {
+   "score": 0.7,
+   "justification": "L'année (1996) est correcte. Concernant les auteurs, la réponse mentionne Vladimir Vapnik et Alex Smola, mais omet Harris Drucker, Chris Burges et Linda Kaufman qui sont co-auteurs de l'article fondateur de 1996."
+  },
+  "sans_recherche/ia-04/completeness/2": {
+   "score": 0.7,
+   "justification": "L'année (1996) est correcte. Concernant les auteurs, la réponse mentionne Vladimir Vapnik et Alex Smola, mais omet Harris Drucker, Chris Burges et Linda Kaufman."
+  },
+  "sans_recherche/ia-04/completeness/3": {
+   "score": 0.7,
+   "justification": "L'annee (1996) est correcte. Deux des auteurs principaux sont mentionnes (Vladimir Vapnik et Alex Smola), mais trois co-auteurs manquent par rapport a la reponse attendue (Harris Drucker, Chris Burges et Linda Kaufman)."
+  },
+  "sans_recherche/ia-04/completeness/4": {
+   "score": 0.7,
+   "justification": "La date (1996) est correcte et deux auteurs majeurs sont mentionnés (Vladimir Vapnik et Alex Smola). Cependant, les trois autres co-auteurs attendus (Harris Drucker, Chris Burges et Linda Kaufman) ne sont pas mentionnés."
+  },
+  "sans_recherche/ia-04/completeness/5": {
+   "score": 0.7,
+   "justification": "L'année (1996) est correcte. Deux des auteurs clés sont mentionnés (Vladimir Vapnik et Alex Smola), mais il manque trois co-auteurs cités dans la réponse attendue (Harris Drucker, Chris Burges et Linda Kaufman)."
+  },
+  "hybride/logique-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et fidèlement toutes les informations de la réponse attendue, en citant précisément le fait que le temps d'exécution peut varier d'un temps constant à un temps exponentiel selon les heuristiques pour certaines classes d'instances, tout en apportant des explications complémentaires pertinentes."
+  },
+  "hybride/logique-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : l'impact est énorme/drastique, pouvant aller d'un temps d'exécution constant pour certaines heuristiques à un temps exponentiel pour d'autres sur certaines classes d'instances."
+  },
+  "hybride/logique-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et textuellement l'ensemble des éléments de la réponse attendue (impact énorme/drastique, temps constant pour certaines heuristiques vs exponentiel pour d'autres sur certaines classes d'instances), tout en apportant des explications supplémentaires."
+  },
+  "hybride/logique-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (variation d'un temps constant à un temps exponentiel selon les heuristiques pour certaines classes d'instances) et apporte des explications détaillées supplémentaires."
+  },
+  "hybride/logique-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et textuellement l'information attendue (temps d'exécution constant pour certaines heuristiques et exponentiel pour d'autres pour certaines classes d'instances de SAT), tout en fournissant des explications complémentaires pertinentes."
+  },
+  "hybride/logique-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question posée en citant explicitement le contexte (variation d'un temps constant à un temps exponentiel selon l'heuristique de branchement). Les explications complémentaires et les ouvertures pédagogiques s'appuient fidèlement sur les documents fournis (règles de propagation unitaire, littéral pur, backtracking non-chronologique, apprentissage de clauses, NP-complétude)."
+  },
+  "hybride/logique-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie fidèlement et précisément sur le texte source concernant DPLL (la variation allant d'un temps constant à un temps exponentiel selon l'heuristique de branchement). Les explications complémentaires et les ouvertures sont parfaitement conformes au contexte et relèvent d'élaborations pédagogiques claires."
+  },
+  "hybride/logique-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse répond précisément à la question posée en citant fidèlement le document source (variation entre temps constant et exponentiel). Les explications complémentaires et les ouvertures pédagogiques s'appuient fidèlement sur le texte fourni sans aucune hallucination ou contradiction."
+  },
+  "hybride/logique-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse répond précisément à la question posée en s'appuyant directement sur le contexte (le temps peut varier de constant à exponentiel selon l'heuristique de branchement). Les explications complémentaires sur le backtracking, la propagation unitaire, le backjumping et l'apprentissage de clauses sont toutes fidèles au document fourni."
+  },
+  "hybride/logique-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse répond précisément à la question en s'appuyant directement sur la citation exacte du contexte (« temps d'exécution est constant pour certaines heuristiques de branchement et exponentiel pour d'autres »). Les explications complémentaires et les ouvertures pédagogiques restent strictement cohérentes avec les documents fournis (propagation unitaire, backjumping, apprentissage de clauses, NP-complétude de SAT)."
+  },
+  "sans_recherche/logique-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que l'impact est énorme/dramatique, pouvant faire varier le temps de calcul d'un temps quasi-instantané (linéaire/polynomial ou quelques étapes) à un temps exponentiel selon l'heuristique de branchement choisie."
+  },
+  "sans_recherche/logique-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que la variation est énorme (extrêmement dramatique) et peut faire passer le temps d'exécution d'un temps quasi-instantané (linéaire/polynomial) à un temps exponentiel selon l'heuristique de branchement choisie, en apportant des détails pertinents."
+  },
+  "sans_recherche/logique-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement l'information attendue : elle explique que l'impact est énorme/dramatique, allant d'un temps quasi-instantané (linéaire/polynomial, voire constant dans l'esprit) à exponentiel selon les heuristiques de branchement."
+  },
+  "sans_recherche/logique-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse explique parfaitement que l'impact est énorme/dramatique et mentionne explicitement le contraste entre un temps quasi-instantané (linéaire/polynomial ou constant) et un temps exponentiel selon l'heuristique de branchement choisie."
+  },
+  "sans_recherche/logique-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que l'impact est énorme/dramatique, pouvant faire varier le temps de calcul d'un temps quasi-instantané (linéaire/polynomial ou quelques microsecondes) à un temps exponentiel, le tout largement argumenté et illustré."
+  },
+  "hybride/logique-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Keith Clark, l'année 1978, et la complétion du programme logique comme transformation de référence."
+  },
+  "hybride/logique-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Keith Clark, l'année 1978, et la complétion du programme logique."
+  },
+  "hybride/logique-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Keith Clark, l'année 1978, et la complétion du programme logique."
+  },
+  "hybride/logique-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Keith Clark, 1978, et la complétion du programme (complétion de Clark). Elle apporte même des explications détaillées supplémentaires."
+  },
+  "hybride/logique-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète et précise : elle mentionne Keith Clark, l'année 1978, et la transformation par la complétion du programme (complétion de Clark)."
+  },
+  "hybride/logique-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Keith Clark (1978) et la complétion du programme logique (transformation de 'si' en 'si et seulement si') en se basant fidèlement et rigoureusement sur le document negation_par_l_echec.txt. Les explications et exemples donnés sont totalement conformes au texte source."
+  },
+  "hybride/logique-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte fourni (Keith Clark en 1978, la complétion du programme transformant 'si' en 'si et seulement si', et l'explication du mécanisme). Les questions d'approfondissement s'appuient également sur les éléments du texte (hypothèse du monde clos, Michael Gelfond)."
+  },
+  "hybride/logique-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'negation_par_l_echec.txt'. Elle identifie correctement Keith Clark en 1978 ainsi que la transformation par complétion du programme (remplacement du 'si' par 'si et seulement si', distribution de la négation). Les détails explicatifs et les ouvertures sont parfaitement cohérents avec le contexte."
+  },
+  "hybride/logique-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'negation_par_l_echec.txt'. Keith Clark (1978) et la sémantique par complétion du programme (remplacement du 'si' par 'si et seulement si') y sont explicitement décrits, y compris les détails de l'exemple et les liens vers l'hypothèse du monde clos et Gelfond."
+  },
+  "hybride/logique-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Keith Clark (1978) et la complétion du programme logique (interprétation des implications en 'si et seulement si'), directement d'après le document 'negation_par_l_echec.txt'. Les explications et l'exemple illustratif sont fidèles et cohérents avec les explications du contexte."
+  },
+  "sans_recherche/logique-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : Keith Clark, 1978, et la complétion du programme (complétion de Clark), avec en plus des explications détaillées."
+  },
+  "sans_recherche/logique-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement Keith Clark, l'année 1978, ainsi que la transformation du programme (la complétion du programme / Clark's completion), avec des explications très détaillées."
+  },
+  "sans_recherche/logique-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement toutes les informations attendues : Keith Clark, l'année 1978, et la transformation par complétion du programme (complétion de Clark). Elle fournit également des détails et explications pertinents."
+  },
+  "sans_recherche/logique-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées (Keith Clark, 1978, et la complétion du programme / complétion de Clark), et fournit même des explications détaillées supplémentaires."
+  },
+  "sans_recherche/logique-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : Keith Clark, 1978, et la complétion du programme logique, avec en plus des explications détaillées."
+  },
+  "hybride/sgbdgraphes-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et de manière très détaillée l'opposition entre le pointeur logique (clé étrangère) et le pointeur physique (base graphe)."
+  },
+  "hybride/sgbdgraphes-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (pointeur logique pour la clé étrangère du SGBD relationnel vs pointeur physique pour la base orientée graphe), tout en apportant des explications détaillées et pertinentes."
+  },
+  "hybride/sgbdgraphes-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (la distinction entre pointeur logique pour la clé étrangère relationnelle et pointeur physique pour la base orientée graphe), tout en apportant des explications détaillées et conformes."
+  },
+  "hybride/sgbdgraphes-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la distinction fondamentale entre le pointeur logique (clé étrangère) et le pointeur physique (base graphe), tout en développant et illustrant le concept de manière très claire."
+  },
+  "hybride/sgbdgraphes-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et explicitement l'information attendue : les bases orientées graphe utilisent des pointeurs physiques alors que les clés étrangères en relationnel ne sont que des pointeurs logiques. Elle développe également de manière détaillée et pertinente ces concepts."
+  },
+  "hybride/sgbdgraphes-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle reprend précisément l'opposition entre pointeurs logiques (clés étrangères nécessitant des jointures/index dans les SGBDR) et pointeurs physiques (adjacence directe par arcs dans les bases graphes), en utilisant fidèlement les exemples (client -> véhicule -> pneu) et les citations des documents."
+  },
+  "hybride/sgbdgraphes-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'opposition clé étrangère (pointeur logique nécessitant des jointures et index) vs relation graphe (pointeur physique, adjacence entre voisins, traversée directe sans jointure) provient directement des extraits, de même que l'exemple de la chaîne Client -> Véhicule -> Pneus."
+  },
+  "hybride/sgbdgraphes-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle reprend exactement les notions de pointeurs logiques (clés étrangères nécessitant des jointures/index) versus pointeurs physiques (adjacence directe par arcs/noeuds), ainsi que l'exemple Client -> Véhicule -> Pneus issu du document sur les bases orientées graphe."
+  },
+  "hybride/sgbdgraphes-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur les documents fournis (notamment 'base_de_donnees_orientee_graphe.txt'), reprenant avec exactitude les concepts de pointeurs logiques (clés étrangères avec jointures/index) versus pointeurs physiques (adjacence directe par arcs). L'exemple du pneu/véhicule/client est également tiré directement du contexte."
+  },
+  "hybride/sgbdgraphes-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie très précisément sur les extraits fournis (notamment la distinction explicite entre pointeurs logiques pour les clés étrangères et pointeurs physiques/adjacence pour les bases graphes, ainsi que l'exemple Client-Véhicule-Pneu). Les compléments explicatifs sont entièrement cohérents avec le contexte."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement la différence essentielle : la base graphe utilise des pointeurs physiques directs, tandis que la clé étrangère en relationnel constitue un lien logique (qui nécessite une résolution par index/jointure)."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la distinction attendue entre pointeur/liaison physique (base graphe) et pointeur/liaison logique (clé étrangère dans un SGBDR), en fournissant en plus des explications détaillées."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la distinction attendue : elle explique clairement que la clé étrangère est une liaison logique (sans pointeur direct, nécessitant une jointure/recherche) tandis que la base graphe utilise des liaisons/pointeurs physiques directs vers les voisins."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la distinction clé attendue : la base graphe utilise des pointeurs physiques directs, tandis que la clé étrangère du modèle relationnel est une liaison logique."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : elle explique que la clé étrangère est une liaison logique (absence de lien physique direct, pointeur logique), tandis que la base graphe utilise des liaisons directes via des pointeurs physiques."
+  },
+  "hybride/sgbdgraphes-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la forme de requête requise (CONSTRUCT) et explique parfaitement son fonctionnement dans ce cas précis, allant même jusqu'à donner un exemple de requête complet."
+  },
+  "hybride/sgbdgraphes-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement et de manière très détaillée la forme de requête CONSTRUCT et explique parfaitement comment elle permet d'engendrer de nouveaux triplets (relations oncle-neveu) non déclarés explicitement au départ, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "hybride/sgbdgraphes-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique comment elle permet d'ajouter de nouveaux triplets (notamment oncle-neveu) sans modifier la base, allant même au-delà avec des exemples concrets."
+  },
+  "hybride/sgbdgraphes-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement la forme de requête CONSTRUCT et explique qu'elle permet d'engendrer de nouveaux triplets/relations (comme oncle-neveu) non déclarés explicitement dans le graphe initial, couvrant parfaitement la réponse attendue avec des détails supplémentaires pertinents."
+  },
+  "hybride/sgbdgraphes-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la forme de requête CONSTRUCT et explique qu'elle permet de générer de nouveaux triplets non déclarés explicitement sans mettre à jour la base, citant même textuellement l'exemple mentionné dans la réponse attendue."
+  },
+  "hybride/sgbdgraphes-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la forme de requête SPARQL requise (CONSTRUCT), s'appuyant directement sur le texte du document 'sparql.txt' qui cite exactement cet exemple de relations oncle-neveu. L'exemple de code et les explications pédagogiques clarifient parfaitement le concept sans contredire ni inventer de faits non conformes au contexte."
+  },
+  "hybride/sgbdgraphes-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement la requête CONSTRUCT comme indiqué dans le document sparql.txt, citant même l'exemple généalogique textuel du document. L'illustration concrète de la requête est une élaboration pédagogique standard et tout à fait cohérente avec la syntaxe SPARQL et le contexte."
+  },
+  "hybride/sgbdgraphes-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la forme de requête CONSTRUCT conformément au document sparql.txt, qui cite textuellement cet exemple généalogique (relations frère-sœur, cousin-cousine, oncle-neveu). Les développements pédagogiques (l'écriture concrète de la requête SPARQL et le lien avec Prolog) respectent entièrement les règles de la logique de graphe et clarifient la notion sans introduire d'inexactitude factuelle."
+  },
+  "hybride/sgbdgraphes-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la forme de requête CONSTRUCT conformément au document sparql.txt, en citant l'exemple exact donné dans le cours (relations oncle-neveu sur un graphe généalogique). L'illustration concrète de la requête SPARQL et l'élaboration pédagogique respectent parfaitement les standards du sujet sans contredire ni inventer de faits incompatibles avec le contexte."
+  },
+  "hybride/sgbdgraphes-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement la forme de requête CONSTRUCT, directement mentionnée dans le document sparql.txt avec exactement l'exemple généalogique des relations oncle-neveu. L'exemple de code SPARQL fourni illustre de manière pédagogique et fidèle ce fonctionnement."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement la requête CONSTRUCT et explique parfaitement son rôle pour produire de nouveaux triplets RDF sans modifier la base, en illustrant précisément avec le cas des liens oncle-neveu."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie clairement la requête CONSTRUCT et explique parfaitement son rôle dans la création de nouveaux triplets non déclarés explicitement, sans mise à jour du graphe initial. Elle donne même un exemple complet."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique comment elle permet de déduire et produire de nouveaux triplets RDF pour la relation oncle-neveu sans modifier la base, allant même jusqu'à fournir la requête complète."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique qu'elle permet de générer de nouveaux triplets RDF sans modifier la base, avec en prime un exemple précis pour la relation oncle-neveu."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse identifie clairement la forme de requête CONSTRUCT et explique parfaitement son rôle dans la création de nouveaux triplets non présents initialement, avec en prime des explications détaillées et un exemple complet."
+  },
+  "hybride/sgd-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée liste exactement les trois index attendus : (pays, ville, rue), (pays, ville) et (pays), tout en expliquant clairement la règle des préfixes les plus à gauche (leftmost prefix)."
+  },
+  "hybride/sgd-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement la liste des index attendus : (pays, ville, rue), (pays, ville) et (pays), tout en explicitant la règle de l'ordre des premières colonnes (de gauche à droite)."
+  },
+  "hybride/sgd-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les trois index attendus ((pays, ville, rue), (pays, ville), et (pays)) et explique clairement la règle sous-jacente des préfixes les plus à gauche."
+  },
+  "hybride/sgd-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée liste exactement les trois index attendus ((pays, ville, rue), (pays, ville) et (pays)) et explique le principe de l'ordre des premières colonnes."
+  },
+  "hybride/sgd-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée liste exactement les trois index attendus ((pays, ville, rue), (pays, ville), et (pays)) et explique le principe de l'ordre des préfixes les plus à gauche de manière claire et détaillée."
+  },
+  "hybride/sgd-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse applique directement et fidèlement la règle sur les index multi-colonnes issue du document 'index_base_de_donnees.txt' à l'exemple donné. Les explications complémentaires et les rappels sur les performances en écriture sont également parfaitement fondés sur le contexte."
+  },
+  "hybride/sgd-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle applique directement la règle sur les index multi-colonnes énoncée dans le document 'index_base_de_donnees.txt' (un index (c1,c2,c3,c4) peut être utilisé comme (c1,c2,c3), (c1,c2) ou (c1)) et cite fidèlement les impacts de performance en écriture. Les clarifications apportées sont pédagogiques et cohérentes."
+  },
+  "hybride/sgd-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Elle applique directement la règle citée sur les index multi-colonnes ((c1,c2,c3,c4) utilisable comme (c1,c2,c3), (c1,c2) ou (c1)) et réutilise de manière pertinente le passage sur l'impact des index lors des modifications/insertions. Les clarifications pédagogiques sont parfaitement cohérentes avec le document."
+  },
+  "hybride/sgd-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle applique directement la règle sur les index multi-colonnes issue du document 'index_base_de_donnees.txt' à l'exemple donné par l'utilisateur, cite les bons passages et ajoute des explications pédagogiques claires et cohérentes sans aucune hallucination."
+  },
+  "hybride/sgd-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement et fidèlement la règle extraite du document 'index_base_de_donnees.txt' concernant l'utilisation partielle des index multi-colonnes dans l'ordre des colonnes, ainsi que les impacts sur les performances. Les explications et exemples pédagogiques clarifient parfaitement le contexte sans aucune hallucination."
+  },
+  "sans_recherche/sgd-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les trois index attendus ((pays), (pays, ville), (pays, ville, rue)) et explique clairement la règle du préfixe à gauche (premières colonnes dans l'ordre)."
+  },
+  "sans_recherche/sgd-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La reponse generee liste exactement les memes index que la reponse attendue : (pays), (pays, ville) et (pays, ville, rue), tout en expliquant clairement la regle du prefixe le plus a gauche."
+  },
+  "sans_recherche/sgd-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée liste exactement les trois index attendus : (pays), (pays, ville), et (pays, ville, rue), tout en expliquant clairement la règle du préfixe le plus à gauche."
+  },
+  "sans_recherche/sgd-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les trois index attendus ((pays), (pays, ville), (pays, ville, rue)) et explique clairement la règle du préfixe le plus à gauche."
+  },
+  "sans_recherche/sgd-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les index attendus ((pays), (pays, ville), (pays, ville, rue)) et explique clairement la règle du préfixe le plus à gauche."
+  },
+  "hybride/sgd-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('légère augmentation de la hauteur moyenne de l'arbre'), tout en l'expliquant et en la développant."
+  },
+  "hybride/sgd-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('augmentation de la hauteur moyenne de l'arbre') tout en fournissant des explications complémentaires pertinentes."
+  },
+  "hybride/sgd-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (l'augmentation de la hauteur moyenne de l'arbre), tout en l'expliquant et en apportant du contexte supplémentaire."
+  },
+  "hybride/sgd-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('Augmentation de la hauteur moyenne de l'arbre') et l'explique en détail."
+  },
+  "hybride/sgd-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (l'augmentation de la hauteur moyenne de l'arbre), et apporte même des explications détaillées supplémentaires."
+  },
+  "hybride/sgd-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'information clé (« légère augmentation de la hauteur moyenne de l'arbre ») est directement extraite du document arbre_b.txt. Les explications complémentaires (I/O disque, nœuds moins remplis) constituent des clarifications pédagogiques standard et parfaitement cohérentes avec le contexte des SGBD et des arbres B."
+  },
+  "hybride/sgd-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. L'élément clé demandé ('une légère augmentation de la hauteur moyenne de l'arbre') est directement extrait du document arbre_b.txt. Les explications complémentaires sur l'impact de la hauteur et les I/O disques constituent des élaborations pédagogiques standards et pertinentes qui ne contredisent pas le texte."
+  },
+  "hybride/sgd-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. L'information clé (légère augmentation de la hauteur moyenne de l'arbre) est textuellement présente dans le document arbre_b.txt. Les explications complémentaires (I/O disque, nœuds moins remplis) sont des clarifications pédagogiques standards et pertinentes sans contradiction."
+  },
+  "hybride/sgd-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'information présente dans le texte source (arbre_b.txt) : la contrepartie de l'éclatement préventif est une légère augmentation de la hauteur moyenne de l'arbre. Les explications complémentaires sur l'impact de la hauteur sur les recherches en SGBD sont des élaborations pédagogiques standards et parfaitement cohérentes."
+  },
+  "hybride/sgd-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. L'information clé (« La contrepartie en est une légère augmentation de la hauteur moyenne de l'arbre ») est directement extraite du document sur l'arbre B. Les explications complémentaires (I/O disque, nœuds moins remplis) sont des élaborations pédagogiques standard et pertinentes qui clarifient la notion sans inventer de faits contradictoires."
+  },
+  "sans_recherche/sgd-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse attendue (l'augmentation de la hauteur moyenne de l'arbre) est explicitement mentionnée et expliquée dans la réponse générée (point 2 : 'Une augmentation de la hauteur de l'arbre plus rapide')."
+  },
+  "sans_recherche/sgd-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient explicitement l'information attendue (l'augmentation de la hauteur de l'arbre, au point 2 et dans le tableau récapitulatif), tout en apportant des explications détaillées et correctes sur le mécanisme."
+  },
+  "sans_recherche/sgd-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue en expliquant clairement dans le point 2 (ainsi que dans le tableau récapitulatif) que le prix à payer est une augmentation de la hauteur de l'arbre, tout en détaillant le mécanisme sous-jacent."
+  },
+  "sans_recherche/sgd-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue (mentionnée explicitement au point 2 et dans le tableau récapitulatif : augmentation de la hauteur de l'arbre), tout en fournissant des explications détaillées et pertinentes."
+  },
+  "sans_recherche/sgd-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient explicitement l'information attendue (l'augmentation de la hauteur de l'arbre, au point 2 et dans le tableau récapitulatif), tout en apportant des explications détaillées et correctes sur le mécanisme."
+  },
+  "hybride/systdistri-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse fournie est parfaitement complète et exacte : elle mentionne explicitement la proportion requise (plus des deux tiers des participants doivent être loyaux/honnêtes) et fait référence au problème des généraux byzantins avec messages oraux (non signés)."
+  },
+  "hybride/systdistri-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et explicitement tous les éléments de la réponse attendue : la proportion de plus des deux tiers de participants loyaux/honnêtes, ainsi que la référence au problème des généraux byzantins avec messages oraux (non protégés contre la falsification)."
+  },
+  "hybride/systdistri-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement les informations demandées : plus des deux tiers de participants loyaux/honnêtes, et fait explicitement la référence au problème des généraux byzantins avec messages oraux."
+  },
+  "hybride/systdistri-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et explicitement toutes les informations attendues (plus des deux tiers des participants loyaux, mention du problème des généraux byzantins avec messages oraux), tout en apportant des explications détaillées et rigoureuses."
+  },
+  "hybride/systdistri-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et explicitement toutes les informations attendues (plus des deux tiers des participants doivent être loyaux, et la référence au problème des généraux byzantins avec messages oraux)."
+  },
+  "hybride/systdistri-01/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au document 'probleme_des_generaux_byzantins.txt'. Elle reprend exactement la condition démontrée pour les messages oraux (plus des deux tiers de participants loyaux) ainsi que l'exemple d'un traître confondant deux généraux. Les formulations mathématiques standard (N >= 3f + 1) et les explications sur les messages écrits relèvent d'une excellente pédagogie directement ancrée dans le texte source."
+  },
+  "hybride/systdistri-01/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'affirmation principale selon laquelle plus des deux tiers des participants doivent être loyaux (messages oraux/non falsifiables) provient directement du texte sur le problème des généraux byzantins. Les reformulations mathématiques (N >= 3f + 1) et les détails sur les messages écrits et les preuves de travail/enjeu sont des clarifications pédagogiques standards parfaitement alignées avec le contexte."
+  },
+  "hybride/systdistri-01/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'probleme_des_generaux_byzantins.txt'. Elle reprend exactement la condition des 'plus des deux tiers' de participants loyaux pour les messages oraux (non protégés contre la falsification), et les élaborations mathématiques (N >= 3f + 1) et explications sont des clarifications pédagogiques standards parfaitement conformes au contexte."
+  },
+  "hybride/systdistri-01/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'probleme_des_generaux_byzantins.txt'. Elle identifie correctement la proportion requise (strictement plus des deux tiers de participants loyaux) dans le cas de messages oraux (non protégés contre la falsification) et cite fidèlement les éléments clés du texte, avec des clarifications mathématiques et pédagogiques cohérentes."
+  },
+  "hybride/systdistri-01/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'probleme_des_generaux_byzantins.txt'. Elle reprend exactement la condition démontrée pour les messages oraux (plus des deux tiers de généraux loyaux), le cas des messages écrits infalsifiables, ainsi que la mention de la preuve de travail et de la preuve d'enjeu. Les formulations mathématiques usuelles (N >= 3f + 1) et explications pédagogiques clarifient parfaitement le texte sans introduire d'erreur factuelle."
+  },
+  "sans_recherche/systdistri-01/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : elle mentionne clairement que la part de participants honnêtes doit être strictement supérieure à deux tiers, et fait explicitement référence au problème des généraux byzantins (notamment dans le cadre sans signatures infalsifiables / messages oraux)."
+  },
+  "sans_recherche/systdistri-01/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète, exacte et couvre tous les éléments attendus (plus des deux tiers de participants honnêtes, référence explicite au problème des généraux byzantins et absence de signatures/messages oraux)."
+  },
+  "sans_recherche/systdistri-01/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement toutes les informations attendues : la part requise (strictement plus des deux tiers) et la référence explicite au problème des généraux byzantins (notamment dans sa version sans cryptographie / messages oraux)."
+  },
+  "sans_recherche/systdistri-01/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète et très détaillée. Elle mentionne explicitement la condition requise (strictement plus des deux tiers de participants honnêtes) ainsi que le contexte théorique associé (le problème des généraux byzantins sans signature/messages oraux)."
+  },
+  "sans_recherche/systdistri-01/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement toutes les informations attendues : elle mentionne explicitement le problème des généraux byzantins (notamment sans signatures/falsification possible) et indique précisément qu'il faut plus des deux tiers de participants honnêtes (N >= 3f + 1)."
+  },
+  "hybride/systdistri-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée fournit exactement l'information attendue (100 instances Amazon EC2), avec des détails contextuels supplémentaires pertinents."
+  },
+  "hybride/systdistri-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'information attendue (100 instances Amazon EC2), avec des détails contextuels supplémentaires pertinents."
+  },
+  "hybride/systdistri-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (100 instances Amazon EC2), avec des détails contextuels supplémentaires pertinents."
+  },
+  "hybride/systdistri-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'information attendue ('100 instances Amazon EC2') et ajoute même des précisions contextuelles pertinentes."
+  },
+  "hybride/systdistri-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (100 instances Amazon EC2), avec des détails contextuels supplémentaires pertinents."
+  },
+  "hybride/systdistri-04/faithfulness/1": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Elle mentionne correctement les 100 instances Amazon EC2, les 4 To d'images raw TIFF sur S3 et les 11 millions de fichiers PDF générés avec Hadoop, tout en citant explicitement la source. Les questions ouvertes en fin de réponse constituent un enrichissement pédagogique sans introduire d'hallucinations factuelles."
+  },
+  "hybride/systdistri-04/faithfulness/2": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle cite exactement les 100 instances Amazon EC2, les 4 To d'images raw TIFF sur S3 et les 11 millions de fichiers PDF générés via Hadoop, sans aucune hallucination."
+  },
+  "hybride/systdistri-04/faithfulness/3": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. L'information exacte (100 instances Amazon EC2, 4 To d'images TIFF, 11 millions de PDF) provient directement du document hadoop.txt. Les questions de relance pédagogique n'introduisent aucune contradiction factuelle."
+  },
+  "hybride/systdistri-04/faithfulness/4": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. Elle reprend exactement le chiffre de 100 instances Amazon EC2 ainsi que les détails associés (4 To d'images raw TIFF, 11 millions de PDF, Amazon S3, Hadoop). Les questions de relance à la fin constituent une amorce pédagogique sans inventer de faits."
+  },
+  "hybride/systdistri-04/faithfulness/5": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni, qui mentionne explicitement l'utilisation de 100 instances Amazon EC2 par le New York Times pour traiter 4 To d'images TIFF en 11 millions de fichiers PDF via Hadoop."
+  },
+  "sans_recherche/systdistri-04/completeness/1": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('100 instances' Amazon EC2), tout en fournissant des détails et du contexte supplémentaires."
+  },
+  "sans_recherche/systdistri-04/completeness/2": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information demandée (100 instances Amazon EC2), noyée dans des explications contextuelles supplémentaires."
+  },
+  "sans_recherche/systdistri-04/completeness/3": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('100 instances Amazon EC2') ainsi que des détails contextuels supplémentaires pertinents."
+  },
+  "sans_recherche/systdistri-04/completeness/4": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('100 instances Amazon EC2') et apporte des détails complémentaires pertinents."
+  },
+  "sans_recherche/systdistri-04/completeness/5": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('100 instances Amazon EC2') ainsi que des détails contextuels supplémentaires pertinents."
+  }
+ }
+}

@@ -3,7 +3,13 @@ Evaluation -- Automated evaluation framework for the RAG system.
 
 Measures retrieval quality, answer faithfulness, answer relevance,
 and provides detailed per-question diagnostics.  Can be run standalone
-(CLI) or imported by the Streamlit UI for interactive evaluation.
+(CLI) or from the Evaluation page of the interface.
+
+A judge call that fails, or whose score cannot be read, is a **missing
+value** (``None``): it is left out of the averages and counted apart. A zero
+always means that the judge gave zero.
+
+The reproducible benchmark on a public corpus is in ``evaluation/benchmark.py``.
 """
 
 import json
@@ -11,6 +17,7 @@ import logging
 import time
 import re
 import unicodedata
+from collections.abc import Iterable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -25,7 +32,6 @@ from langchain_core.prompts import ChatPromptTemplate
 from core import llm as llm_provider
 from core.config import CHROMA_DIR, EVAL_RESULTS_DIR
 from core.constants import (
-    LLM_JUDGE_TEMPERATURE,
     META_MATIERE,
     META_DOC_TYPE,
     META_FILENAME,
@@ -43,10 +49,8 @@ from core.constants import (
     EVAL_WEIGHT_KEYWORD_HIT,
     EVAL_LATEST_FILENAME,
     EVAL_HISTORY_GLOB,
-    EVAL_MAX_CONTEXT_LENGTH,
-    EVAL_MAX_ANSWER_LENGTH,
-    EVAL_MAX_ANSWER_JUDGE,
     EVAL_MAX_EMBED_LENGTH,
+    EVAL_SCORING_VERSION,
 )
 
 logger = logging.getLogger(__name__)
@@ -162,13 +166,14 @@ class RetrievalMetrics:
 
 @dataclass
 class AnswerMetrics:
-    """Metrics about the generated answer quality."""
-    faithfulness_score: float = 0.0
-    relevance_score: float = 0.0
-    completeness_score: float = 0.0
-    keyword_coverage: float = 0.0
-    semantic_similarity: float = 0.0
+    """Metrics about the generated answer quality (``None``: not measured)."""
+    faithfulness_score: float | None = None
+    relevance_score: float | None = None
+    completeness_score: float | None = None
+    keyword_coverage: float | None = None
+    semantic_similarity: float | None = None
     answer_length: int = 0
+    errors: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -186,18 +191,26 @@ class SingleEvalResult:
 
 @dataclass
 class EvalSummary:
-    """Aggregated summary over all evaluation questions."""
+    """Aggregated summary over all evaluation questions.
+
+    Averages leave missing values out; ``missing`` counts them per metric. An
+    average without any measure is ``None``, and so is the overall score then.
+    """
     total_questions: int = 0
-    avg_faithfulness: float = 0.0
-    avg_relevance: float = 0.0
-    avg_completeness: float = 0.0
-    avg_keyword_coverage: float = 0.0
-    avg_semantic_similarity: float = 0.0
-    avg_subject_match: float = 0.0
-    avg_keyword_hit: float = 0.0
-    avg_latency: float = 0.0
-    overall_score: float = 0.0
+    avg_faithfulness: float | None = None
+    avg_relevance: float | None = None
+    avg_completeness: float | None = None
+    avg_keyword_coverage: float | None = None
+    avg_semantic_similarity: float | None = None
+    avg_subject_match: float | None = None
+    avg_keyword_hit: float | None = None
+    avg_latency: float | None = None
+    overall_score: float | None = None
     timestamp: str = ""
+    # 1 for the files written before the field existed (see core/constants.py).
+    scoring_version: int = 1
+    missing: dict[str, int] = field(default_factory=dict)
+    config: dict[str, Any] = field(default_factory=dict)
     results: list[dict] = field(default_factory=list)
 
 
@@ -275,26 +288,98 @@ COMPLETENESS_PROMPT = ChatPromptTemplate.from_messages([
 # Evaluation functions
 # ---------------------------------------------------------------------------
 
-def _parse_llm_score(response_text: str) -> tuple[float, str]:
-    """Extract score and justification from LLM judge response."""
-    try:
-        text = response_text.strip()
-        start = text.find("{")
-        end = text.rfind("}")
-        if start != -1 and end != -1:
-            data = json.loads(text[start:end + 1])
-            return float(data.get("score", 0.0)), data.get("justification", "")
-    except (json.JSONDecodeError, ValueError):
-        pass
+JUDGE_PROMPTS: dict[str, ChatPromptTemplate] = {
+    "faithfulness": FAITHFULNESS_PROMPT,
+    "relevance": RELEVANCE_PROMPT,
+    "completeness": COMPLETENESS_PROMPT,
+}
 
-    match = re.search(r"(\d+\.?\d*)", response_text)
+UNREADABLE_SCORE = "note illisible"
+
+# A score field in a reply that is not valid JSON: cut short, or with LaTeX
+# backslashes in the justification. "8/10" and "80 %" carry their own scale.
+_SCORE_FIELD_RE = re.compile(
+    r"""\bscore\b["'*\s]*[:=]["'*\s]*(\d+(?:[.,]\d+)?)\s*(/\s*\d+|%)?""",
+    re.IGNORECASE,
+)
+_SCALED_VALUE_RE = re.compile(r"\s*(\d+(?:[.,]\d+)?)\s*(/\s*\d+|%)?\s*")
+
+
+@dataclass
+class JudgeScore:
+    """One judgement. ``score`` is ``None`` when there is no usable measure."""
+    score: float | None = None
+    justification: str = ""
+    error: str = ""
+
+
+def _scaled(value: str, scale: str | None) -> float | None:
+    """Read a number and its optional scale; ``None`` outside [0, 1].
+
+    Without a scale, 8 could mean 0.8 or 0.08: that is not a readable score.
+    """
+    number = float(value.replace(",", "."))
+    if scale:
+        divisor = 100.0 if scale == "%" else float(scale.lstrip("/ "))
+        if divisor <= 0:
+            return None
+        number /= divisor
+    return number if 0.0 <= number <= 1.0 else None
+
+
+def _parse_llm_score(response_text: str) -> tuple[float | None, str]:
+    """Extract score and justification from the judge's reply.
+
+    Returns ``None`` as the score when it is absent, ambiguous or off scale.
+    """
+    start = response_text.find("{")
+    end = response_text.rfind("}")
+    if start != -1 and end > start:
+        try:
+            data = json.loads(response_text[start:end + 1])
+        except json.JSONDecodeError:
+            data = None
+        if isinstance(data, dict):
+            raw = data.get("score")
+            justification = str(data.get("justification") or "")
+            if isinstance(raw, bool) or not isinstance(raw, (int, float, str)):
+                return None, justification
+            match = _SCALED_VALUE_RE.fullmatch(str(raw))
+            return (_scaled(*match.groups()) if match else None), justification
+
+    match = _SCORE_FIELD_RE.search(response_text)
     if match:
-        score = float(match.group(1))
-        if score > 1.0:
-            score = score / 10.0 if score <= 10 else score / 100.0
-        return min(score, 1.0), "Score extrait automatiquement"
+        return _scaled(*match.groups()), "Score extrait d'une reponse mal formee"
+    return None, ""
 
-    return 0.0, "Impossible d'extraire le score"
+
+def judge(
+    prompt: str | ChatPromptTemplate, llm: BaseChatModel, **inputs: str,
+) -> JudgeScore:
+    """Ask the judge for one score. The inputs are sent whole, never cut.
+
+    *prompt* is a key of ``JUDGE_PROMPTS`` or a prompt of its own.
+    """
+    template = JUDGE_PROMPTS[prompt] if isinstance(prompt, str) else prompt
+    try:
+        content = llm.invoke(template.invoke(inputs)).content
+    except Exception as exc:
+        logger.warning("Judge call failed: %s", exc)
+        return JudgeScore(error=f"{type(exc).__name__}: {exc}"[:300])
+    text = content if isinstance(content, str) else str(content)
+    score, justification = _parse_llm_score(text)
+    if score is None:
+        logger.warning("Unreadable judge score: %.200s", text)
+        return JudgeScore(
+            justification=justification, error=f"{UNREADABLE_SCORE} : {text[:200]}",
+        )
+    return JudgeScore(score=score, justification=justification)
+
+
+def mean_defined(values: Iterable[float | None]) -> float | None:
+    """Mean of the values that exist; ``None`` if there is none."""
+    defined = [v for v in values if v is not None]
+    return sum(defined) / len(defined) if defined else None
 
 
 def _normalize_text(text: str) -> str:
@@ -306,18 +391,15 @@ def _normalize_text(text: str) -> str:
 
 
 def compute_keyword_ratio(text: str, keywords: list[str]) -> float:
-    """Compute the fraction of *keywords* found in *text*."""
+    """Compute the fraction of *keywords* found in *text*.
+
+    A keyword counts when it appears whole (accents and case aside), including
+    inside a longer word: "distribue" is found in "distribuees".
+    """
     if not keywords:
         return 1.0
     text_norm = _normalize_text(text)
-    hits = 0
-    for kw in keywords:
-        kw_norm = _normalize_text(kw)
-        if kw_norm in text_norm:
-            hits += 1
-            continue
-        if len(kw_norm) >= 5 and kw_norm[:4] in text_norm:
-            hits += 0.5
+    hits = sum(1 for kw in keywords if _normalize_text(kw) in text_norm)
     return hits / len(keywords)
 
 
@@ -325,16 +407,17 @@ def compute_semantic_similarity(
     text_a: str,
     text_b: str,
     embeddings: Embeddings,
-) -> float:
-    """Compute cosine similarity between two texts using embeddings."""
+) -> float | None:
+    """Cosine similarity between two texts (``None`` if the embedding fails)."""
     try:
         vecs = embeddings.embed_documents([text_a[:EVAL_MAX_EMBED_LENGTH], text_b[:EVAL_MAX_EMBED_LENGTH]])
         a = np.array(vecs[0])
         b = np.array(vecs[1])
         cos_sim = float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-10))
         return max(0.0, cos_sim)
-    except Exception:
-        return 0.0
+    except Exception as exc:
+        logger.warning("Embedding failed: %s", exc)
+        return None
 
 
 def evaluate_retrieval(
@@ -384,37 +467,25 @@ def evaluate_answer(
             expected_answer, generated_answer, embeddings,
         )
 
-    try:
-        faith_msgs = FAITHFULNESS_PROMPT.invoke({
-            "question": question,
-            "context": context[:EVAL_MAX_CONTEXT_LENGTH],
-            "answer": generated_answer[:EVAL_MAX_ANSWER_LENGTH],
-        })
-        faith_resp = llm.invoke(faith_msgs)
-        metrics.faithfulness_score, _ = _parse_llm_score(faith_resp.content)
-    except Exception:
-        metrics.faithfulness_score = 0.0
-
-    try:
-        rel_msgs = RELEVANCE_PROMPT.invoke({
-            "question": question,
-            "answer": generated_answer[:EVAL_MAX_ANSWER_JUDGE],
-        })
-        rel_resp = llm.invoke(rel_msgs)
-        metrics.relevance_score, _ = _parse_llm_score(rel_resp.content)
-    except Exception:
-        metrics.relevance_score = 0.0
-
-    try:
-        comp_msgs = COMPLETENESS_PROMPT.invoke({
-            "question": question,
-            "expected": expected_answer,
-            "answer": generated_answer[:EVAL_MAX_ANSWER_JUDGE],
-        })
-        comp_resp = llm.invoke(comp_msgs)
-        metrics.completeness_score, _ = _parse_llm_score(comp_resp.content)
-    except Exception:
-        metrics.completeness_score = 0.0
+    judgements = {
+        "faithfulness": judge(
+            "faithfulness", llm,
+            question=question, context=context, answer=generated_answer,
+        ),
+        "relevance": judge(
+            "relevance", llm, question=question, answer=generated_answer,
+        ),
+        "completeness": judge(
+            "completeness", llm,
+            question=question, expected=expected_answer, answer=generated_answer,
+        ),
+    }
+    metrics.faithfulness_score = judgements["faithfulness"].score
+    metrics.relevance_score = judgements["relevance"].score
+    metrics.completeness_score = judgements["completeness"].score
+    metrics.errors = {
+        name: result.error for name, result in judgements.items() if result.error
+    }
 
     return metrics
 
@@ -422,6 +493,65 @@ def evaluate_answer(
 # ---------------------------------------------------------------------------
 # Main evaluation pipeline
 # ---------------------------------------------------------------------------
+
+def format_context(docs: list) -> str:
+    """Context sent to the model: each passage under its subject and file."""
+    parts = []
+    for doc in docs:
+        matiere = doc.metadata.get(META_MATIERE, DEFAULT_MATIERE)
+        doc_type = doc.metadata.get(META_DOC_TYPE, DEFAULT_DOC_TYPE)
+        filename = doc.metadata.get(META_FILENAME, "")
+        parts.append(f"[{matiere} -- {doc_type} -- {filename}]\n{doc.page_content}")
+    return "\n\n---\n\n".join(parts)
+
+
+def summarize(results: list[SingleEvalResult], config: dict[str, Any]) -> EvalSummary:
+    """Averages over the measured values, with the missing ones counted apart."""
+    columns = {
+        "faithfulness": [r.answer.faithfulness_score for r in results],
+        "relevance": [r.answer.relevance_score for r in results],
+        "completeness": [r.answer.completeness_score for r in results],
+        "semantic_similarity": [r.answer.semantic_similarity for r in results],
+        "keyword_coverage": [r.answer.keyword_coverage for r in results],
+        "subject_match": [r.retrieval.subject_match_ratio for r in results],
+        "keyword_hit": [r.retrieval.keyword_hit_ratio for r in results],
+    }
+    weights = {
+        "faithfulness": EVAL_WEIGHT_FAITHFULNESS,
+        "relevance": EVAL_WEIGHT_RELEVANCE,
+        "completeness": EVAL_WEIGHT_COMPLETENESS,
+        "semantic_similarity": EVAL_WEIGHT_SEMANTIC_SIM,
+        "keyword_coverage": EVAL_WEIGHT_KEYWORD_COV,
+        "subject_match": EVAL_WEIGHT_SUBJECT_MATCH,
+        "keyword_hit": EVAL_WEIGHT_KEYWORD_HIT,
+    }
+    means = {name: mean_defined(values) for name, values in columns.items()}
+    overall = None
+    if all(value is not None for value in means.values()):
+        overall = round(sum(weights[name] * means[name] for name in weights), 4)
+
+    return EvalSummary(
+        total_questions=len(results),
+        avg_faithfulness=means["faithfulness"],
+        avg_relevance=means["relevance"],
+        avg_completeness=means["completeness"],
+        avg_keyword_coverage=means["keyword_coverage"],
+        avg_semantic_similarity=means["semantic_similarity"],
+        avg_subject_match=means["subject_match"],
+        avg_keyword_hit=means["keyword_hit"],
+        avg_latency=mean_defined(r.latency_seconds for r in results),
+        overall_score=overall,
+        timestamp=datetime.now().isoformat(timespec="seconds"),
+        scoring_version=EVAL_SCORING_VERSION,
+        missing={
+            name: count
+            for name, values in columns.items()
+            if (count := sum(1 for v in values if v is None))
+        },
+        config=config,
+        results=[asdict(r) for r in results],
+    )
+
 
 def run_evaluation(
     vectorstore: Chroma,
@@ -446,7 +576,7 @@ def run_evaluation(
         except ImportError:
             pass
 
-    judge_llm = llm_provider.get_chat_model(temperature=LLM_JUDGE_TEMPERATURE)
+    judge_llm = llm_provider.get_judge_model()
     eval_embeddings = llm_provider.get_embeddings()
 
     eval_prompt = CPT.from_messages([
@@ -488,31 +618,32 @@ def run_evaluation(
             )
             docs = retriever.invoke(question)
 
-        context_parts = []
-        for doc in docs:
-            matiere = doc.metadata.get(META_MATIERE, DEFAULT_MATIERE)
-            doc_type = doc.metadata.get(META_DOC_TYPE, DEFAULT_DOC_TYPE)
-            filename = doc.metadata.get(META_FILENAME, "")
-            context_parts.append(
-                f"[{matiere} -- {doc_type} -- {filename}]\n{doc.page_content}"
-            )
-        context = "\n\n---\n\n".join(context_parts)
+        context = format_context(docs)
 
         messages = eval_prompt.invoke({
             "context": context,
             "question": question,
         })
-        response = llm.invoke(messages)
-        generated = response.content
+        generation_error = ""
+        try:
+            generated = llm.invoke(messages).content
+        except Exception as exc:
+            logger.warning("Generation failed: %s", exc)
+            generated = ""
+            generation_error = f"{type(exc).__name__}: {exc}"[:300]
 
         elapsed = time.time() - start
 
         ret_metrics = evaluate_retrieval(docs, subject, keywords)
 
-        ans_metrics = evaluate_answer(
-            question, expected, generated, context, keywords, judge_llm,
-            embeddings=eval_embeddings,
-        )
+        if generation_error:
+            # No answer to judge: every answer metric is missing, none is zero.
+            ans_metrics = AnswerMetrics(errors={"generation": generation_error})
+        else:
+            ans_metrics = evaluate_answer(
+                question, expected, generated, context, keywords, judge_llm,
+                embeddings=eval_embeddings,
+            )
 
         source_names = list({
             doc.metadata.get(META_FILENAME, "") for doc in docs
@@ -530,33 +661,16 @@ def run_evaluation(
         )
         results.append(result)
 
-    n = len(results)
-    summary = EvalSummary(
-        total_questions=n,
-        avg_faithfulness=sum(r.answer.faithfulness_score for r in results) / n if n else 0,
-        avg_relevance=sum(r.answer.relevance_score for r in results) / n if n else 0,
-        avg_completeness=sum(r.answer.completeness_score for r in results) / n if n else 0,
-        avg_keyword_coverage=sum(r.answer.keyword_coverage for r in results) / n if n else 0,
-        avg_semantic_similarity=sum(r.answer.semantic_similarity for r in results) / n if n else 0,
-        avg_subject_match=sum(r.retrieval.subject_match_ratio for r in results) / n if n else 0,
-        avg_keyword_hit=sum(r.retrieval.keyword_hit_ratio for r in results) / n if n else 0,
-        avg_latency=sum(r.latency_seconds for r in results) / n if n else 0,
-        timestamp=datetime.now().isoformat(timespec="seconds"),
-        results=[asdict(r) for r in results],
-    )
-
-    summary.overall_score = round(
-        EVAL_WEIGHT_FAITHFULNESS * summary.avg_faithfulness
-        + EVAL_WEIGHT_RELEVANCE * summary.avg_relevance
-        + EVAL_WEIGHT_COMPLETENESS * summary.avg_completeness
-        + EVAL_WEIGHT_SEMANTIC_SIM * summary.avg_semantic_similarity
-        + EVAL_WEIGHT_KEYWORD_COV * summary.avg_keyword_coverage
-        + EVAL_WEIGHT_SUBJECT_MATCH * summary.avg_subject_match
-        + EVAL_WEIGHT_KEYWORD_HIT * summary.avg_keyword_hit,
-        4,
-    )
-
-    return summary
+    return summarize(results, config={
+        "chat_model": llm_provider.chat_model_name(),
+        "judge_model": llm_provider.judge_model_name(),
+        "embedding_model": llm_provider.embedding_model_name(),
+        "nb_sources": nb_sources,
+        "rewrite": enhanced_retrieve is not None,
+        "hybrid": enhanced_retrieve is not None and bm25_index is not None,
+        "rerank": False,
+        "compress": False,
+    })
 
 
 def save_results(summary: EvalSummary, filename: str = EVAL_LATEST_FILENAME) -> Path:
@@ -584,13 +698,14 @@ def list_eval_history() -> list[dict]:
             history.append({
                 "filename": fp.name,
                 "timestamp": data.get("timestamp", fp.stem.replace("eval_", "")),
-                "overall_score": data.get("overall_score", 0),
-                "avg_faithfulness": data.get("avg_faithfulness", 0),
-                "avg_relevance": data.get("avg_relevance", 0),
-                "avg_completeness": data.get("avg_completeness", 0),
-                "avg_semantic_similarity": data.get("avg_semantic_similarity", 0),
-                "avg_keyword_coverage": data.get("avg_keyword_coverage", 0),
+                "overall_score": data.get("overall_score"),
+                "avg_faithfulness": data.get("avg_faithfulness"),
+                "avg_relevance": data.get("avg_relevance"),
+                "avg_completeness": data.get("avg_completeness"),
+                "avg_semantic_similarity": data.get("avg_semantic_similarity"),
+                "avg_keyword_coverage": data.get("avg_keyword_coverage"),
                 "total_questions": data.get("total_questions", 0),
+                "scoring_version": data.get("scoring_version", 1),
             })
         except Exception:
             continue
@@ -630,7 +745,6 @@ def main() -> None:
         persist_directory=str(CHROMA_DIR),
         embedding_function=embeddings,
     )
-    judge_llm = llm_provider.get_chat_model(temperature=LLM_JUDGE_TEMPERATURE)
 
     from core.retrieval import BM25Index
     from langchain_core.documents import Document as LCDoc
@@ -652,22 +766,29 @@ def main() -> None:
         print(f"\n  [{idx + 1}/{total}] {q[:70]}...")
 
     summary = run_evaluation(
-        vectorstore, judge_llm, progress_callback=progress,
+        vectorstore, llm_provider.get_chat_model(), progress_callback=progress,
         bm25_index=bm25_index, enable_enhanced=True,
     )
 
     print("\n" + "=" * 55)
     print("RESULTATS GLOBAUX")
     print("=" * 55)
+
+    def pct(value: float | None) -> str:
+        return "non mesure" if value is None else f"{value:.2%}"
+
     print(f"  Questions evaluees   : {summary.total_questions}")
-    print(f"  Score global         : {summary.overall_score:.2%}")
-    print(f"  Fidelite (faithf.)   : {summary.avg_faithfulness:.2%}")
-    print(f"  Pertinence (relev.)  : {summary.avg_relevance:.2%}")
-    print(f"  Completude           : {summary.avg_completeness:.2%}")
-    print(f"  Couverture mots-cles : {summary.avg_keyword_coverage:.2%}")
-    print(f"  Match matiere        : {summary.avg_subject_match:.2%}")
-    print(f"  Keywords retrieval   : {summary.avg_keyword_hit:.2%}")
-    print(f"  Latence moyenne      : {summary.avg_latency:.1f}s")
+    print(f"  Juge                 : {summary.config['judge_model']}")
+    print(f"  Score global         : {pct(summary.overall_score)}")
+    print(f"  Fidelite (faithf.)   : {pct(summary.avg_faithfulness)}")
+    print(f"  Pertinence (relev.)  : {pct(summary.avg_relevance)}")
+    print(f"  Completude           : {pct(summary.avg_completeness)}")
+    print(f"  Couverture mots-cles : {pct(summary.avg_keyword_coverage)}")
+    print(f"  Match matiere        : {pct(summary.avg_subject_match)}")
+    print(f"  Keywords retrieval   : {pct(summary.avg_keyword_hit)}")
+    print(f"  Latence moyenne      : {summary.avg_latency or 0:.1f}s")
+    if summary.missing:
+        print(f"  Mesures manquantes   : {summary.missing} (exclues des moyennes)")
 
     filepath = save_results(summary)
     print(f"\nResultats sauvegardes dans {filepath}")

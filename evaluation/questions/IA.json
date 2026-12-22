@@ -1,0 +1,90 @@
+[
+ {
+  "id": "ia-01",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Si je gonfle d'un facteur 3 l'estimation admissible utilisée par A* pour gagner du temps, quelle borne reste-t-il sur le coût du trajet obtenu ?",
+  "answerable": true,
+  "expected_answer": "Le trajet trouvé coûte au plus 3 fois le coût minimal : avec une heuristique multipliée par w, le poids du chemin est au plus w fois le poids minimal.",
+  "source": {
+   "file": "IA/algorithme_a_etoile.txt",
+   "passage": "WA* (weighted A*) est l'algorithme A* dans lequel l'heuristique h est multipliée par un poids w. L'algorithme est alors généralement plus rapide mais au prix de la garantie. Le poids du chemin trouvé est cependant au plus w multiplié par le poids minimal."
+  }
+ },
+ {
+  "id": "ia-02",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Quelle relation géométrique entre deux pas successifs explique que la descente de gradient avance souvent en dents de scie ?",
+  "answerable": true,
+  "expected_answer": "Le gradient calculé à une itération est orthogonal à celui de l'itération précédente.",
+  "source": {
+   "file": "IA/algorithme_du_gradient.txt",
+   "passage": "permet de constater le caractère zigzagant de la méthode du gradient, dû au fait que le gradient d'un itéré est orthogonal au gradient du précédent."
+  }
+ },
+ {
+  "id": "ia-03",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Au jeu de Hex, celui qui commence a-t-il un avantage théorique, et sait-on comment l'exploiter ?",
+  "answerable": true,
+  "expected_answer": "Oui, il est établi que le premier joueur peut toujours gagner, mais la stratégie qui le permet n'est pas connue.",
+  "source": {
+   "file": "IA/algorithme_minimax.txt",
+   "passage": "Le jeu de hex est un exemple où l'existence d'un tel algorithme est établie et montre que le premier joueur peut toujours gagner, sans pour autant que cette stratégie soit connue."
+  }
+ },
+ {
+  "id": "ia-04",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Quand et par qui les SVM ont-ils été adaptés à la prédiction d'une valeur continue ?",
+  "answerable": true,
+  "expected_answer": "En 1996, par Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola.",
+  "source": {
+   "file": "IA/machine_a_vecteurs_de_support.txt",
+   "passage": "Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola ont proposé en 1996 une méthode pour utiliser des SVM afin de résoudre des problèmes de régression."
+  }
+ },
+ {
+  "id": "ia-05",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "À qui Jürgen Schmidhuber attribue-t-il l'invention de la rétropropagation, et dans quel travail universitaire apparaît-elle ?",
+  "answerable": true,
+  "expected_answer": "À Seppo Linnainmaa, dans son mémoire de maîtrise soutenu à l'université d'Helsinki en 1970.",
+  "source": {
+   "file": "IA/retropropagation_du_gradient.txt",
+   "passage": "Jürgen Schmidhuber, dans un état de l'art publié en 2015 établit que la méthode a été mise au point pour la première fois par Seppo Linnainmaa dans son mémoire de maîtrise soutenu à l'université d'Helsinki en 1970."
+  }
+ },
+ {
+  "id": "ia-06",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Mes données comptent bien plus d'exemples d'une catégorie que de l'autre : quelle variante du k-fold choisir pour que les scores n'en soient pas faussés ?",
+  "answerable": true,
+  "expected_answer": "La validation croisée stratifiée, qui évite que la performance soit biaisée par une répartition des classes qui change d'un ensemble à l'autre.",
+  "source": {
+   "file": "IA/validation_croisee.txt",
+   "passage": "pour éviter que la performance de validation (et d'apprentissage) ne soit biaisée par une répartition changeante des classes d'un ensemble de validation (resp. d'apprentissage) à un autre, il est recommandé d'utiliser une validation croisée stratifiée (« stratified cross validation »)."
+  }
+ },
+ {
+  "id": "ia-07",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Si les coups sont parfaitement ordonnés, combien de positions l'élagage alpha-bêta doit-il évaluer pour un facteur de branchement b et une profondeur d ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : alpha-bêta, élagage, facteur de branchement, branching factor, meilleur cas, meilleur des cas, cas optimal, cas idéal, racine carrée, O(b, b^, Knuth ; et dans le dossier IA : complexité, exponentiel, nombre de nœuds. Le plus proche : IA/elagage_alpha_beta.txt dit que la technique réduit le nombre de nœuds évalués et qu'on peut trier les positions pour gagner du temps, sans donner aucune complexité ; la seule « racine carrée » du corpus concerne les index de bases de données."
+ },
+ {
+  "id": "ia-08",
+  "folder": "IA",
+  "subject": "Intelligence Artificielle",
+  "question": "Qui a proposé le dropout pour limiter le surapprentissage des réseaux de neurones, et en quelle année ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : dropout, drop-out, abandon, décrochage, désactiv, extinction, Srivastava, Hinton, Krizhevsky, Sutskever, surapprentissage, overfitting, régularisation, weight decay. Le plus proche : IA/surapprentissage.txt énumère des remèdes (régularisation, weight decay, arrêt précoce, bruit, assemblage de modèles) sans citer le dropout ; Hinton n'apparaît que pour la rétropropagation en 1986 (IA/retropropagation_du_gradient.txt)."
+ }
+]

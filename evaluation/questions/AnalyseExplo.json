@@ -1,0 +1,90 @@
+[
+ {
+  "id": "analyseexplo-01",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Trouver le meilleur découpage en k-moyennes est trop coûteux en général. En géométrie euclidienne, quel facteur par rapport à l'optimum sait-on garantir en temps polynomial avec une recherche locale ?",
+  "answerable": true,
+  "expected_answer": "Un facteur 9 : il existe dans le cas euclidien un algorithme d'approximation polynomial de ratio 9, par recherche locale.",
+  "source": {
+   "file": "AnalyseExplo/k_moyennes.txt",
+   "passage": "Le problème des k-moyennes est NP-difficile dans le cas général. Dans le cas euclidien, il existe un algorithme d'approximation polynomial, de ratio 9, par recherche locale."
+  }
+ },
+ {
+  "id": "analyseexplo-02",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Sur mon boxplot, le trait du haut s'arrête bien avant 1,5 fois l'écart entre Q1 et Q3. Pourquoi ne va-t-il pas jusqu'à cette limite ?",
+  "answerable": true,
+  "expected_answer": "Parce que 1,5 fois l'intervalle interquartile n'est qu'une longueur maximale : la moustache s'arrête toujours sur une valeur présente dans les données, à l'intérieur de cette limite.",
+  "source": {
+   "file": "AnalyseExplo/boite_a_moustaches.txt",
+   "passage": "Cette boîte à moustaches a été réalisée avec des moustaches d’une longueur pouvant atteindre 1,5 fois l’intervalle interquartile, soit un maximum de 3,75 unités de long. Cependant, les moustaches n'atteignent toujours qu'une valeur des données qui se trouvent toujours dans ces 3,75 unités."
+  }
+ },
+ {
+  "id": "analyseexplo-03",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Comment s'appelle le traitement qui ramène les points extrêmes à la mesure crédible la plus voisine, au lieu de les jeter ?",
+  "answerable": true,
+  "expected_answer": "Le Winsorising (winsorisation) : il remplace les données aberrantes par les valeurs « non suspectes » les plus proches, alors que la césure les élimine.",
+  "source": {
+   "file": "AnalyseExplo/donnee_aberrante.txt",
+   "passage": "La césure élimine les données aberrantes alors que le Winsorising remplace les données aberrantes par les valeurs « non suspectes » les plus proches."
+  }
+ },
+ {
+  "id": "analyseexplo-04",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "En imagerie médicale dynamique, combien d'axes d'une ACP suffisent à décrire un cœur en bonne santé, et combien en faut-il pour certaines maladies ?",
+  "answerable": true,
+  "expected_answer": "Deux axes (2 images) suffisent pour un cœur sain, contre trois images pour certaines pathologies.",
+  "source": {
+   "file": "AnalyseExplo/analyse_en_composantes_principales.txt",
+   "passage": "On a ainsi pu montrer que le cœur sain peut être entièrement représenté avec 2 images (2 axes de l'ACP contiennent toute l'information utile), alors que pour certaines pathologies l'information utile s'étale sur 3 images."
+  }
+ },
+ {
+  "id": "analyseexplo-05",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Quel mathématicien a combattu l'emploi du coefficient de corrélation, qu'il trouvait trop délicat à interpréter ?",
+  "answerable": true,
+  "expected_answer": "Maurice Fréchet, qui a montré les difficultés d'interprétation de ce paramètre.",
+  "source": {
+   "file": "AnalyseExplo/correlation_statistiques.txt",
+   "passage": "L'usage du coefficient de corrélation a suscité de vives controverses. Par exemple, Maurice Fréchet s'y est vivement opposé en montrant les difficultés d'interprétation de ce paramètre."
+  }
+ },
+ {
+  "id": "analyseexplo-06",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Avant de lancer une AFC, quelles sont les deux exigences à vérifier dans les cellules de mon fichier ?",
+  "answerable": true,
+  "expected_answer": "Aucune case ne doit être vide, et seules des valeurs positives sont admises.",
+  "source": {
+   "file": "AnalyseExplo/analyse_factorielle_des_correspondances.txt",
+   "passage": "Deux contraintes particulières sur les données sont à signaler : d'une part, les tableaux ne peuvent comporter de cases vides et d'autre part, seules des valeurs positives sont permises."
+  }
+ },
+ {
+  "id": "analyseexplo-07",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Entre quelles bornes varie le coefficient de silhouette d'un partitionnement, et que signifie une valeur négative pour un point ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : silhouette, Rousseeuw, méthode du coude, elbow, Davies, Calinski, indice de Dunn, cohésion, séparation des classes. Aucun indice de qualité d'un partitionnement n'est présenté (« cohésion » ne sort que dans GenieLog, sur la conception logicielle). Le plus proche : le choix de k par compromis (AnalyseExplo/k_moyennes.txt), l'indice d'agrégation (AnalyseExplo/regroupement_hierarchique.txt) et les bornes –1 et 1 du coefficient de corrélation, qui est une autre mesure (AnalyseExplo/correlation_statistiques.txt)."
+ },
+ {
+  "id": "analyseexplo-08",
+  "folder": "AnalyseExplo",
+  "subject": "Analyse Exploratoire de Donnees",
+  "question": "Combien de points contient chacun des quatre jeux de données du quartet d'Anscombe ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : Anscombe, quartet, 11 points, onze points, onze couples, onze observations, 1973. Le quartet d'Anscombe n'est cité qu'une fois (AnalyseExplo/correlation_statistiques.txt), comme exemple montrant que le seul calcul de la corrélation est insuffisant, sans description des séries ni de leur effectif."
+ }
+]

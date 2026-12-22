@@ -1,0 +1,90 @@
+[
+ {
+  "id": "sgd-01",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "J'ai créé un index composite sur (pays, ville, rue, numéro). Quels index plus courts peut-il remplacer ?",
+  "answerable": true,
+  "expected_answer": "Ceux formés de ses premières colonnes, dans l'ordre : (pays, ville, rue), (pays, ville) ou (pays).",
+  "source": {
+   "file": "SGD/index_base_de_donnees.txt",
+   "passage": "Dans le cas d'un index multi-colonnes, le SGBD peut \"décider\" de l'utiliser partiellement, dans l'ordre des colonnes de l'index. En d'autres termes, un index sur des colonnes (c1,c2,c3,c4) peut être utilisé comme un index (c1,c2,c3), (c1,c2) ou (c1)."
+  }
+ },
+ {
+  "id": "sgd-02",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Pourquoi une colonne qui stocke tel quel le numéro de sécurité sociale français enfreint-elle la première forme normale ?",
+  "answerable": true,
+  "expected_answer": "Parce que ce numéro n'est pas atomique : il se découpe en quatre parties distinctes (sexe, date de naissance partielle, commune de naissance et rang de naissance).",
+  "source": {
+   "file": "SGD/forme_normale_bases_de_donnees_relationnelles.txt",
+   "passage": "le numéro de sécurité sociale français qui est bien non atomique, car découpé en 4 parties distinctes : le sexe (un seul caractère), la date de naissance exprimée de façon partielle (année et mois, 4 caractères), la référence INSEE de la commune de naissance (5 caractères) et enfin, le rang de naissance dans cette commune"
+  }
+ },
+ {
+  "id": "sgd-03",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "En SQL, pourquoi une condition du type « telephone = NULL » ne retient-elle aucune ligne, même quand la case est vide ?",
+  "answerable": true,
+  "expected_answer": "Parce qu'une comparaison avec NULL, même avec NULL lui-même, n'est ni vraie ni fausse : son résultat est inconnu et n'a pas de valeur booléenne.",
+  "source": {
+   "file": "SGD/structured_query_language.txt",
+   "passage": "Par conséquent, la comparaison avec NULL, même avec NULL lui-même, ne peut ni être VRAI ni être FAUX, elle est obligatoirement inconnue et ne possède aucune valeur booléenne."
+  }
+ },
+ {
+  "id": "sgd-04",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Quand on ajoute une valeur dans un arbre B, on peut couper à l'avance les nœuds saturés pour ne pas avoir à revenir vers la racine. Quel est le prix à payer ?",
+  "answerable": true,
+  "expected_answer": "La hauteur moyenne de l'arbre augmente légèrement.",
+  "source": {
+   "file": "SGD/arbre_b.txt",
+   "passage": "De cette manière on évite une remontée dans l'arbre, puisque l'on assure que le père d'un nœud à scinder en deux peut accueillir une clé supplémentaire. La contrepartie en est une légère augmentation de la hauteur moyenne de l'arbre."
+  }
+ },
+ {
+  "id": "sgd-05",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Dans une suite de pseudo-transactions, pour quelle catégorie d'objets, soit environ la moitié d'une base, est-il inutile de vérifier l'isolation ?",
+  "answerable": true,
+  "expected_answer": "Les objets de type « table de code », mis à jour épisodiquement par un administrateur centralisé.",
+  "source": {
+   "file": "SGD/transaction_informatique.txt",
+   "passage": "Dans une base de données, 50 % des objets sont de type « table de code » mis à jour épisodiquement par un administrateur centralisé. Il n'est pas utile de contrôler l'isolation de ces données."
+  }
+ },
+ {
+  "id": "sgd-06",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Avant 1992, on croisait deux tables en SQL en les listant après FROM puis en filtrant avec WHERE. Quel type d'opération cette écriture gérait-elle mal, au point d'être délaissée ?",
+  "answerable": true,
+  "expected_answer": "Les jointures externes, que cette ancienne syntaxe est incapable de réaliser pleinement.",
+  "source": {
+   "file": "SGD/jointure_informatique.txt",
+   "passage": "Une ancienne syntaxe, remplacée par le JOIN en 1992, consistait à énumérer les tables dans la clause FROM effectuant ainsi un produit cartésien que l'on filtrait par restriction dans la clause WHERE. Cette ancienne syntaxe est aujourd'hui abandonnée du fait de son incapacité à réaliser pleinement les jointures externes."
+  }
+ },
+ {
+  "id": "sgd-07",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Quel niveau d'isolation PostgreSQL applique-t-il par défaut à une transaction ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : PostgreSQL, Postgres, niveau d'isolation, read committed, read uncommitted, repeatable read, serializable, sérialisable, lecture sale, lecture fantôme, MVCC. Aucun niveau d'isolation n'est nommé. Le plus proche : SGD/proprietes_acid.txt écrit seulement « selon le niveau d'isolation utilisé », et PostgreSQL n'est cité que pour son langage PL/pgSQL dans SGD/structured_query_language.txt."
+ },
+ {
+  "id": "sgd-08",
+  "folder": "SGD",
+  "subject": "Systemes de Gestion de Donnees",
+  "question": "Quel nom porte l'ensemble des trois règles (réflexivité, augmentation, transitivité) qui permettent de déduire toutes les dépendances fonctionnelles d'une relation ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : Armstrong, axiome, réflexivité, augmentation, transitivité, pseudo-transitivité, dépendance fonctionnelle, règles d'inférence, couverture minimale. Les axiomes d'Armstrong ne sont jamais cités ; « axiome » n'apparaît qu'en logique (unification, skolémisation, négation par l'échec). Le plus proche : SGD/forme_normale_bases_de_donnees_relationnelles.txt définit la dépendance fonctionnelle et évoque les dépendances transitives, sans donner de règles de déduction."
+ }
+]

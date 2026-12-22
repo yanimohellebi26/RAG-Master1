@@ -1,0 +1,90 @@
+[
+ {
+  "id": "cwa-01",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Pourquoi un site dont les textes sont fabriqués par des scripts exécutés chez le visiteur risque-t-il de ne pas ressortir sur Google ?",
+  "answerable": true,
+  "expected_answer": "Parce que les robots d'indexation des moteurs de recherche n'exécutent pas tous les programmes JavaScript : le contenu créé par un tel programme n'est donc pas ajouté à l'index du moteur.",
+  "source": {
+   "file": "CWA/ajax_informatique.txt",
+   "passage": "Les robots d'indexation, utilisés par les moteurs de recherche, exploitent les mécanismes intégrés du World wide web  et n'exécutent pas tous les programmes en JavaScript. Par conséquent, le contenu des pages créées par un programme JavaScript ne sera pas ajouté à l'index du moteur de recherche."
+  }
+ },
+ {
+  "id": "cwa-02",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Un site n'accepte plus que des requêtes POST pour supprimer ou modifier des données. Est-il pour autant à l'abri du CSRF ?",
+  "answerable": true,
+  "expected_answer": "Non. Renoncer à GET pour les actions élimine les attaques simples basées sur les images, mais pas celles fondées sur JavaScript, qui peuvent très simplement lancer des requêtes POST.",
+  "source": {
+   "file": "CWA/cross_site_request_forgery.txt",
+   "passage": "Éviter d'utiliser des requêtes HTTP GET pour effectuer des actions : cette technique va naturellement éliminer des attaques simples basées sur les images, mais laissera passer les attaques fondées sur JavaScript, lesquelles sont capables très simplement de lancer des requêtes HTTP POST."
+  }
+ },
+ {
+  "id": "cwa-03",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "À quoi a servi la faille XSS exploitée contre les forums de jeuxvideo.com pendant l'été 2015 ?",
+  "answerable": true,
+  "expected_answer": "Elle a servi à remplacer certains contenus des forums par des images, le 23 août 2015, de deux heures du matin jusque vers midi.",
+  "source": {
+   "file": "CWA/cross_site_scripting.txt",
+   "passage": "Le 23 août 2015 à partir de deux heures du matin et jusque vers midi, une faille XSS est utilisée sur les forums jeuxvideo.com pour remplacer certains contenus par des images."
+  }
+ },
+ {
+  "id": "cwa-04",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Mon application suit le motif MVC et je veux abandonner ma base relationnelle pour des fichiers XML. Vais-je devoir réécrire les écrans ?",
+  "answerable": true,
+  "expected_answer": "Non. Il suffit de changer les traitements d'interaction avec la base : les vues n'en sont pas affectées.",
+  "source": {
+   "file": "CWA/modele_vue_controleur.txt",
+   "passage": "En effet, la modification des traitements ne change en rien la vue. Par exemple on peut passer d'une base de données de type SQL à XML en changeant simplement les traitements d'interaction avec la base, et les vues ne s'en trouvent pas affectées."
+  }
+ },
+ {
+  "id": "cwa-05",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Un serveur REST est censé ne rien retenir d'un appel à l'autre. Quelle entorse à ce principe est couramment admise ?",
+  "answerable": true,
+  "expected_answer": "La gestion de l'authentification du client, afin qu'il n'ait pas à renvoyer ces informations à chacune de ses requêtes.",
+  "source": {
+   "file": "CWA/representational_state_transfer.txt",
+   "passage": "Cependant une exception usuelle à ce mode sans état est la gestion de l'authentification du client, afin que celui-ci n'ait pas à renvoyer ces informations à chacune de ses requêtes."
+  }
+ },
+ {
+  "id": "cwa-06",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Dans quelles versions de Firefox, d'Opera et d'Internet Explorer WebSocket a-t-il été coupé pour des raisons de sécurité ?",
+  "answerable": true,
+  "expected_answer": "Dans Firefox 4 et 5, Opera 11 et Internet Explorer 9.",
+  "source": {
+   "file": "CWA/websocket.txt",
+   "passage": "Dans certaines versions des navigateurs comme Firefox 4 et 5, Opera 11 et Internet Explorer 9, WebSocket a été désactivé à cause de cette faille."
+  }
+ },
+ {
+  "id": "cwa-07",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Quel code de statut HTTP le serveur renvoie-t-il quand il accepte d'ouvrir une connexion WebSocket ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : 101 (Switching Protocols). Termes cherchés dans tout le corpus : 101, Switching Protocols, Upgrade, handshake, poignée de main, code de statut, code d'état, code HTTP, code de retour, Sec-WebSocket, 1xx, 200 OK, 404, changement de protocole. Le plus proche : websocket.txt cite la phase de « handshake » à propos d'une faille de sécurité, sans décrire l'échange ni donner de code."
+ },
+ {
+  "id": "cwa-08",
+  "folder": "CWA",
+  "subject": "Conception Web Avancee",
+  "question": "Quel en-tête HTTP un serveur doit-il ajouter à sa réponse pour qu'une page hébergée sur un autre domaine puisse lire le résultat d'une requête Ajax ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : Access-Control-Allow-Origin (CORS). Termes cherchés dans tout le corpus : CORS, cross-origin, Access-Control, same-origin, même origine, autre origine, origine croisée, autre domaine, inter-domaines, preflight, en-tête, header, origin. Le plus proche : ajax_informatique.txt décrit les requêtes XMLHttpRequest et Fetch sans parler d'origine, et cross_site_scripting.txt mentionne en passant des « restrictions inter-domaines », sans en-tête ni mécanisme d'autorisation."
+ }
+]

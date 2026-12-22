@@ -1,0 +1,90 @@
+[
+ {
+  "id": "cloud-01",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Sur une connexion TCP, l'aller-retour moyen est estimé à 100 ms et sa variance à 20 ms. Combien de temps l'émetteur attend-il avant de renvoyer un segment resté sans accusé de réception ?",
+  "answerable": true,
+  "expected_answer": "180 ms : le délai vaut le RTT moyen plus quatre fois la variance du RTT, soit 100 + 4 × 20.",
+  "source": {
+   "file": "Cloud/transmission_control_protocol.txt",
+   "passage": "Le délai à utiliser est finalement donné par la formule suivante :\n\n Délai = RTT moyen + 4 * Variance RTT"
+  }
+ },
+ {
+  "id": "cloud-02",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Une machine envoie un datagramme UDP sans avoir calculé son contrôle d'intégrité : que contient alors ce champ, et avec quelle version d'IP est-ce permis ?",
+  "answerable": true,
+  "expected_answer": "Le champ vaut zéro ; c'est permis en IPv4, où la somme de contrôle est facultative, mais pas en IPv6, où elle est obligatoire.",
+  "source": {
+   "file": "Cloud/user_datagram_protocol.txt",
+   "passage": "L'utilisation de cette somme est cependant facultative en IPv4 mais obligatoire avec IPv6. Si un hôte n'a pas calculé la somme de contrôle d'un datagramme émis, la valeur de celle-ci est fixée à zéro."
+  }
+ },
+ {
+  "id": "cloud-03",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "La semaine prochaine, mon site change d'hébergeur et donc d'adresse IP. Que régler à l'avance pour que les visiteurs arrivent au plus vite sur la nouvelle machine ?",
+  "answerable": true,
+  "expected_answer": "Diminuer à l'avance le TTL des enregistrements DNS concernés, pour que les anciennes informations expirent vite dans les serveurs cache.",
+  "source": {
+   "file": "Cloud/domain_name_system.txt",
+   "passage": "On peut minimiser le temps nécessaire en diminuant le TTL associé aux noms de domaines qui vont être modifiées préalablement à une opération de changement."
+  }
+ },
+ {
+  "id": "cloud-04",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Comment appelle-t-on la technique où le système invité sait qu'il ne tourne pas sur du vrai matériel et a été adapté en conséquence ?",
+  "answerable": true,
+  "expected_answer": "La para-virtualisation.",
+  "source": {
+   "file": "Cloud/virtualisation.txt",
+   "passage": "Si les OS invités fonctionnent en ayant conscience d'être virtualisés et sont optimisés pour ce fait, on parle alors de para-virtualisation"
+  }
+ },
+ {
+  "id": "cloud-05",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Quel type de logiciel malveillant s'est servi en 2009 des serveurs loués par Amazon, et dans quel but ?",
+  "answerable": true,
+  "expected_answer": "Un cheval de Troie, pour infecter des ordinateurs.",
+  "source": {
+   "file": "Cloud/cloud_computing.txt",
+   "passage": "En 2009 par exemple, un cheval de Troie a utilisé illégalement un service du cloud public d'Amazon pour infecter des ordinateurs"
+  }
+ },
+ {
+  "id": "cloud-06",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "D'après Vint Cerf, à qui doit-on la première mouture du modèle en sept couches, et quel expert des bases de données l'a aidé ?",
+  "answerable": true,
+  "expected_answer": "À Hubert Zimmermann, avec l'aide de Charles Bachman.",
+  "source": {
+   "file": "Cloud/modele_osi.txt",
+   "passage": "il est le concepteur de la première version de l’architecture OSI, selon Vinton Cerf, avec le renfort du spécialiste des bases de données Charles Bachman."
+  }
+ },
+ {
+  "id": "cloud-07",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Quel algorithme de contrôle de congestion TCP le noyau Linux utilise-t-il par défaut ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : CUBIC. Termes cherchés dans tout le corpus : CUBIC, BBR, Reno, Vegas, congestion. Aucun algorithme n'est nommé. Le plus proche : transmission_control_protocol.txt décrit le contrôle de congestion et le démarrage lent, et dit qu'il « existe une multitude d'algorithmes » sans en citer un ni parler de Linux."
+ },
+ {
+  "id": "cloud-08",
+  "folder": "Cloud",
+  "subject": "Cloud & Reseaux",
+  "question": "Dans Kubernetes, quel composant conserve l'état du cluster ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : etcd. Termes cherchés dans tout le corpus : Kubernetes, k8s, etcd, orchestrat. Aucun n'apparaît. Le plus proche : virtualisation.txt cite Docker et LXC comme isolateurs, sans parler d'orchestration."
+ }
+]

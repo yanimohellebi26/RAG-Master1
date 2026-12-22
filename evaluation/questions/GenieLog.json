@@ -1,0 +1,90 @@
+[
+ {
+  "id": "genielog-01",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Une entreprise développe le programme d'un appareil médical et doit se conformer à la norme IEC 62304. Est-elle obligée d'adopter le cycle en V ?",
+  "answerable": true,
+  "expected_answer": "Non. Cette norme est souvent comprise comme imposant le cycle en V, mais elle ne fait qu'imposer des exigences de processus sans en fixer la chronologie.",
+  "source": {
+   "file": "GenieLog/cycle_en_v.txt",
+   "passage": "les normes IEC 62304 relative aux logiciels de dispositifs médicaux et IEC 82304-1 relative aux exigences générales pour la sécurité des logiciels de santé: celles-ci sont souvent comprise comme imposant le cycle en V, alors qu'elles ne font qu'imposer des exigences de processus sans en fixer la chronologie."
+  }
+ },
+ {
+  "id": "genielog-02",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Quel cabinet d'analystes a chiffré la dette technique au début des années 2010, et à combien ?",
+  "answerable": true,
+  "expected_answer": "Le cabinet Gartner, qui l'estimait à 500 milliards de dollars en 2010.",
+  "source": {
+   "file": "GenieLog/dette_technique.txt",
+   "passage": "La dette technique était estimée par le cabinet Gartner à 500 milliards de dollars en 2010."
+  }
+ },
+ {
+  "id": "genielog-03",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Pour programmer le patron observateur en Java, depuis quelle version du langage la classe toute faite de la bibliothèque standard est-elle dépréciée ?",
+  "answerable": true,
+  "expected_answer": "Depuis Java 9 : la classe java.util.Observable est obsolète depuis la sortie de cette version.",
+  "source": {
+   "file": "GenieLog/observateur_patron_de_conception.txt",
+   "passage": "Néanmoins, il faut noter que la classe java.util.Observable est obsolète depuis la sortie de Java 9."
+  }
+ },
+ {
+  "id": "genielog-04",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Ma méthode reçoit une Forme, puis enchaîne « si c'est un Cercle… sinon si c'est un Triangle… ». En plus de celui de Liskov, quel principe de la programmation objet est enfreint, et pourquoi ?",
+  "answerable": true,
+  "expected_answer": "Le principe ouvert/fermé, car la fonction doit être modifiée chaque fois que l'on crée une nouvelle classe dérivée de la classe de base.",
+  "source": {
+   "file": "GenieLog/principe_de_substitution_de_liskov.txt",
+   "passage": "Une fonction utilisant la connaissance de la hiérarchie de classe viole le principe car elle utilise une référence à la classe de base, mais doit aussi avoir connaissance des sous-classes. Une telle fonction viole le principe ouvert/fermé car elle doit être modifiée quand on crée une classe dérivée de la classe de base."
+  }
+ },
+ {
+  "id": "genielog-05",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Tout a été figé avec le client dès le départ et les phases s'enchaînent dans l'ordre, mais les développeurs, eux, travaillent en sprints : comment appelle-t-on ce mélange de méthodes ?",
+  "answerable": true,
+  "expected_answer": "Le water scrum fall, ou Vrum (contraction de V, pour cycle en V, et de scrum).",
+  "source": {
+   "file": "GenieLog/scrum_developpement.txt",
+   "passage": "Le water scrum fall ou Vrum (contraction de V, cycle en V, et de scrum, mêlée) consiste à conserver le cahier des charges initial avec un périmètre fixe décliné dans les étapes séquentielles d'un cycle en V. Les parties itératives du cycle en V sont introduites dans le développement sous forme de scrum"
+  }
+ },
+ {
+  "id": "genielog-06",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Quels ennuis risque-t-on à remplacer trop de dépendances par des objets factices dans ses tests unitaires ?",
+  "answerable": true,
+  "expected_answer": "On peut obtenir l'effet inverse de celui recherché : des tests plus longs à exécuter, compliqués à comprendre et à maintenir.",
+  "source": {
+   "file": "GenieLog/test_unitaire.txt",
+   "passage": "Cependant, une utilisation abusive de mock peut avoir l'effet inverse, notamment allonger le temps d'exécution des tests, rendre les tests compliqués à comprendre et à maintenir."
+  }
+ },
+ {
+  "id": "genielog-07",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Combien de personnes une équipe Scrum compte-t-elle au maximum, en règle générale, d'après le Guide Scrum de 2020 ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : 10 personnes ou moins. Termes cherchés dans tout le corpus : taille de l'équipe, personnes, nombre de membres, membres maximum, équipe Scrum, équipe pluridisciplinaire, équipe multidisciplinaire, petite équipe, effectif, 3 à 9, dix, 10 personnes, Guide Scrum. Le plus proche : scrum_developpement.txt cite le Guide Scrum et sa mise à jour de 2020, décrit les rôles et une « équipe multidisciplinaire », mais ne donne aucun effectif."
+ },
+ {
+  "id": "genielog-08",
+  "folder": "GenieLog",
+  "subject": "Genie Logiciel",
+  "question": "Qui a formulé le premier le principe ouvert/fermé, et dans quel livre ?",
+  "answerable": false,
+  "why_absent": "Réponse réelle : Bertrand Meyer, dans Object-Oriented Software Construction (1988). Termes cherchés dans tout le corpus : Meyer, Bertrand, Software Construction, Eiffel, SOLID, ouvert/fermé, open/closed, ouverte à l'extension, 1988, par contrat. Le plus proche : principe_de_substitution_de_liskov.txt cite une fois le principe ouvert/fermé et parle de programmation par contrat, sans auteur ni ouvrage pour ce principe."
+ }
+]

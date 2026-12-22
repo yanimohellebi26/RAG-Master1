@@ -126,10 +126,15 @@ EVAL_WEIGHT_KEYWORD_HIT: float = 0.05
 
 EVAL_LATEST_FILENAME: str = "eval_latest.json"
 EVAL_HISTORY_GLOB: str = "eval_2*.json"
-EVAL_MAX_CONTEXT_LENGTH: int = 10_000
-EVAL_MAX_ANSWER_LENGTH: int = 3_000
-EVAL_MAX_ANSWER_JUDGE: int = 2_000
+# Embedding models have an input limit (2,048 tokens for gemini-embedding-001).
+# The judge, on the other hand, gets the whole context and the whole answer.
 EVAL_MAX_EMBED_LENGTH: int = 2_000
+
+# Bumped when scores stop being comparable with earlier files. Version 1 (files
+# without the field): context cut at 10,000 characters for the faithfulness
+# judge, failed calls counted as 0, half a point on the first 4 letters of a
+# keyword, answers judged by the model that wrote them.
+EVAL_SCORING_VERSION: int = 2
 
 # ---------------------------------------------------------------------------
 # Indexer
@@ -153,26 +158,6 @@ ALL_SUBJECTS: list[str] = [
     "Systemes Distribues",
     "Systemes de Gestion de Donnees",
 ]
-
-# ---------------------------------------------------------------------------
-# MCP (Model Context Protocol)
-# ---------------------------------------------------------------------------
-
-MCP_CONNECT_TIMEOUT: float = 30.0
-MCP_EXECUTE_TIMEOUT: float = 60.0
-MCP_HEALTH_CHECK_INTERVAL: int = 300  # seconds
-
-MCP_CATEGORIES: dict[str, str] = {
-    "personal": "Outils personnels",
-    "content": "Acquisition de contenu",
-    "search": "Recherche et veille",
-    "media": "Images et media",
-    "code": "Code et execution",
-    "organization": "Organisation",
-    "communication": "Communication",
-    "memory": "Memoire et donnees",
-    "git": "Git",
-}
 
 # ---------------------------------------------------------------------------
 # Copilot Tool Labels

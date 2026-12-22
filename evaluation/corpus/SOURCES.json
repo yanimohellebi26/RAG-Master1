@@ -1,0 +1,664 @@
+{
+ "dataset": "wikimedia/wikipedia",
+ "config": "20231101.fr",
+ "license": "CC BY-SA",
+ "changes": "sections finales (notes, bibliographie, liens) retirees",
+ "articles": [
+  {
+   "file": "Algo/tri_fusion.txt",
+   "title": "Tri fusion",
+   "url": "https://fr.wikipedia.org/wiki/Tri%20fusion",
+   "page_id": "86432",
+   "chars": 10357,
+   "sha256": "de72d96140f52310594c412992ac5686f5c1daaec6b0f9654b4fb1e11e433f28"
+  },
+  {
+   "file": "Algo/tri_rapide.txt",
+   "title": "Tri rapide",
+   "url": "https://fr.wikipedia.org/wiki/Tri%20rapide",
+   "page_id": "40029",
+   "chars": 13380,
+   "sha256": "1834c11c369c26a54aefa8dee23d4fc1b577ffe191262d728a5730ccf5bd70aa"
+  },
+  {
+   "file": "Algo/algorithme_glouton.txt",
+   "title": "Algorithme glouton",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20glouton",
+   "page_id": "791997",
+   "chars": 3473,
+   "sha256": "08fa6e607229a93f6dc7bf290e341e30979721b5a9db882a7514103e3221fd0a"
+  },
+  {
+   "file": "Algo/programmation_dynamique.txt",
+   "title": "Programmation dynamique",
+   "url": "https://fr.wikipedia.org/wiki/Programmation%20dynamique",
+   "page_id": "128278",
+   "chars": 10469,
+   "sha256": "15d2515ba87183aa90e52e5c6314ec43c1c74b8dd2697b3cfe10585b7c9690bc"
+  },
+  {
+   "file": "Algo/algorithme_de_dijkstra.txt",
+   "title": "Algorithme de Dijkstra",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20de%20Dijkstra",
+   "page_id": "26685",
+   "chars": 11984,
+   "sha256": "fb26e6adb5127aed46e89520f8a3e43530eeb683c42a2dcb562e99743b294d1f"
+  },
+  {
+   "file": "Algo/algorithme_de_kruskal.txt",
+   "title": "Algorithme de Kruskal",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20de%20Kruskal",
+   "page_id": "63745",
+   "chars": 5102,
+   "sha256": "ad302cd50ca346a49181992c6fdbb34be3f14a33d087267ab9e406d223fadaad"
+  },
+  {
+   "file": "Algo/tas_binaire.txt",
+   "title": "Tas binaire",
+   "url": "https://fr.wikipedia.org/wiki/Tas%20binaire",
+   "page_id": "319891",
+   "chars": 7287,
+   "sha256": "c8637517c69e23a0fca78662ad263e88ac041dd7543c53ddd474cb4ceeab4d40"
+  },
+  {
+   "file": "Algo/table_de_hachage.txt",
+   "title": "Table de hachage",
+   "url": "https://fr.wikipedia.org/wiki/Table%20de%20hachage",
+   "page_id": "150576",
+   "chars": 11844,
+   "sha256": "777fda1aeb9307b21543731298399575fd5eb58bb65f0e63a590f723d6f1d049"
+  },
+  {
+   "file": "AnalyseExplo/analyse_en_composantes_principales.txt",
+   "title": "Analyse en composantes principales",
+   "url": "https://fr.wikipedia.org/wiki/Analyse%20en%20composantes%20principales",
+   "page_id": "598403",
+   "chars": 23333,
+   "sha256": "d9b0a646f4399967c84d8d0ce3da04458af14a6a8a5664f472f1f4f4ec7ac15d"
+  },
+  {
+   "file": "AnalyseExplo/boite_a_moustaches.txt",
+   "title": "Boîte à moustaches",
+   "url": "https://fr.wikipedia.org/wiki/Bo%C3%AEte%20%C3%A0%20moustaches",
+   "page_id": "248373",
+   "chars": 3415,
+   "sha256": "913844f04303684debb1f33571818ff176b45fc0041e5fa905d0298d54ce82b6"
+  },
+  {
+   "file": "AnalyseExplo/k_moyennes.txt",
+   "title": "K-moyennes",
+   "url": "https://fr.wikipedia.org/wiki/K-moyennes",
+   "page_id": "5031907",
+   "chars": 9613,
+   "sha256": "ee8c1d2dca8812ab92c7d34a5993030dc32d972e766eb70125dffee94386ad2f"
+  },
+  {
+   "file": "AnalyseExplo/analyse_factorielle_des_correspondances.txt",
+   "title": "Analyse factorielle des correspondances",
+   "url": "https://fr.wikipedia.org/wiki/Analyse%20factorielle%20des%20correspondances",
+   "page_id": "677061",
+   "chars": 10211,
+   "sha256": "ad6e85d4c1b322bbf6b63229a5ffa1ca5934b52e35f0698e3648ecd874d5218a"
+  },
+  {
+   "file": "AnalyseExplo/donnee_aberrante.txt",
+   "title": "Donnée aberrante",
+   "url": "https://fr.wikipedia.org/wiki/Donn%C3%A9e%20aberrante",
+   "page_id": "3396488",
+   "chars": 14767,
+   "sha256": "5118aaeba25a749e1a1dc646b51a8c3a889e1d62309e3c327d84f44d71f869f2"
+  },
+  {
+   "file": "AnalyseExplo/correlation_statistiques.txt",
+   "title": "Corrélation (statistiques)",
+   "url": "https://fr.wikipedia.org/wiki/Corr%C3%A9lation%20%28statistiques%29",
+   "page_id": "164474",
+   "chars": 12392,
+   "sha256": "37589af4b48347e8032250bbe05d8e1c2aff4f514137a7b61b79d1591296f44e"
+  },
+  {
+   "file": "AnalyseExplo/regroupement_hierarchique.txt",
+   "title": "Regroupement hiérarchique",
+   "url": "https://fr.wikipedia.org/wiki/Regroupement%20hi%C3%A9rarchique",
+   "page_id": "1366712",
+   "chars": 4707,
+   "sha256": "299e7d00b417e1de11c9df7414c22b012d01b6f57cb0be4a00f62cc0054b5244"
+  },
+  {
+   "file": "Cloud/cloud_computing.txt",
+   "title": "Cloud computing",
+   "url": "https://fr.wikipedia.org/wiki/Cloud%20computing",
+   "page_id": "3166139",
+   "chars": 31235,
+   "sha256": "0b03f10e404ac6769d7b99bd9d9b0b97643e050dcc27d51bb847cc7e57697b12"
+  },
+  {
+   "file": "Cloud/modele_osi.txt",
+   "title": "Modèle OSI",
+   "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le%20OSI",
+   "page_id": "1980",
+   "chars": 19666,
+   "sha256": "ad745e7d461edef5934fdd1a728830c5d0c5a96d711b0595d55418f0224521ba"
+  },
+  {
+   "file": "Cloud/transmission_control_protocol.txt",
+   "title": "Transmission Control Protocol",
+   "url": "https://fr.wikipedia.org/wiki/Transmission%20Control%20Protocol",
+   "page_id": "2968",
+   "chars": 18100,
+   "sha256": "4e14c8ca5a3bd12f1beb0fa47cb2a405d654eabbdf22ff777b6bc0ad8983f0ef"
+  },
+  {
+   "file": "Cloud/virtualisation.txt",
+   "title": "Virtualisation",
+   "url": "https://fr.wikipedia.org/wiki/Virtualisation",
+   "page_id": "190145",
+   "chars": 13100,
+   "sha256": "58bb092a81b632abfb5b696c9b958aa82f53fc842fb7ee9521e5616c94384310"
+  },
+  {
+   "file": "Cloud/sous_reseau.txt",
+   "title": "Sous-réseau",
+   "url": "https://fr.wikipedia.org/wiki/Sous-r%C3%A9seau",
+   "page_id": "3234435",
+   "chars": 8715,
+   "sha256": "13d10407ff8b140c633193145cca35ca2b5e9f28324b515ed5e7342d1ed7f244"
+  },
+  {
+   "file": "Cloud/user_datagram_protocol.txt",
+   "title": "User Datagram Protocol",
+   "url": "https://fr.wikipedia.org/wiki/User%20Datagram%20Protocol",
+   "page_id": "8977",
+   "chars": 5786,
+   "sha256": "0cbb6cf872412d632cc52d25d0dbcf7a46ce27e64cc26183cd181e7f3a264bc6"
+  },
+  {
+   "file": "Cloud/infrastructure_as_a_service.txt",
+   "title": "Infrastructure as a service",
+   "url": "https://fr.wikipedia.org/wiki/Infrastructure%20as%20a%20service",
+   "page_id": "5172223",
+   "chars": 1795,
+   "sha256": "43337974ec81320078093e97681e38001d2d09e3b688711b98a117d0fb6c5c13"
+  },
+  {
+   "file": "Cloud/domain_name_system.txt",
+   "title": "Domain Name System",
+   "url": "https://fr.wikipedia.org/wiki/Domain%20Name%20System",
+   "page_id": "8085",
+   "chars": 33997,
+   "sha256": "19f5d3e2f03f5be2b6e3d35269fd7d969482928a3cc41e32a4537ea08d461b4a"
+  },
+  {
+   "file": "CWA/modele_vue_controleur.txt",
+   "title": "Modèle-vue-contrôleur",
+   "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur",
+   "page_id": "196211",
+   "chars": 11407,
+   "sha256": "429d2883931b1a9f083205e6039273f9cb0edba2e68d1e55babe1d90df31243d"
+  },
+  {
+   "file": "CWA/ajax_informatique.txt",
+   "title": "Ajax (informatique)",
+   "url": "https://fr.wikipedia.org/wiki/Ajax%20%28informatique%29",
+   "page_id": "285488",
+   "chars": 11338,
+   "sha256": "810ae1622247816937a894a29c4a18c1d0c4fff717d359d3c7158c28e98692cb"
+  },
+  {
+   "file": "CWA/representational_state_transfer.txt",
+   "title": "Representational state transfer",
+   "url": "https://fr.wikipedia.org/wiki/Representational%20state%20transfer",
+   "page_id": "713573",
+   "chars": 10498,
+   "sha256": "da1c9b887f404975fcd7e37e6e0a843ec0d6467ee60250aac60a1063c735a6be"
+  },
+  {
+   "file": "CWA/websocket.txt",
+   "title": "WebSocket",
+   "url": "https://fr.wikipedia.org/wiki/WebSocket",
+   "page_id": "4860695",
+   "chars": 4978,
+   "sha256": "8931f71f9095fda52ab7dc840917dee555bb7f46184503f9a28d3fa18a894643"
+  },
+  {
+   "file": "CWA/cross_site_scripting.txt",
+   "title": "Cross-site scripting",
+   "url": "https://fr.wikipedia.org/wiki/Cross-site%20scripting",
+   "page_id": "313810",
+   "chars": 9215,
+   "sha256": "1a9b72b7a1e24e8fac2997e300bb443d8c0235f517f26400322182a3424657a0"
+  },
+  {
+   "file": "CWA/application_web_monopage.txt",
+   "title": "Application web monopage",
+   "url": "https://fr.wikipedia.org/wiki/Application%20web%20monopage",
+   "page_id": "4752150",
+   "chars": 1860,
+   "sha256": "742e7dcc0e537680d6096fb8258f1d00c5cc6dc38176b12a4f97d99dd77265d0"
+  },
+  {
+   "file": "CWA/cross_site_request_forgery.txt",
+   "title": "Cross-site request forgery",
+   "url": "https://fr.wikipedia.org/wiki/Cross-site%20request%20forgery",
+   "page_id": "346536",
+   "chars": 4060,
+   "sha256": "c81786e0010ec57b32a2e268243408404899ff030d9d378483f09f3fb9e99f2b"
+  },
+  {
+   "file": "GenieLog/patron_de_conception.txt",
+   "title": "Patron de conception",
+   "url": "https://fr.wikipedia.org/wiki/Patron%20de%20conception",
+   "page_id": "140758",
+   "chars": 20014,
+   "sha256": "0094e986029df88029135718b0721db4d5e6640fc768d6306b9c297e525e3b68"
+  },
+  {
+   "file": "GenieLog/observateur_patron_de_conception.txt",
+   "title": "Observateur (patron de conception)",
+   "url": "https://fr.wikipedia.org/wiki/Observateur%20%28patron%20de%20conception%29",
+   "page_id": "312879",
+   "chars": 9747,
+   "sha256": "67d7477b8eb374e0503a1b825fe00c9ce99520c4d7ed9c9728f70300d627179a"
+  },
+  {
+   "file": "GenieLog/scrum_developpement.txt",
+   "title": "Scrum (développement)",
+   "url": "https://fr.wikipedia.org/wiki/Scrum%20%28d%C3%A9veloppement%29",
+   "page_id": "41172",
+   "chars": 9788,
+   "sha256": "8f3b03e986271e5c063219ccc6b23249c04524616005f7f712a8885b32715137"
+  },
+  {
+   "file": "GenieLog/test_unitaire.txt",
+   "title": "Test unitaire",
+   "url": "https://fr.wikipedia.org/wiki/Test%20unitaire",
+   "page_id": "12611",
+   "chars": 10085,
+   "sha256": "cf8d7aed1664cdf73c3b94cba9f8018663c97de39bda798d35da12c4065574a0"
+  },
+  {
+   "file": "GenieLog/cycle_en_v.txt",
+   "title": "Cycle en V",
+   "url": "https://fr.wikipedia.org/wiki/Cycle%20en%20V",
+   "page_id": "246068",
+   "chars": 15324,
+   "sha256": "1fab65c98f5569c177c534cbbf240b43db526391aafe70dd244891378fa484fc"
+  },
+  {
+   "file": "GenieLog/integration_continue.txt",
+   "title": "Intégration continue",
+   "url": "https://fr.wikipedia.org/wiki/Int%C3%A9gration%20continue",
+   "page_id": "1176864",
+   "chars": 2202,
+   "sha256": "12de04f095ab74e310427ca6966711ba45ae6b3c080bedcb4cecb0ca0a0713ea"
+  },
+  {
+   "file": "GenieLog/dette_technique.txt",
+   "title": "Dette technique",
+   "url": "https://fr.wikipedia.org/wiki/Dette%20technique",
+   "page_id": "4404995",
+   "chars": 3316,
+   "sha256": "2a51360d9cc405be0512202f74ebcbecd02f32a754b5a73257a1d9549157addf"
+  },
+  {
+   "file": "GenieLog/test_driven_development.txt",
+   "title": "Test driven development",
+   "url": "https://fr.wikipedia.org/wiki/Test%20driven%20development",
+   "page_id": "709121",
+   "chars": 8398,
+   "sha256": "69f067eadc8866b7badf168f8a2187d5b75c7d2131f825f1f4d982306d5315ad"
+  },
+  {
+   "file": "GenieLog/principe_de_substitution_de_liskov.txt",
+   "title": "Principe de substitution de Liskov",
+   "url": "https://fr.wikipedia.org/wiki/Principe%20de%20substitution%20de%20Liskov",
+   "page_id": "1014549",
+   "chars": 4630,
+   "sha256": "0cb3f97f58d627c79d3c7cab0fe83e0a1d1aef805fc097accb69a2820f849d3f"
+  },
+  {
+   "file": "IA/apprentissage_supervise.txt",
+   "title": "Apprentissage supervisé",
+   "url": "https://fr.wikipedia.org/wiki/Apprentissage%20supervis%C3%A9",
+   "page_id": "1103899",
+   "chars": 4779,
+   "sha256": "c3b6c22e1f4ddd5d437a3de05422174991dc8a3f8384dd78bc919de501e8c536"
+  },
+  {
+   "file": "IA/algorithme_du_gradient.txt",
+   "title": "Algorithme du gradient",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20du%20gradient",
+   "page_id": "1112873",
+   "chars": 10728,
+   "sha256": "4f5422ef3135f258333adefafcdc53f058286634431dfd4bf483123cc15c536c"
+  },
+  {
+   "file": "IA/retropropagation_du_gradient.txt",
+   "title": "Rétropropagation du gradient",
+   "url": "https://fr.wikipedia.org/wiki/R%C3%A9tropropagation%20du%20gradient",
+   "page_id": "244581",
+   "chars": 6625,
+   "sha256": "0e03e3a9038c878c7564dca037367005ecdda311959f9488e95a9125aeab565e"
+  },
+  {
+   "file": "IA/surapprentissage.txt",
+   "title": "Surapprentissage",
+   "url": "https://fr.wikipedia.org/wiki/Surapprentissage",
+   "page_id": "245278",
+   "chars": 4112,
+   "sha256": "55eae0f28c535710d582b07a35ec03a64c24ef2cb3b61ab4ba52ba8eb5572625"
+  },
+  {
+   "file": "IA/algorithme_a_etoile.txt",
+   "title": "Algorithme A*",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20A%2A",
+   "page_id": "285564",
+   "chars": 9368,
+   "sha256": "e4be82da9949104f53ba3561cfa42cdfbed2418bd8ade36a02687096e0427878"
+  },
+  {
+   "file": "IA/machine_a_vecteurs_de_support.txt",
+   "title": "Machine à vecteurs de support",
+   "url": "https://fr.wikipedia.org/wiki/Machine%20%C3%A0%20vecteurs%20de%20support",
+   "page_id": "301082",
+   "chars": 16763,
+   "sha256": "5f19043fbcf3f422c527b3507f468f6037327c066b6a3b1ad50a1d51881cd228"
+  },
+  {
+   "file": "IA/algorithme_minimax.txt",
+   "title": "Algorithme minimax",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20minimax",
+   "page_id": "552007",
+   "chars": 4848,
+   "sha256": "12c2b1becaacbbefbcd5d082a1816f275eb974172dd338a3a545655a8d15f393"
+  },
+  {
+   "file": "IA/elagage_alpha_beta.txt",
+   "title": "Élagage alpha-bêta",
+   "url": "https://fr.wikipedia.org/wiki/%C3%89lagage%20alpha-b%C3%AAta",
+   "page_id": "752224",
+   "chars": 6229,
+   "sha256": "c335910156e04e29268938e971a771356bbc8846bfca0e5388aa0ab56f9bc734"
+  },
+  {
+   "file": "IA/validation_croisee.txt",
+   "title": "Validation croisée",
+   "url": "https://fr.wikipedia.org/wiki/Validation%20crois%C3%A9e",
+   "page_id": "3523946",
+   "chars": 4104,
+   "sha256": "a34a190217a7fa8c4f28caac9b1ffdfa9d42efc678423c977d4db92bb9b4dd07"
+  },
+  {
+   "file": "Logique/prolog.txt",
+   "title": "Prolog",
+   "url": "https://fr.wikipedia.org/wiki/Prolog",
+   "page_id": "89964",
+   "chars": 26951,
+   "sha256": "d2bcb4059eadaa4dc2ce571d46d1bbb1f4aa4db86e9aa036460e59f6043a7af4"
+  },
+  {
+   "file": "Logique/unification.txt",
+   "title": "Unification",
+   "url": "https://fr.wikipedia.org/wiki/Unification",
+   "page_id": "19165",
+   "chars": 23283,
+   "sha256": "ea862aa476fdc527a5a1310d5828970fe795bc687cec547120282741dda80569"
+  },
+  {
+   "file": "Logique/regle_de_resolution.txt",
+   "title": "Règle de résolution",
+   "url": "https://fr.wikipedia.org/wiki/R%C3%A8gle%20de%20r%C3%A9solution",
+   "page_id": "3758253",
+   "chars": 4903,
+   "sha256": "29af37e594b8850f7c18b91ee22369f8c6921d83fb27b7cab804ec40f92022fb"
+  },
+  {
+   "file": "Logique/clause_de_horn.txt",
+   "title": "Clause de Horn",
+   "url": "https://fr.wikipedia.org/wiki/Clause%20de%20Horn",
+   "page_id": "110540",
+   "chars": 3003,
+   "sha256": "43104c74cbf3e898378ae7a91182193efcad39787f09e8549230da7c9eed08d9"
+  },
+  {
+   "file": "Logique/forme_normale_conjonctive.txt",
+   "title": "Forme normale conjonctive",
+   "url": "https://fr.wikipedia.org/wiki/Forme%20normale%20conjonctive",
+   "page_id": "1401939",
+   "chars": 3137,
+   "sha256": "1f64311ad612839432e45d0528664d8d083011d149c7dedebdaf03a1e070b228"
+  },
+  {
+   "file": "Logique/algorithme_dpll.txt",
+   "title": "Algorithme DPLL",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20DPLL",
+   "page_id": "5896901",
+   "chars": 7335,
+   "sha256": "564abe746b6ebdf1df54a9e096b87d422a3906a1118f504096595d633cbc0967"
+  },
+  {
+   "file": "Logique/skolemisation.txt",
+   "title": "Skolémisation",
+   "url": "https://fr.wikipedia.org/wiki/Skol%C3%A9misation",
+   "page_id": "823468",
+   "chars": 4410,
+   "sha256": "c77e87fdaf6caea55ce39ef181b2aa0c449d0d261901a27146a55fc6223c5a09"
+  },
+  {
+   "file": "Logique/programmation_logique.txt",
+   "title": "Programmation logique",
+   "url": "https://fr.wikipedia.org/wiki/Programmation%20logique",
+   "page_id": "90098",
+   "chars": 8435,
+   "sha256": "16c95eb7128df9308a0bcc016b11c69a215dcdc48bce6c35f5d92e83a480942d"
+  },
+  {
+   "file": "Logique/negation_par_l_echec.txt",
+   "title": "Négation par l'échec",
+   "url": "https://fr.wikipedia.org/wiki/N%C3%A9gation%20par%20l%27%C3%A9chec",
+   "page_id": "2136716",
+   "chars": 3990,
+   "sha256": "46090a349c1f4ce4855aba67bf5bf5679a2847cf892ba32de23605000a4c9c64"
+  },
+  {
+   "file": "SGBDGraphes/base_de_donnees_orientee_graphe.txt",
+   "title": "Base de données orientée graphe",
+   "url": "https://fr.wikipedia.org/wiki/Base%20de%20donn%C3%A9es%20orient%C3%A9e%20graphe",
+   "page_id": "6018129",
+   "chars": 7896,
+   "sha256": "f19ebfdda0a2c224472c9d46777b5c204b41cdfd97700ac3d403699448a0e15c"
+  },
+  {
+   "file": "SGBDGraphes/neo4j.txt",
+   "title": "Neo4j",
+   "url": "https://fr.wikipedia.org/wiki/Neo4j",
+   "page_id": "6018109",
+   "chars": 5856,
+   "sha256": "09021786aa2b80bfef041700e296d35c4ccb9e43c5ac06b0ab6386aceebe5735"
+  },
+  {
+   "file": "SGBDGraphes/sparql.txt",
+   "title": "SPARQL",
+   "url": "https://fr.wikipedia.org/wiki/SPARQL",
+   "page_id": "1139431",
+   "chars": 10261,
+   "sha256": "95d86de4fb5e5d54e814e72d6a537cdfd1d5c1a2c6943ec802db255c86799b08"
+  },
+  {
+   "file": "SGBDGraphes/resource_description_framework.txt",
+   "title": "Resource Description Framework",
+   "url": "https://fr.wikipedia.org/wiki/Resource%20Description%20Framework",
+   "page_id": "105296",
+   "chars": 12949,
+   "sha256": "331570ca04b37167d7c29fef06910233d3ce008bea09836b085cbf4731256e24"
+  },
+  {
+   "file": "SGBDGraphes/triplestore.txt",
+   "title": "Triplestore",
+   "url": "https://fr.wikipedia.org/wiki/Triplestore",
+   "page_id": "5853585",
+   "chars": 1790,
+   "sha256": "54ddea947e567a27ca7430ab915e56bf84986261be21852eac155e4e4e802e9b"
+  },
+  {
+   "file": "SGBDGraphes/web_ontology_language.txt",
+   "title": "Web Ontology Language",
+   "url": "https://fr.wikipedia.org/wiki/Web%20Ontology%20Language",
+   "page_id": "137941",
+   "chars": 9413,
+   "sha256": "cfffbf31451b75aaad03512d856bdfcee9026681c3eb8a26379535b6445b7db3"
+  },
+  {
+   "file": "SGBDGraphes/rdf_schema.txt",
+   "title": "RDF Schema",
+   "url": "https://fr.wikipedia.org/wiki/RDF%20Schema",
+   "page_id": "1138852",
+   "chars": 3735,
+   "sha256": "8f2017e1ac2cde87bf7038139678a0a2328483aec12315b9d8f2750ed76ef860"
+  },
+  {
+   "file": "SGBDGraphes/nosql.txt",
+   "title": "NoSQL",
+   "url": "https://fr.wikipedia.org/wiki/NoSQL",
+   "page_id": "4065697",
+   "chars": 16365,
+   "sha256": "e883a3dc2aae68e16a669631cfa52ed4d81acc973c1f03dcec1a8cfdd199f80e"
+  },
+  {
+   "file": "SGD/forme_normale_bases_de_donnees_relationnelles.txt",
+   "title": "Forme normale (bases de données relationnelles)",
+   "url": "https://fr.wikipedia.org/wiki/Forme%20normale%20%28bases%20de%20donn%C3%A9es%20relationnelles%29",
+   "page_id": "42225",
+   "chars": 20814,
+   "sha256": "a30047699f77d1e3bc5a1e5deebb6e771c55f26d7ff302d9dca2b95c9ec010f8"
+  },
+  {
+   "file": "SGD/algebre_relationnelle.txt",
+   "title": "Algèbre relationnelle",
+   "url": "https://fr.wikipedia.org/wiki/Alg%C3%A8bre%20relationnelle",
+   "page_id": "24719",
+   "chars": 5275,
+   "sha256": "2b979a82d932d18d167a3a0e9a270f048ecbdf0359c471aaa72f2713775a22cb"
+  },
+  {
+   "file": "SGD/structured_query_language.txt",
+   "title": "Structured Query Language",
+   "url": "https://fr.wikipedia.org/wiki/Structured%20Query%20Language",
+   "page_id": "5298",
+   "chars": 13633,
+   "sha256": "3fa1a69816ebfe38f362f2921c6e132ba474bdc8ac48696a4f472eca187dc221"
+  },
+  {
+   "file": "SGD/proprietes_acid.txt",
+   "title": "Propriétés ACID",
+   "url": "https://fr.wikipedia.org/wiki/Propri%C3%A9t%C3%A9s%20ACID",
+   "page_id": "4702221",
+   "chars": 7988,
+   "sha256": "50d8ba89de0d939c1c9326b7bad7ab2e001e1d0cd8d8381eaa2c913f1f30c30d"
+  },
+  {
+   "file": "SGD/transaction_informatique.txt",
+   "title": "Transaction informatique",
+   "url": "https://fr.wikipedia.org/wiki/Transaction%20informatique",
+   "page_id": "4702222",
+   "chars": 11094,
+   "sha256": "a8df8d94f72c6567cfc556bd109d2d7f0cbaca7e7b22cebe007b010f332a0839"
+  },
+  {
+   "file": "SGD/jointure_informatique.txt",
+   "title": "Jointure (informatique)",
+   "url": "https://fr.wikipedia.org/wiki/Jointure%20%28informatique%29",
+   "page_id": "246036",
+   "chars": 2141,
+   "sha256": "f85a05c10940b37bfffd4bd99e730d97dbd6b23f9e43e360172da8165befbfdb"
+  },
+  {
+   "file": "SGD/index_base_de_donnees.txt",
+   "title": "Index (base de données)",
+   "url": "https://fr.wikipedia.org/wiki/Index%20%28base%20de%20donn%C3%A9es%29",
+   "page_id": "1107147",
+   "chars": 6348,
+   "sha256": "f7541f7ef0fc377891bd00cc2e66871a61b3936d506f2f7e7811443ef24818d3"
+  },
+  {
+   "file": "SGD/modele_entite_association.txt",
+   "title": "Modèle entité-association",
+   "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le%20entit%C3%A9-association",
+   "page_id": "461425",
+   "chars": 5186,
+   "sha256": "86f1a73bae47f69294f9473be67663a414bc0639da47a01f215173400af93c37"
+  },
+  {
+   "file": "SGD/arbre_b.txt",
+   "title": "Arbre B",
+   "url": "https://fr.wikipedia.org/wiki/Arbre%20B",
+   "page_id": "291772",
+   "chars": 12795,
+   "sha256": "d3e4fbbf8d24bd990bbd2c0186077c1813278b01b80a44da7d4151f24a0e709a"
+  },
+  {
+   "file": "SystDistri/mapreduce.txt",
+   "title": "MapReduce",
+   "url": "https://fr.wikipedia.org/wiki/MapReduce",
+   "page_id": "7037065",
+   "chars": 46683,
+   "sha256": "62da1e28885b74f6d6954fb783bef43db99d83e1fbea01f4865df537b6b3eeab"
+  },
+  {
+   "file": "SystDistri/theoreme_cap.txt",
+   "title": "Théorème CAP",
+   "url": "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me%20CAP",
+   "page_id": "4829849",
+   "chars": 2631,
+   "sha256": "efac145887aa1f5a2e4e9a3fb534a90824107ba4a859969ead9b258b371bc7da"
+  },
+  {
+   "file": "SystDistri/horloge_de_lamport.txt",
+   "title": "Horloge de Lamport",
+   "url": "https://fr.wikipedia.org/wiki/Horloge%20de%20Lamport",
+   "page_id": "2691356",
+   "chars": 1075,
+   "sha256": "7a86c707191aa57da1ebb15ec8a1aa16aefd05527b2abbdc6ccf1f263dd37768"
+  },
+  {
+   "file": "SystDistri/horloge_vectorielle.txt",
+   "title": "Horloge vectorielle",
+   "url": "https://fr.wikipedia.org/wiki/Horloge%20vectorielle",
+   "page_id": "2719023",
+   "chars": 3433,
+   "sha256": "1249ff0b435f9c9ecee7b0bdda6645c08633f9fdf612fe4a9b2aa9e8b4ea8925"
+  },
+  {
+   "file": "SystDistri/probleme_des_generaux_byzantins.txt",
+   "title": "Problème des généraux byzantins",
+   "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me%20des%20g%C3%A9n%C3%A9raux%20byzantins",
+   "page_id": "352498",
+   "chars": 2427,
+   "sha256": "7c897123f57b3ff7a7c481b07983cfb240a23ebf98957954726a93041986e362"
+  },
+  {
+   "file": "SystDistri/hadoop.txt",
+   "title": "Hadoop",
+   "url": "https://fr.wikipedia.org/wiki/Hadoop",
+   "page_id": "916732",
+   "chars": 10046,
+   "sha256": "7db327bb2d533e593d6f844dc43d4b36a7655e2f171867d1575cf04d0f32a955"
+  },
+  {
+   "file": "SystDistri/table_de_hachage_distribuee.txt",
+   "title": "Table de hachage distribuée",
+   "url": "https://fr.wikipedia.org/wiki/Table%20de%20hachage%20distribu%C3%A9e",
+   "page_id": "11336",
+   "chars": 6133,
+   "sha256": "237f16cbcaececfd72a680ce06dd0887b0d73c82cfec9895888f916e48e25e80"
+  },
+  {
+   "file": "SystDistri/pair_a_pair.txt",
+   "title": "Pair-à-pair",
+   "url": "https://fr.wikipedia.org/wiki/Pair-%C3%A0-pair",
+   "page_id": "3196205",
+   "chars": 19433,
+   "sha256": "95658bd9f9d5fbf24dae516567d31d2c9c4f156486fe4c049bf076340e0bd783"
+  }
+ ]
+}
