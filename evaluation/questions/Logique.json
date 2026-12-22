@@ -1,0 +1,90 @@
+[
+ {
+  "id": "logique-01",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Dans un solveur de type DPLL, jusqu'où la manière de sélectionner la prochaine variable à fixer peut-elle faire varier la durée du calcul ?",
+  "answerable": true,
+  "expected_answer": "Énormément : pour certaines classes d'instances de SAT, le temps d'exécution est constant avec certaines heuristiques de branchement et exponentiel avec d'autres.",
+  "source": {
+   "file": "Logique/algorithme_dpll.txt",
+   "passage": "Ce choix influe drastiquement sur l'efficacité de l'algorithme : il peut exister des classes d'instances de SAT pour lequel le temps d'exécution est constant pour certaines heuristiques de branchement et exponentiel pour d'autres."
+  }
+ },
+ {
+  "id": "logique-02",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "SAT est NP-complet en général : dans quelle classe de complexité tombe-t-on si l'on se limite aux clauses de Horn ?",
+  "answerable": true,
+  "expected_answer": "Dans la classe P : ce problème, appelé HORN-SAT, est dans P et complet pour cette classe.",
+  "source": {
+   "file": "Logique/clause_de_horn.txt",
+   "passage": "le problème de la satisfiabilité d’un ensemble de clauses de Horn — aussi appelé HORN–SAT — est dans la classe P et complet pour cette classe."
+  }
+ },
+ {
+  "id": "logique-03",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Quand on ajoute des symboles auxiliaires pour mettre une formule en FNC sans faire exploser sa taille, qu'est-ce que le résultat garde en commun avec la formule de départ, et que perd-il ?",
+  "answerable": true,
+  "expected_answer": "Il garde la satisfiabilité de la formule originale, mais il ne lui est plus logiquement équivalent.",
+  "source": {
+   "file": "Logique/forme_normale_conjonctive.txt",
+   "passage": "il est possible d'appliquer des transformations en introduisant des variables supplémentaires. De ce fait, ce type de transformation ne crée plus des formules logiquement équivalentes, comme la transformation précédente, mais des transformations qui préservent la satisfiabilité de la formule originale."
+  }
+ },
+ {
+  "id": "logique-04",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Qui a le premier donné un fondement logique à la négation par l'échec de Prolog, et par rapport à quelle transformation du programme ?",
+  "answerable": true,
+  "expected_answer": "Keith Clark, en 1978 : il a montré qu'elle était correcte par rapport à la complétion du programme logique.",
+  "source": {
+   "file": "Logique/negation_par_l_echec.txt",
+   "passage": "La sémantique de la négation par l'échec est restée un problème ouvert jusqu'à ce que Keith Clark montre en 1978 qu'elle était correcte par rapport à la complétion du programme logique"
+  }
+ },
+ {
+  "id": "logique-05",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Quelle extension de Prolog, conçue à l'IRIT, permet de raisonner sur le nécessaire et le possible ?",
+  "answerable": true,
+  "expected_answer": "Le langage MOLOG, développé par l'équipe de Luis Fariñas Del Cerro, qui étend Prolog à la logique modale.",
+  "source": {
+   "file": "Logique/prolog.txt",
+   "passage": "PROLOG est également le support d'extensions dans le domaine de la logique non classique, et en particulier de la logique modale, avec le langage MOLOG développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT."
+  }
+ },
+ {
+  "id": "logique-06",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Peut-on espérer accélérer nettement l'unification en la répartissant sur un grand nombre de processeurs ?",
+  "answerable": true,
+  "expected_answer": "A priori non : Dwork et al. ont démontré en 1984 que l'unification est P-complète, ce qui signifie qu'elle est a priori difficile à paralléliser.",
+  "source": {
+   "file": "Logique/unification.txt",
+   "passage": "En 1984, Dwork et al. démontrent que l'unification est P-complet, ce qui signifie qu'a priori l'unification est difficile à paralléliser."
+  }
+ },
+ {
+  "id": "logique-07",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "En quelle année la première norme ISO du langage Prolog a-t-elle été publiée ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : 13211, Prolog ISO, ISO Prolog, standard iso, norme ISO, normalis* avec Prolog, 1995, Prolog. Le plus proche : Logique/prolog.txt mentionne « le standard iso » et « le Prolog ISO » sans date ni numéro de norme, et Logique/programmation_logique.txt dit que le Prolog d'Édimbourg (compilateur de 1977) devint un standard, sans parler de l'ISO ; les normes ISO datées du corpus concernent le modèle OSI et SQL."
+ },
+ {
+  "id": "logique-08",
+  "folder": "Logique",
+  "subject": "Logique & Prolog",
+  "question": "Qui a démontré que le problème SAT est NP-complet, et en quelle année ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : Cook, Levin, Karp, 1971, NP-complet, NP-difficile, SAT, satisfiabilité, satisfaisabilité. Le plus proche : Logique/algorithme_dpll.txt dit que SAT est le premier problème prouvé NP-complet et Logique/forme_normale_conjonctive.txt rappelle qu'il est NP-complet, sans auteur ni date ; « Cook » n'apparaît que dans la distance de Cook (AnalyseExplo/donnee_aberrante.txt)."
+ }
+]

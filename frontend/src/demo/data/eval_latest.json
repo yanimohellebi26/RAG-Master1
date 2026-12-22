@@ -10,6 +10,9 @@
  "avg_latency": 11.616153846153846,
  "overall_score": 0.8419,
  "timestamp": "2026-02-09T22:19:42",
+ "scoring_version": 1,
+ "missing": {},
+ "config": {},
  "results": [
   {
    "question": "Quelle est la complexite temporelle du tri par fusion (merge sort) ?",

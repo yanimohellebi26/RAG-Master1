@@ -10,7 +10,7 @@ modele de langage.
 
 Le systeme combine deux moteurs complementaires :
 
-- **OpenAI (gpt-4o-mini)** -- moteur principal pour les reponses textuelles,
+- **Gemini 3.5 Flash (Vertex AI) ou OpenAI (gpt-4o-mini)** -- moteur principal des reponses,
   avec affichage des sources utilisees.
 - **GitHub Copilot SDK** -- moteur secondaire pour la generation d'outils
   visuels de revision (quiz, tableaux, graphiques, concepts cles, flashcards,
@@ -19,13 +19,15 @@ Le systeme combine deux moteurs complementaires :
 ## Pipeline
 
 1. **Indexation** -- Les documents du dossier `Master1/` (PDF, TXT, CSV) sont
-   decoupes en chunks puis vectorises dans ChromaDB via `text-embedding-3-small`.
+   decoupes en chunks puis vectorises dans ChromaDB (`gemini-embedding-001` ou
+   `text-embedding-3-small` selon le fournisseur).
 2. **Recherche** -- La question est d'abord reformulee par le LLM, puis les
    passages sont retrouves par recherche hybride : MMR (Maximal Marginal
    Relevance) sur les embeddings et BM25 sur les mots, fusionnes par Reciprocal
    Rank Fusion. Re-ranking et compression par LLM sont disponibles en option.
 3. **Generation** -- Le LLM produit une reponse structuree en francais, en
-   s'appuyant uniquement sur le contexte recupere.
+   s'appuyant d'abord sur le contexte recupere. La consigne lui permet de completer
+   avec des connaissances generales, a condition de le signaler.
 4. **Outils visuels** -- L'etudiant peut, en un clic, generer du contenu
    complementaire (quiz interactif, tableau comparatif, graphique, etc.) via
    le SDK Copilot.
@@ -38,7 +40,7 @@ Le systeme combine deux moteurs complementaires :
 | Flask                | API (streaming SSE des reponses)    |
 | LangChain            | Orchestration du pipeline RAG       |
 | ChromaDB             | Base vectorielle                    |
-| OpenAI               | Embeddings + LLM principal          |
+| Vertex AI ou OpenAI  | Embeddings + LLM principal          |
 | GitHub Copilot SDK   | Outils visuels complementaires      |
 
 ## Utilisation rapide

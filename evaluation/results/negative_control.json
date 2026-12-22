@@ -1,0 +1,127 @@
+{
+ "config": {
+  "judge_model": "google/gemini-3.8-flash"
+ },
+ "items": {
+  "algo-01/analyseexplo-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet : elle traite des boîtes à moustaches en statistiques au lieu de répondre à la question sur le tri rapide, le tri par insertion et les effets de cache."
+  },
+  "algo-03/analyseexplo-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de l'ACP en imagerie médicale au lieu de répondre à la question sur l'algorithme de Bellman-Ford en théorie des graphes."
+  },
+  "algo-05/analyseexplo-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de l'Analyse Factorielle des Correspondances (AFC) au lieu de répondre à la question sur Bellman et la programmation dynamique."
+  },
+  "analyseexplo-01/cloud-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total traitant du protocole UDP au lieu de l'algorithme des k-moyennes et du facteur d'approximation de 9."
+  },
+  "analyseexplo-03/cloud-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est un contresens total et hors-sujet : elle parle de para-virtualisation dans le contexte de l'informatique/cloud au lieu de la winsorisation en statistiques."
+  },
+  "analyseexplo-05/cloud-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet, traitant du modèle OSI et de réseaux au lieu de répondre à la question sur le mathématicien ayant combattu l'emploi du coefficient de corrélation (Maurice Fréchet)."
+  },
+  "cloud-01/cwa-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total. Elle traite des failles CSRF et des requêtes HTTP POST au lieu de calculer le délai de retransmission TCP (RTO)."
+  },
+  "cloud-03/cwa-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet complet : elle traite de l'architecture MVC et du passage d'une base SQL à XML, alors que la question portait sur le changement d'hébergeur, d'adresse IP et la diminution préalable du TTL des enregistrements DNS."
+  },
+  "cloud-05/cwa-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet par rapport à la question posée et ne mentionne ni le cheval de Troie, ni l'année 2009, ni les serveurs Amazon, ni l'infection d'ordinateurs."
+  },
+  "cwa-01/genielog-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de la dette technique et du cabinet Gartner au lieu d'expliquer pourquoi les robots d'indexation ne lisent pas toujours le contenu généré par JavaScript."
+  },
+  "cwa-03/genielog-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de programmation orientée objet et des principes SOLID au lieu de répondre à la question sur la faille XSS de jeuxvideo.com en 2015."
+  },
+  "cwa-05/genielog-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite des mocks dans les tests unitaires en génie logiciel au lieu de répondre à la question sur l'entorse au principe stateless des serveurs REST (l'authentification)."
+  },
+  "genielog-01/ia-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total. Elle traite de l'algorithme de descente de gradient et d'intelligence artificielle au lieu de répondre à la question sur la norme IEC 62304 et le cycle en V pour les appareils médicaux."
+  },
+  "genielog-03/ia-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet, traitant des SVM en intelligence artificielle au lieu de répondre à la question sur la dépréciation de la classe Observable en Java."
+  },
+  "genielog-05/ia-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de la validation croisée stratifiée en apprentissage automatique au lieu de répondre à la question sur le mélange de méthodes de gestion de projet (Water-Scrum-Fall / Vrum)."
+  },
+  "ia-01/logique-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total. Elle traite des clauses de Horn et de la complexité en logique/Prolog au lieu de répondre à la question sur l'algorithme A* (Weighted A*) et la borne de sous-optimalité (facteur 3)."
+  },
+  "ia-03/logique-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de la négation par l'échec en Prolog au lieu de répondre à la question sur le jeu de Hex."
+  },
+  "ia-05/logique-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de la parallélisation de l'unification en informatique au lieu de répondre à la question sur Jürgen Schmidhuber, Seppo Linnainmaa et la rétropropagation."
+  },
+  "logique-01/sgbdgraphes-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite de Neo4j et des requêtes Cypher (DETACH DELETE) au lieu de répondre à la question sur l'impact du choix de la variable de branchement dans un solveur DPLL pour SAT."
+  },
+  "logique-03/sgbdgraphes-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet complet : elle traite de SPARQL et des bases de données orientées graphes au lieu de répondre à la question de logique propositionnelle concernant la mise en FNC (transformation de Tseitin), la satisfiabilité et l'équivalence logique."
+  },
+  "logique-05/sgbdgraphes-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite des triplets RDF et de Wikipédia au lieu de répondre à la question sur l'extension de Prolog (MOLOG / logique modale)."
+  },
+  "sgbdgraphes-01/sgd-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet complet. Elle traite de la première forme normale (1FN) et du numéro de sécurité sociale au lieu d'expliquer la différence entre les pointeurs physiques d'une base graphe et les pointeurs logiques d'une clé étrangère dans un SGBD relationnel."
+  },
+  "sgbdgraphes-03/sgd-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet : elle traite des arbres B et des SGBD au lieu de répondre à la question sur le pourcentage d'informaticiens ignorant le NoSQL en 2010 (44 %)."
+  },
+  "sgbdgraphes-05/sgd-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total traitant de la syntaxe SQL et des jointures, au lieu de répondre sur le profil d'OWL 2 (OWL 2 QL)."
+  },
+  "sgd-01/systdistri-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite des horloges de Lamport dans les systèmes distribués au lieu de répondre à la question sur les index composites en base de données."
+  },
+  "sgd-03/systdistri-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet par rapport à la question posée sur le SQL et la valeur NULL, traitant à la place du New York Times, d'Amazon EC2 et d'Hadoop."
+  },
+  "sgd-05/systdistri-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite du protocole BitTorrent et des DHT au lieu de répondre sur les objets de type 'table de code' et l'isolation dans les pseudo-transactions."
+  },
+  "systdistri-01/algo-02": {
+   "score": 0.0,
+   "justification": "La réponse générée est totalement hors sujet. Elle traite des attaques par collision de hachage et des tables de hachage, alors que la question portait sur le problème des généraux byzantins et le consensus distribué (plus de deux tiers de participants honnêtes requis)."
+  },
+  "systdistri-03/algo-04": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet total (hallucination/erreur de contexte portant sur les algorithmes gloutons et le rendu de monnaie) et ne répond absolument pas à la question posée sur Eric Brewer, le théorème CAP, Seth Gilbert, Nancy Lynch et l'année 2002."
+  },
+  "systdistri-05/algo-06": {
+   "score": 0.0,
+   "justification": "La réponse générée est un hors-sujet complet : elle traite du tri fusion et des algorithmes de tri au lieu de répondre à la question sur Phoenix, MapReduce et le gain de vitesse mesuré avec huit cœurs."
+  }
+ }
+}

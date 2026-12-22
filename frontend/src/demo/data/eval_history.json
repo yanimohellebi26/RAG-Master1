@@ -8,6 +8,7 @@
   "avg_completeness": 0.9538461538461539,
   "avg_semantic_similarity": 0.7247759717184524,
   "avg_keyword_coverage": 0.8533882783882784,
-  "total_questions": 13
+  "total_questions": 13,
+  "scoring_version": 1
  }
 ]

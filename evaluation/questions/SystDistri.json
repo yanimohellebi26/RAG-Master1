@@ -1,0 +1,90 @@
+[
+ {
+  "id": "systdistri-01",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Dans un système réparti où certaines machines peuvent mentir et où rien ne protège les échanges contre la falsification, quelle part de participants honnêtes faut-il pour qu'un accord reste possible ?",
+  "answerable": true,
+  "expected_answer": "Il faut que plus des deux tiers des participants soient loyaux (problème des généraux byzantins avec messages oraux).",
+  "source": {
+   "file": "SystDistri/probleme_des_generaux_byzantins.txt",
+   "passage": "Il a été démontré qu'en utilisant uniquement des messages oraux, ce problème des généraux byzantins peut être résolu, si et seulement si plus des deux tiers des généraux sont loyaux."
+  }
+ },
+ {
+  "id": "systdistri-02",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Un processus dont l'horloge de Lamport vaut 4 reçoit un message daté de 7. Quelle valeur prend alors son horloge ?",
+  "answerable": true,
+  "expected_answer": "8, car l'estampille devient 1 + max(estampille du message, estampille courante du récepteur), soit 1 + max(7, 4).",
+  "source": {
+   "file": "SystDistri/horloge_de_lamport.txt",
+   "passage": "lors de la réception d'un message, l'estampille prend la valeur 1 + max(estampille du message, estampille courante du récepteur)."
+  }
+ },
+ {
+  "id": "systdistri-03",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Qui a apporté la démonstration rigoureuse de ce qu'Eric Brewer n'avait fait que supposer sur les systèmes répartis, et en quelle année ?",
+  "answerable": true,
+  "expected_answer": "Seth Gilbert et Nancy Lynch, du MIT, en 2002.",
+  "source": {
+   "file": "SystDistri/theoreme_cap.txt",
+   "passage": "En 2002, Seth Gilbert et Nancy Lynch du MIT publient une preuve formelle de la vérifiabilité de la conjecture de Brewer, et en font un théorème établi."
+  }
+ },
+ {
+  "id": "systdistri-04",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Combien de serveurs virtuels loués chez Amazon le New York Times a-t-il mobilisés pour convertir ses images TIFF en PDF avec Hadoop ?",
+  "answerable": true,
+  "expected_answer": "100 instances Amazon EC2.",
+  "source": {
+   "file": "SystDistri/hadoop.txt",
+   "passage": "À titre d'exemple, le New York Times a utilisé 100 instances Amazon EC2 et une application d'Hadoop pour traiter 4 To d'images raw TIFF (stockées dans Amazon S3) dans 11 millions de fichiers PDF."
+  }
+ },
+ {
+  "id": "systdistri-05",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Phoenix applique MapReduce aux threads d'une seule machine. Quel gain de vitesse maximal a-t-on mesuré avec huit cœurs ?",
+  "answerable": true,
+  "expected_answer": "Jusqu'à 50 % d'accélération des calculs.",
+  "source": {
+   "file": "SystDistri/mapreduce.txt",
+   "passage": "Les résultats de Phoenix montrent qu'avec un processeur 4 cœurs, on peut accélérer les calculs de 40 % et avec 8 cœurs, on peut aller jusqu'à 50 %."
+  }
+ },
+ {
+  "id": "systdistri-06",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Quel logiciel de téléchargement BitTorrent a adopté avant tous les autres une table de hachage distribuée ?",
+  "answerable": true,
+  "expected_answer": "Azureus, suivi par le client officiel BitTorrent.",
+  "source": {
+   "file": "SystDistri/table_de_hachage_distribuee.txt",
+   "passage": "Le premier client BitTorrent à utiliser une DHT était Azureus, suivi du client officiel BitTorrent qui créa une version différente."
+  }
+ },
+ {
+  "id": "systdistri-07",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Quelle est la taille par défaut d'un bloc HDFS depuis Hadoop 2 ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : 128, 64 Mo, Mo, mégaoctet, taille des blocs, gros blocs, block size. Aucune taille de bloc HDFS n'est donnée ; 128 n'apparaît que pour des adresses IP. Le plus proche : SystDistri/hadoop.txt dit que les fichiers sont fractionnés « en gros blocs » et donne la réplication par défaut (trois nœuds) ; SystDistri/mapreduce.txt discute l'effet de la taille des blocs sans valeur par défaut."
+ },
+ {
+  "id": "systdistri-08",
+  "folder": "SystDistri",
+  "subject": "Systemes Distribues",
+  "question": "Quels chercheurs ont prouvé en 1985 qu'aucun algorithme déterministe ne garantit le consensus dans un système asynchrone si un seul processus peut tomber en panne ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : FLP, Fischer, Lynch, Paterson, consensus, impossibilité, 1985, déterministe, asynchrone. Le résultat de Fischer, Lynch et Paterson n'est jamais cité (Paterson n'apparaît que pour l'unification, Lynch que pour le théorème CAP). Le plus proche : SystDistri/theoreme_cap.txt (autre impossibilité, prouvée en 2002) et SystDistri/probleme_des_generaux_byzantins.txt (accord malgré des traîtres)."
+ }
+]

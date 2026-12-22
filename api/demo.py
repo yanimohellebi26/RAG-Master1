@@ -3,7 +3,7 @@ Mode demo public -- active par la variable d'environnement DEMO_MODE=1.
 
 En mode demo :
 - seuls le chat, la configuration et la lecture des resultats d'evaluation sont
-  accessibles ; Gmail, Google Drive, Notion, YouTube, Copilot, MCP et le
+  accessibles ; Gmail, Google Drive, Notion, YouTube, Copilot, les connecteurs et le
   lancement d'une evaluation repondent 403 ;
 - chaque adresse IP dispose d'un quota de questions par jour
   (DEMO_DAILY_QUOTA, 20 par defaut) ; au-dela, /api/chat repond 429 ;

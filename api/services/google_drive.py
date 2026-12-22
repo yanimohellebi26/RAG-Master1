@@ -1,8 +1,8 @@
 """
-Google Drive Service -- Interface haut-niveau pour le MCP Google Drive.
+Google Drive Service -- Interface haut-niveau pour le connecteur Google Drive.
 
 Utilise par le blueprint /api/gdrive pour exposer les fonctionnalites
-sans coupler directement Flask au MCP server.
+sans coupler directement Flask au connecteur.
 """
 
 from __future__ import annotations
@@ -10,8 +10,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp.servers.content.google_drive import (
-    GoogleDriveServer,
+from connectors.google_drive import (
+    GoogleDriveConnector,
     GDRIVE_AVAILABLE,
 )
 
@@ -22,18 +22,18 @@ class GoogleDriveService:
     """Service singleton for Google Drive operations."""
 
     def __init__(self) -> None:
-        self._server: GoogleDriveServer | None = None
+        self._server: GoogleDriveConnector | None = None
 
     @property
     def available(self) -> bool:
         return GDRIVE_AVAILABLE
 
     @property
-    def server(self) -> GoogleDriveServer:
+    def server(self) -> GoogleDriveConnector:
         if self._server is None:
             from core.config import CONFIG
-            mcp_cfg = CONFIG.get("mcp", {}).get("google-drive", {})
-            self._server = GoogleDriveServer(config=mcp_cfg)
+            connector_cfg = CONFIG.get("connectors", {}).get("google-drive", {})
+            self._server = GoogleDriveConnector(config=connector_cfg)
         return self._server
 
     @property

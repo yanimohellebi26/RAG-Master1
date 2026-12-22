@@ -35,7 +35,7 @@ def _ask(client, question, ip):
         ("GET", "/api/notion/status"),
         ("POST", "/api/eval/run"),
         ("POST", "/api/copilot"),
-        ("GET", "/api/mcp/servers"),
+        ("GET", "/api/connectors"),
     ],
 )
 def test_personal_and_costly_endpoints_are_disabled(demo_client, method, path):

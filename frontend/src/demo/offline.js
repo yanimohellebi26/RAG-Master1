@@ -76,9 +76,8 @@ function formatAnswer(excerpts, subjects) {
     ...excerpts.map((ex, i) => formatPassage(ex, i + 1)),
   ]
   parts.push(
-    '_Dans la version complète, gpt-4o-mini rédige la réponse à partir des passages ' +
-      'retrouvés, après reformulation de la question et recherche hybride ' +
-      '(BM25 et embeddings OpenAI)._',
+    '_La version complète reformule la question et fait une recherche hybride (BM25 et ' +
+      'embeddings) avant de rédiger la réponse._',
   )
   return parts.join('\n\n')
 }
@@ -161,7 +160,7 @@ async function chat(body) {
 
 const DISABLED = {
   error:
-    'Fonction désactivée dans la démo hors ligne (pas de serveur ni de clé API). ' +
+    'Fonction absente de la démo en ligne. ' +
     'Installez le projet pour y accéder.',
 }
 

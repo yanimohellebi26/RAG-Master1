@@ -239,7 +239,7 @@ export default function Layout() {
           <div className="demo-banner" role="note">
             <strong>Démo</strong> : recherche BM25 dans votre navigateur sur un corpus
             d'exemple de trois fiches, réponse rédigée par Gemini 3.5 Flash-Lite à partir des
-            passages retrouvés. Version complète (recherche hybride, reformulation, Copilot, MCP) :{' '}
+            passages retrouvés. Version complète (recherche hybride, reformulation, outils Copilot) :{' '}
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">code source et installation</a>.
           </div>
         )}

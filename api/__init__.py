@@ -18,7 +18,7 @@ from api.blueprints.chat import chat_bp
 from api.blueprints.copilot import copilot_bp
 from api.blueprints.evaluation import eval_bp
 from api.blueprints.config import config_bp
-from api.blueprints.mcp import mcp_bp
+from api.blueprints.connectors import connectors_bp
 from api.blueprints.youtube import youtube_bp
 from api.blueprints.notion import notion_bp
 from api.blueprints.google_drive import gdrive_bp
@@ -69,15 +69,15 @@ def create_app() -> Flask:
     app.register_blueprint(copilot_bp, url_prefix="/api")
     app.register_blueprint(eval_bp, url_prefix="/api")
     app.register_blueprint(config_bp, url_prefix="/api")
-    app.register_blueprint(mcp_bp, url_prefix="/api")
+    app.register_blueprint(connectors_bp, url_prefix="/api")
     app.register_blueprint(youtube_bp, url_prefix="/api")
     app.register_blueprint(notion_bp, url_prefix="/api")
     app.register_blueprint(gdrive_bp, url_prefix="/api")
     app.register_blueprint(gmail_bp, url_prefix="/api")
 
-    # -- Initialise MCP registry (inutile en demo : endpoints MCP desactives) --
+    # -- Initialise Connector registry (inutile en demo : endpoints desactives) --
     if not demo:
-        _init_mcp(app)
+        _init_connectors(app)
 
     # -- SPA catch-all routes -----------------------------------------------
     _register_spa_routes(app, dist_dir)
@@ -85,19 +85,19 @@ def create_app() -> Flask:
     return app
 
 
-def _init_mcp(app: Flask) -> None:
-    """Discover and configure all MCP servers from config.yaml."""
+def _init_connectors(app: Flask) -> None:
+    """Discover and configure all connectors from config.yaml."""
     try:
-        import mcp.discovery  # noqa: F401  -- auto-registers all servers
-        from mcp import mcp_registry
+        import connectors.discovery  # noqa: F401  -- auto-registers all servers
+        from connectors import connector_registry
         from core.config import load_config
 
         config = load_config()
-        mcp_config = config.get("mcp", {})
-        mcp_registry.configure_all(mcp_config)
-        logger.info(f"MCP registry: {mcp_registry.stats}")
+        connectors_config = config.get("connectors", {})
+        connector_registry.configure_all(connectors_config)
+        logger.info(f"Connector registry: {connector_registry.stats}")
     except Exception as exc:
-        logger.warning(f"MCP initialization skipped: {exc}")
+        logger.warning(f"Connector initialization skipped: {exc}")
 
 
 def _register_spa_routes(app: Flask, dist_dir: str) -> None:

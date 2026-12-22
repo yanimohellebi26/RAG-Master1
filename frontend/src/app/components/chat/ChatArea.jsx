@@ -9,6 +9,7 @@ import IndexVideoButton from '../ui/IndexVideoButton'
 import SaveToNotionButton from '../ui/SaveToNotionButton'
 import './ChatArea.css'
 import 'highlight.js/styles/github-dark.css'
+import { latexToText } from '../../../demo/latex'
 
 // Configure marked to use highlight.js
 marked.setOptions({
@@ -24,7 +25,7 @@ marked.setOptions({
 
 /** Render markdown to sanitized HTML. */
 function renderMarkdown(text) {
-  const raw = marked(text || '')
+  const raw = marked(latexToText(text))
   return DOMPurify.sanitize(raw, { USE_PROFILES: { html: true } })
 }
 

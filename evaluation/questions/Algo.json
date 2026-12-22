@@ -1,0 +1,90 @@
+[
+ {
+  "id": "algo-01",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Une variante du tri rapide laisse les petits morceaux en désordre, puis termine par une unique passe de tri par insertion. À partir de quelle taille d'entrée la perte de vitesse due au cache devient-elle notable ?",
+  "answerable": true,
+  "expected_answer": "Au-delà de 4 millions d'éléments de 64 bits ; en dessous, la dégradation n'est pas significative.",
+  "source": {
+   "file": "Algo/tri_rapide.txt",
+   "passage": "à cause de la plus large dispersion des accès à la mémoire (lorsque l'on fait le tri par insertion à la fin sur tout le tableau et non au fur et à mesure), ce qui entraîne une dégradation des performances du tri. Toutefois l'effet n'est pas dramatique et ne devient significatif qu'avec des tableaux de plus de 4 millions d'éléments de 64 bits."
+  }
+ },
+ {
+  "id": "algo-02",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Un client malveillant envoie exprès des données qui tombent toutes dans la même case de ma table de hachage pour faire ramer le serveur. Quelle parade peut-on prévoir au démarrage de l'application ?",
+  "answerable": true,
+  "expected_answer": "Choisir la fonction de hachage au hasard au lancement du programme.",
+  "source": {
+   "file": "Algo/table_de_hachage.txt",
+   "passage": "Quand un attaquant essaye de pénaliser la recherche en soumettant des clés générant un grand nombre de collisions afin de la ralentir (voire de provoquer un déni de service), une solution possible est de choisir aléatoirement une fonction de hachage au début du programme."
+  }
+ },
+ {
+  "id": "algo-03",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Certaines liaisons de mon réseau ont un coût inférieur à zéro, mais aucune boucle n'a un total négatif. Par quel algorithme remplacer Dijkstra pour trouver les meilleurs trajets au départ d'un seul point ?",
+  "answerable": true,
+  "expected_answer": "Par l'algorithme de Bellman-Ford, qui trouve les plus courts chemins depuis une source même avec des poids négatifs, tant qu'il n'y a pas de cycle négatif.",
+  "source": {
+   "file": "Algo/algorithme_de_dijkstra.txt",
+   "passage": "L'algorithme ne s'applique pas aux graphes avec des poids négatifs. Mais l'algorithme de Bellman-Ford permet de résoudre le problème des plus courts chemins depuis une source avec des poids négatifs (mais sans cycle négatif)."
+  }
+ },
+ {
+  "id": "algo-04",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Un distributeur ne dispose que de pièces de 1, 3 et 4 et doit rendre 6. Que donne la stratégie gloutonne, et quelle était la meilleure façon de faire ?",
+  "answerable": true,
+  "expected_answer": "La stratégie gloutonne rend 4+1+1, alors que la solution optimale est 3+3.",
+  "source": {
+   "file": "Algo/algorithme_glouton.txt",
+   "passage": "Dans le système de pièces (1, 3, 4), l'algorithme glouton n'est pas optimal, comme le montre l'exemple simple suivant. Il donne pour 6 : 4+1+1, alors que 3+3 est optimal."
+  }
+ },
+ {
+  "id": "algo-05",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Bellman a raconté lui-même d'où venait le nom « programmation dynamique ». Quel argument de dates fait douter de son récit ?",
+  "answerable": true,
+  "expected_answer": "Son premier article employant ce terme est paru en 1952, avant que Wilson ne devienne secrétaire de la défense en 1953.",
+  "source": {
+   "file": "Algo/programmation_dynamique.txt",
+   "passage": "l'explication ci-dessus n'est pas tout à fait vraie car le premier article de 1952 où Bellman utilise le terme programmation dynamique a paru avant que Wilson devienne secrétaire de la défense en 1953."
+  }
+ },
+ {
+  "id": "algo-06",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Dans un tri fusion sur tableau, on peut ne mettre de côté qu'une seule des deux moitiés à réunir et laisser l'autre où elle est. Comment cette version se classe-t-elle en vitesse face au tri par tas et au tri rapide ?",
+  "answerable": true,
+  "expected_answer": "Elle est plus rapide que le tri par tas, mais plus lente que le tri rapide.",
+  "source": {
+   "file": "Algo/tri_fusion.txt",
+   "passage": "Ainsi on n'a plus besoin de décaler les données, on copie simplement un élément de la première liste (depuis la mémoire temporaire) ou de la deuxième liste (qui est gardée sur place). Cette solution est plus rapide (plus rapide qu'un tri par tas mais plus lente qu'un tri rapide)."
+  }
+ },
+ {
+  "id": "algo-07",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Quelle est la complexité en temps de l'algorithme de Prim lorsqu'on le programme avec un tas binaire et des listes d'adjacence ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : Prim, Jarník, DJP, arbre couvrant, arbre recouvrant, spanning tree, E log V, tas de Fibonacci. Prim n'apparaît que dans Algo/algorithme_glouton.txt, qui décrit son principe sans donner de coût. Le plus proche : la complexité de Kruskal, Θ(E log V) avec des arbres (Algo/algorithme_de_kruskal.txt), et celle de Dijkstra avec un tas binaire, dont la formule a disparu du texte (Algo/algorithme_de_dijkstra.txt)."
+ },
+ {
+  "id": "algo-08",
+  "folder": "Algo",
+  "subject": "Algorithmique",
+  "question": "Qui a inventé le tri par tas (heapsort), et en quelle année ?",
+  "answerable": false,
+  "why_absent": "Termes cherchés dans tout le corpus : tri par tas, heapsort, heap sort, tri maximier, Williams, Floyd, 1964. Le tri par tas n'est cité que comme point de comparaison (Algo/tri_fusion.txt) ou comme repli d'introsort (Algo/tri_rapide.txt), sans auteur ni date. Algo/tas_binaire.txt décrit la structure sans historique ; le seul Williams du corpus est celui de la rétropropagation (IA), et les Floyd trouvés renvoient à Floyd-Warshall. Le plus proche : l'origine du tri rapide (Hoare)."
+ }
+]

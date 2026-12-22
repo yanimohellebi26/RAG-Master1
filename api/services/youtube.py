@@ -1,8 +1,8 @@
 """
-YouTube Service -- Interface haut-niveau pour le MCP YouTube Transcript.
+YouTube Service -- Interface haut-niveau pour le connecteur YouTube Transcript.
 
 Utilise par le blueprint /api/youtube pour exposer les fonctionnalites
-sans coupler directement Flask au MCP server.
+sans coupler directement Flask au connecteur.
 """
 
 from __future__ import annotations
@@ -10,8 +10,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp.servers.content.youtube_transcript import (
-    YouTubeTranscriptServer,
+from connectors.youtube_transcript import (
+    YouTubeTranscriptConnector,
     extract_video_id,
     fetch_transcript,
     clean_transcript,
@@ -25,18 +25,18 @@ class YouTubeService:
     """Service singleton for YouTube transcript operations."""
 
     def __init__(self) -> None:
-        self._server: YouTubeTranscriptServer | None = None
+        self._server: YouTubeTranscriptConnector | None = None
 
     @property
     def available(self) -> bool:
         return YT_TRANSCRIPT_AVAILABLE
 
     @property
-    def server(self) -> YouTubeTranscriptServer:
+    def server(self) -> YouTubeTranscriptConnector:
         if self._server is None:
             from core.config import CONFIG
-            mcp_cfg = CONFIG.get("mcp", {}).get("youtube-transcript", {})
-            self._server = YouTubeTranscriptServer(config=mcp_cfg)
+            connector_cfg = CONFIG.get("connectors", {}).get("youtube-transcript", {})
+            self._server = YouTubeTranscriptConnector(config=connector_cfg)
         return self._server
 
     def get_transcript(

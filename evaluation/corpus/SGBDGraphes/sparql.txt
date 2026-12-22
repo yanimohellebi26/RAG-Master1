@@ -1,0 +1,138 @@
+SPARQL (prononcé sparkle, en anglais : « étincelle ») est un langage de requête et un protocole qui permet de rechercher, d'ajouter, de modifier ou de supprimer des données RDF disponibles à travers Internet. Son nom est un acronyme récursif qui signifie .
+
+SPARQL est considéré dès 2007 comme l'une des technologies clés du Web sémantique par Tim Berners-Lee l'inventeur du Web sémantique qui explique que .
+
+Aujourd'hui, le Web des données (ou Linked Open Data) est constitué de centaines de services SPARQL qui mettent à disposition de plus en plus de données au travers d'Internet comme le fait le projet Wikidata. L'ambition du W3C est d'offrir une interopérabilité non seulement au niveau des services, comme avec les services Web, mais également au niveau des données.
+
+Histoire
+Ce standard a été créé par le groupe de travail DAWG (RDF ) du W3C (Consortium ). Les implémentations de SPARQL au sein de triplestores se multiplient. Le premier brouillon a été publié le  et le , la version 1.0 est devenue une recommandation officielle du W3C.
+
+SPARUL, ou SPARQL / Update, est un ajout ultérieur au langage de recherche SPARQL, également appelé SPARQL / Update 1.0 à partir de  afin de pouvoir enregistrer des données via ce langage.
+
+La version SPARQL 1.1 a été proposée en 2009 puis recommandée officiellement pour remplacer la version 1.0 en 2013. Elle intègre toutes les fonctionnalités précédentes et en propose de nouvelles comme la possibilité de construire des requêtes fédérées afin de pouvoir interroger simultanément plusieurs services SPARQL au travers du protocole que la spécification SPARQL contient.
+
+Bénéfices
+
+Les données touchent tous les domaines d’activité.
+
+Voici des exemples relatifs à l'utilisation de SPARQL pour des données gouvernementales, culturelles, scientifiques, environnementales, économiques et d’infrastructure.
+
+Données gouvernementales
+Les États diffusent des données qui leur sont très coûteuses de structurer par eux-mêmes ; ils organisent donc des concours pour le faire à leur place. Cependant, seule une poignée d’entreprises ou d’associations sont en mesure de répondre à ces concours, excluant la majorité des citoyens, qui n’ont pas les moyens de travailler bénévolement à la mise à disposition des données qui les concernent.
+
+L’extension Mediawiki LinkedWiki illustre la capacité de fabriquer n’importe quel rendu à partir des données disponibles à travers SPARQL comme les données du projet Data.gov aux États-Unis.
+
+ où ont eu lieu les tremblements de terre des 7 derniers jours sur la planète ?
+
+Voici un autre exemple pour trouver sur une carte les écoles les plus proches de son domicile avec les données de Data.gov.uk (version britannique de Data.gov) qui offre justement toutes les données relatives aux écoles sur son territoire.
+
+Données culturelles
+Les grands médias, les musées et autres centres culturels ne peuvent pas toujours gérer eux-mêmes les besoins créés par les nouveaux médias. Ils ne peuvent plus eux-mêmes développer tous les services qu’il faudrait proposer pour satisfaire leurs clients et usagers.
+Certains ont trouvé de l’intérêt dans SPARQL, comme la BBC, qui bascule régulièrement ses données dans des triplestores, dont certains sont publics.
+
+ afficher la liste des épisodes de la série  de la BBC.
+
+De la même manière, France Télévisions pourrait rendre toutes ses données accessibles pour laisser la possibilité aux téléspectateurs de créer de nouveaux services culturels.
+
+Par exemple, durant une émission sur les œuvres d’art sur une chaîne de France Télévisions, on pourrait synchroniser l’émission à une application sur sa tablette PC avec les données de la Bibliothèque Nationale de France (BnF), avec les peintures du Louvre et du musée du Quai Branly. DBpedia, un projet exploratoire utilisant Wikipédia, a déjà commencé à mettre des données en ligne de Wikipédia. Malheureusement les données de DBpedia ne sont pas synchrones avec les contributions de Wikipédia et les contributeurs ne peuvent intervenir dynamiquement sur la structuration des données mises en ligne.
+
+ quelles sont les peintures de musées disponibles dans Wikipédia (à travers DBpedia) ?
+
+Pour terminer, voici un exemple pour démontrer la combinaison infinie avec des œuvres culturelles.
+ durant un documentaire de Steven Spielberg, proposer aux spectateurs la liste des VOD de ce réalisateur.
+
+À l’avenir, nous pourrons même afficher la description de chaque poisson durant la rediffusion des documentaires du commandant Cousteau. Les téléspectateurs pourront associer les poissons dans un documentaire aux fiches qu’ils trouveraient au sein des bases de données du Muséum national d’histoire naturelle et de Wikipédia.
+
+Données scientifiques
+ de Tim Berners-Lee sur le sujet annonce que l’objectif final du Web sémantique est d’offrir la capacité à des agents (programme informatique autonome) de trouver les incohérences dans une nouvelle théorie. Un scientifique gagnera ainsi à l’avenir un temps infini à proposer de nombreuses hypothèses qui seront éprouvées par des machines parcourant toutes les connaissances disponibles. Cela deviendra indispensable, car il est humainement impossible de lire tous les documents dans un domaine scientifique.
+
+À l’avenir, il sera donc indispensable de stocker et partager toutes les données scientifiques. Certaines structures commencent à le faire, comme les banques de description des génomes, ou Eurostat, l’Office statistique de l’Union européenne.
+
+Données environnementales et économiques
+On peut déjà par exemple créer une application mobile pour référencer les codes-barres des produits au sein d’un wiki sur le Web afin d’indiquer les ingrédients dans chaque produit.
+
+Grâce à la flexibilité d'un wiki, les contributeurs pourront eux-mêmes créer les propriétés comme l’origine d’un produit, le calcul de l’empreinte carbone, quantité d’emballage En un mot, les consommateurs vont devenir acteur de leurs consommations.
+
+Imaginez que tous les consommateurs puissent scanner un produit avant son achat pour savoir s’il satisfait à des critères écologiques indiqués par eux-mêmes !
+
+Caractéristiques
+SPARQL est adapté à la structure spécifique des graphes RDF, et s'appuie sur les triplets qui les constituent. En cela, il est différent du classique SQL (langage de requête qui est adapté aux bases de données de type relationnelles), mais sa syntaxe et ses fonctionnalités paraissent en être fortement inspirées. Certaines caractéristiques peuvent s’apparenter avec Prolog.
+
+SPARQL permet d'exprimer des requêtes interrogatives ou constructives :
+ une requête SELECT, de type interrogative, permet d'extraire du graphe RDF un sous-graphe correspondant à un ensemble de ressources vérifiant les conditions définies dans une clause WHERE ;
+ une requête CONSTRUCT, de type constructive, engendre un nouveau graphe qui complète le graphe interrogé.
+Par exemple sur un graphe RDF contenant des informations généalogiques, on pourra par une requête SELECT trouver les parents ou grands-parents d'une personne donnée, et par des requêtes CONSTRUCT ajouter des relations frère-sœur, cousin-cousine, oncle-neveu, qui ne seraient pas explicitement déclarées dans le graphe initial.
+
+Exemple
+Exemple de requête SPARQL retournant une liste de photos avec le nom de la personne qu'elles représentent et une description, à partir d'une base de données de type RDF utilisant l'ontologie (vocabulaire) FOAF (une des plus connues et utilisée pour décrire les personnes et les liens entre elles).
+
+ Extrait du graphe RDF (écriture XML) d'exemple :
+
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:foaf="http://xmlns.com/foaf/0.1/"
+   xmlns:rss="http://purl.org/rss/1.0/"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+ 	<foaf:Person rdf:about="http://example.net/Paul_Dupont">
+ 		<foaf:name>Paul Dupont</foaf:name>
+ 		<foaf:img rdf:resource="http://example.net/Paul_Dupont.jpg"/>
+ 		<foaf:knows rdf:resource="http://example.net/Pierre_Dumoulin"/>
+ 	</foaf:Person>
+ 	<foaf:Person rdf:about="http://example.net/Pierre_Dumoulin">
+ 		<foaf:name>Pierre Dumoulin</foaf:name>
+ 		<foaf:img rdf:resource="http://example.net/Pierre_Dumoulin.jpg"/>
+ 	</foaf:Person>
+ 	<foaf:Image rdf:about="http://example.net/Paul_Dupont.jpg">
+ 		<dc:description>Photo d'identité de Paul Dupont</dc:description>
+ 	</foaf:Image>
+ 	<foaf:Image rdf:about="http://example.net/Pierre_Dumoulin.jpg">
+ 		<dc:description>Photo d'identité de Pierre Dumoulin</dc:description>
+ 	</foaf:Image>
+ </rdf:RDF>
+
+ La requête SPARQL :
+
+ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+ PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+ PREFIX dc: <http://purl.org/dc/elements/1.1/>
+ SELECT DISTINCT ?nom ?image ?description
+ WHERE {
+ 	?personne rdf:type foaf:Person.
+ 	?personne foaf:name ?nom.
+ 	?image rdf:type foaf:Image.
+ 	?personne foaf:img ?image.
+ 	?image dc:description ?description
+ }
+
+On remarque la déclaration des espaces de noms en début, suivis de la requête proprement dite.
+Le nom des variables est précédé d'un point d'interrogation ?.
+
+La ligne SELECT permet de sélectionner l'ensemble des tuples, ou lignes de variables (nom, image, description) correspondant aux contraintes de la clause WHERE.
+
+La première ligne de la clause WHERE se lit : la variable personne est de type Person au sens de l'ontologie FoaF.
+La seconde ligne permet de définir la variable nom en tant que propriété name de la variable personne.
+
+ Le résultat SPARQL :
+
+ 	 		 			 				Pierre Dumoulin
+
+ 			 				http://example.net/Pierre_Dumoulin.jpg
+
+ 			 				Photo d'identité de Pierre Dumoulin
+
+ 		 			 				Paul Dupont
+
+ 			 				http://example.net/Paul_Dupont.jpg
+
+ 			 				Photo d'identité de Paul Dupont
+
+Spécifications
+Il y a trois recommandations (SPARQL 1.0) du W3C avec une note ainsi que dix documents en fin d'élaboration concernant la version suivante (SPARQL 1.1) :
+ Langage d'interrogation SPARQL pour RDF
+ Format XML des résultats d'interrogation SPARQL
+ Protocole SPARQL pour RDF
+Et la note du W3C :
+ Format JSON des résultats d'interrogation SPARQL
+SPARQL est une des couches pour la mise en œuvre du Web sémantique.
+
+Glossaire
+Le terme « nœud SPARQL » renvoie à un fournisseur de contenu intégré dans l’architecture du Web des données. Un exemple de nœud SPARQL est DBpedia.

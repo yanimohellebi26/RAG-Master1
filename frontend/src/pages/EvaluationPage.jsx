@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { fetchLatestEval, fetchEvalHistory, runEvaluation } from '../services/api'
-import { DEMO_OFFLINE } from '../demo/flags'
+import { DEMO_OFFLINE, REPO_URL } from '../demo/flags'
 import '../app/components/ui/EvaluationModal.css'
 
 export default function EvaluationPage() {
@@ -51,7 +51,9 @@ export default function EvaluationPage() {
     }
   }
 
-  const pct = (v) => `${(v * 100).toFixed(0)}%`
+  // null : mesure manquante (appel au juge en échec ou note illisible), pas un zéro.
+  const pct = (v) => (v == null ? '—' : `${(v * 100).toFixed(0)}%`)
+  const missing = Object.values(results?.missing || {}).reduce((sum, n) => sum + n, 0)
 
   return (
     <div className="eval-page" style={{ padding: '2rem', overflowY: 'auto', flex: 1 }}>
@@ -108,7 +110,7 @@ export default function EvaluationPage() {
           <div className="secondary-metrics" style={{ marginTop: '1rem' }}>
             <div className="metric-item">
               <span>Similarite semantique</span>
-              <span>{pct(results.avg_semantic_similarity || 0)}</span>
+              <span>{pct(results.avg_semantic_similarity)}</span>
             </div>
             <div className="metric-item">
               <span>Mots-cles (reponse)</span>
@@ -120,9 +122,25 @@ export default function EvaluationPage() {
             </div>
             <div className="metric-item">
               <span>Latence moyenne</span>
-              <span>{results.avg_latency.toFixed(1)}s</span>
+              <span>{(results.avg_latency ?? 0).toFixed(1)}s</span>
             </div>
           </div>
+
+          {(results.scoring_version ?? 1) < 2 && (
+            <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              Résultats de l'ancienne notation, sur un corpus de cours non publié : ni reproductibles
+              ni comparables aux nouveaux.{' '}
+              <a href={`${REPO_URL}#évaluation`} target="_blank" rel="noopener noreferrer">
+                Banc d'essai public (80 questions, 4 variantes)
+              </a>
+            </p>
+          )}
+
+          {missing > 0 && (
+            <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              {missing} mesure(s) manquante(s) (appel en échec ou note illisible), exclue(s) des moyennes.
+            </p>
+          )}
 
           {/* Per-question results */}
           {results.results?.length > 0 && (
@@ -130,7 +148,9 @@ export default function EvaluationPage() {
               <h3>Detail par question</h3>
               <div className="results-list">
                 {results.results.map((r, i) => {
-                  const avg = (r.answer.faithfulness_score + r.answer.relevance_score + r.answer.completeness_score) / 3
+                  const scores = [r.answer.faithfulness_score, r.answer.relevance_score, r.answer.completeness_score]
+                    .filter(v => v != null)
+                  const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null
                   const iconColor = avg >= 0.7 ? '#22c55e' : avg >= 0.4 ? '#f59e0b' : '#ef4444'
                   const iconPath = avg >= 0.7
                     ? 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3'
