@@ -1,0 +1,1928 @@
+{
+ "config": {
+  "judge_model": "google/gemini-3.8-flash",
+  "chat_model": "google/gemini-3.5-flash"
+ },
+ "items": {
+  "sans_recherche/algo-01/completeness": {
+   "score": 0.5,
+   "justification": "La réponse attendue donne un chiffre précis issu d'une expérience de cours bien connue (Sedgewick / benchmarks classiques) : au-delà de 4 millions d'éléments de 64 bits (ce qui correspond à ~32 Mo, taille typique d'un cache L3). La réponse générée explique très bien le mécanisme sous-jacent du cache L3 et mentionne des ordres de grandeur cohérents (1-32 Mo, >64 Mo / >8 millions d'entiers), mais passe à côté de la valeur cible précise (4 millions d'éléments de 64 bits) en fournissant une explication très verbeuse et générique."
+  },
+  "sans_recherche/algo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la solution attendue (choisir/randomiser la fonction de hachage de manière aléatoire au démarrage) et fournit des explications détaillées et pertinentes sur le hachage universel et son implémentation."
+  },
+  "sans_recherche/algo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie clairement l'algorithme de Bellman-Ford comme remplacement de Dijkstra et explique son fonctionnement avec des poids négatifs en l'absence de cycles négatifs. Toutes les informations attendues sont présentes et même enrichies d'explications pertinentes."
+  },
+  "sans_recherche/algo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations attendues (4+1+1 pour la stratégie gloutonne et 3+3 pour la solution optimale), avec des explications claires et détaillées."
+  },
+  "sans_recherche/algo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : l'utilisation du terme par Bellman dès 1952 avant la prise de fonction de Charles Wilson comme Secrétaire à la Défense en 1953."
+  },
+  "sans_recherche/algo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information attendue (plus rapide que le tri par tas, mais plus lente que le tri rapide), tout en fournissant une explication détaillée et complète."
+  },
+  "sans_recherche/analyseexplo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne explicitement le facteur d'approximation (9, ou 9 + epsilon) garanti par recherche locale en temps polynomial dans le cas euclidien, ce qui couvre parfaitement la réponse attendue."
+  },
+  "sans_recherche/analyseexplo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement que 1,5 fois l'IQR n'est qu'une limite théorique maximale et que la moustache s'arrête toujours sur une valeur réelle existante dans les données à l'intérieur de cette limite."
+  },
+  "sans_recherche/analyseexplo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement le terme attendu (Winsorisation / Winsorising), explique le principe de remplacement par la valeur crédible la plus proche et mentionne également la comparaison avec l'élimination/césure (Trimming/rognage)."
+  },
+  "sans_recherche/analyseexplo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie répond parfaitement à la question : elle indique que 2 axes suffisent pour décrire un cœur sain et qu'il en faut 3 (ou plus) pour un cœur pathologique, tout en fournissant des explications contextuelles détaillées."
+  },
+  "sans_recherche/analyseexplo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement Maurice Fréchet et explique en détail pourquoi il critiquait l'emploi de ce coefficient et ses difficultés d'interprétation, couvrant ainsi parfaitement la réponse attendue."
+  },
+  "sans_recherche/analyseexplo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée mentionne explicitement l'exigence de valeurs positives (positives ou nulles, pas de négatifs) ainsi que l'interdiction de cases vides/données manquantes (pas de NaN/cases vides), couvrant ainsi parfaitement les deux points attendus."
+  },
+  "sans_recherche/cloud-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie donne exactement le résultat attendu (180 ms) ainsi que le détail complet de la formule utilisée (RTT moyen + 4 * variance)."
+  },
+  "sans_recherche/cloud-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : le champ contient des zéros, c'est permis en IPv4 car optionnel, et interdit en IPv6 car obligatoire."
+  },
+  "sans_recherche/cloud-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue : elle explique en détail qu'il faut diminuer le TTL des enregistrements DNS à l'avance pour réduire le temps de mise en cache et permettre aux anciennes informations d'expirer rapidement."
+  },
+  "sans_recherche/cloud-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le terme exact attendu (la paravirtualisation) et fournit même des explications détaillées supplémentaires."
+  },
+  "sans_recherche/cloud-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le cheval de Troie (Trojan Zeus) et explique son but (infecter et contrôler des machines/distribuer des charges utiles/voler des données), couvrant ainsi parfaitement toutes les informations attendues avec beaucoup de détails pertinents."
+  },
+  "sans_recherche/cloud-06/completeness": {
+   "score": 0.3,
+   "justification": "La réponse mentionne Charles Bachman mais le désigne à tort comme l'auteur de la première mouture plutôt que comme l'expert des bases de données ayant aidé. Hubert Zimmermann n'est pas du tout mentionné."
+  },
+  "sans_recherche/cwa-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'information attendue : elle explique que les robots d'indexation analysent le HTML brut et que les scripts JavaScript exécutés côté client ne sont pas toujours (ou difficilement) exécutés par les crawlers, ce qui empêche le contenu d'être correctement indexé."
+  },
+  "sans_recherche/cwa-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points attendus : elle répond non, explique que cela élimine les attaques simples basées sur les images (balises <img>), mais que cela ne protège pas contre les requêtes POST initiées facilement en JavaScript/HTML."
+  },
+  "sans_recherche/cwa-03/completeness": {
+   "score": 0.5,
+   "justification": "La réponse générée mentionne bien que la faille a servi à modifier le contenu visuel des forums (remplacement d'images/defacing), ce qui correspond à l'effet principal mentionné dans la réponse attendue. Cependant, elle omet totalement les détails temporels cruciaux de la réponse attendue (la date exacte du 23 août 2015, et la plage horaire de deux heures du matin jusque vers midi)."
+  },
+  "sans_recherche/cwa-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée répond directement et correctement par 'Non', puis explique clairement que seules les couches liées aux données (le modèle) doivent être modifiées et que les vues (les écrans) ne sont pas affectées, couvrant parfaitement la réponse attendue tout en fournissant des détails pertinents."
+  },
+  "sans_recherche/cwa-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie parfaitement l'entorse admise (la gestion de la session et de l'authentification du client pour éviter de devoir renvoyer ses identifiants à chaque fois) et fournit des explications détaillées et conformes à la réponse attendue."
+  },
+  "sans_recherche/cwa-06/completeness": {
+   "score": 0.7,
+   "justification": "La réponse mentionne correctement Firefox 4 (et déduit qu'il est réactivé en v6, couvrant implicitement Firefox 5) et Opera 11. Cependant, elle échoue à mentionner Internet Explorer 9, affirmant à tort qu'IE n'avait pas coupé la fonctionnalité."
+  },
+  "sans_recherche/genielog-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée répond clairement par la négative, explique que la norme n'impose pas le cycle en V mais impose des exigences de processus/résultats (sans imposer la chronologie ou la méthodologie), et développe très bien le sujet."
+  },
+  "sans_recherche/genielog-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : le cabinet Gartner et l'estimation de 500 milliards de dollars en 2010."
+  },
+  "sans_recherche/genielog-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la classe java.util.Observable est dépréciée depuis Java 9. Elle apporte également des explications complémentaires pertinentes."
+  },
+  "sans_recherche/genielog-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique précisément pourquoi il est enfreint (nécessité de modifier la méthode à chaque ajout d'une nouvelle classe dérivée)."
+  },
+  "sans_recherche/genielog-05/completeness": {
+   "score": 0.8,
+   "justification": "Le terme principal 'Water-Scrum-Fall' est bien mentionné et très bien expliqué. Cependant, la variante 'Vrum' (cycle en V + Scrum) présente dans la réponse attendue n'est pas mentionnée."
+  },
+  "sans_recherche/genielog-06/completeness": {
+   "score": 0.7,
+   "justification": "La réponse générée aborde très bien la complexité de compréhension et le coût de maintenance accru (point 3), ainsi que d'autres conséquences négatives majeures. Cependant, elle omet de mentionner que les tests peuvent devenir plus longs à exécuter (l'effet inverse de la rapidité recherchée), qui était l'un des trois points de la réponse attendue."
+  },
+  "sans_recherche/ia-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : le coût du trajet trouvé est garanti d'être au plus 3 fois le coût optimal, avec l'explication générale sur le facteur w (Weighted A*)."
+  },
+  "sans_recherche/ia-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie explicitement l'orthogonalité des pas successifs (et des gradients successifs lors d'une recherche linéaire exacte) et fournit une explication géométrique et mathématique complète."
+  },
+  "sans_recherche/ia-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement les deux volets de la question attendue : elle confirme que le premier joueur a un avantage théorique absolu (stratégie gagnante prouvée) et explique que la stratégie n'est pas connue pour les plateaux de taille standard en raison du caractère non constructif de la preuve et de la complexité algorithmique."
+  },
+  "sans_recherche/ia-04/completeness": {
+   "score": 0.7,
+   "justification": "L'année (1996) est correcte. Cependant, sur les 5 auteurs attendus, seuls 2 sont mentionnés (Vladimir Vapnik et Alex Smola) ; Harris Drucker, Chris Burges et Linda Kaufman sont omis."
+  },
+  "sans_recherche/ia-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : Seppo Linnainmaa, sa thèse de Master (mémoire de maîtrise), l'Université d'Helsinki et l'année 1970."
+  },
+  "sans_recherche/ia-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement la validation croisée stratifiée (Stratified k-fold) et explique parfaitement qu'elle permet de conserver la même proportion des classes d'un ensemble à l'autre pour éviter de fausser l'évaluation."
+  },
+  "sans_recherche/logique-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement l'idée attendue : l'impact est énorme/extrême, passant d'un temps quasi-instantané (linéaire/constant/polynomial) à un temps exponentiel (pratiquement infini) selon les heuristiques de branchement."
+  },
+  "sans_recherche/logique-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement les informations attendues (classe P, nom HORN-SAT, P-complet) et apporte des explications détaillées supplémentaires."
+  },
+  "sans_recherche/logique-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement les deux points attendus : la préservation de la satisfiabilité (équisatisfiabilité) et la perte de l'équivalence logique, tout en fournissant des explications détaillées et rigoureuses."
+  },
+  "sans_recherche/logique-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : Keith Clark, l'année 1978, et la complétion du programme (Clark's completion), avec des explications détaillées et correctes."
+  },
+  "sans_recherche/logique-05/completeness": {
+   "score": 0.5,
+   "justification": "La réponse identifie correctement qu'il s'agit d'une extension à la logique modale (opérateurs de nécessité et possibilité) développée à l'IRIT, mais elle cite 'MLOG / M-Prolog' au lieu du nom exact 'MOLOG', et omet complètement de mentionner Luis Fariñas Del Cerro et son équipe."
+  },
+  "sans_recherche/logique-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points attendus : la réponse négative, la référence au résultat de Dwork et al. prouvant que l'unification est P-complète, et l'explication que cela implique une forte difficulté à paralléliser efficacement le problème."
+  },
+  "sans_recherche/sgbdgraphes-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse explique parfaitement et en détail la différence attendue : la liaison logique (sans lien physique, calculée via jointure/index) pour les clés étrangères vs les pointeurs physiques directs (adjacence sans index) pour les bases de données orientées graphe."
+  },
+  "sans_recherche/sgbdgraphes-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'instruction attendue (DETACH DELETE n) et explique clairement qu'elle permet de supprimer le nœud ainsi que toutes ses relations associées."
+  },
+  "sans_recherche/sgbdgraphes-03/completeness": {
+   "score": 0.0,
+   "justification": "La réponse générée n'apporte pas l'information demandée (44 %) et indique explicitement ne pas disposer de cette donnée."
+  },
+  "sans_recherche/sgbdgraphes-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement la requête CONSTRUCT et explique qu'elle permet de produire de nouveaux triplets RDF sans modifier la base, en fournissant même un exemple détaillé."
+  },
+  "sans_recherche/sgbdgraphes-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement OWL 2 QL (Query Language) comme le candidat idéal pour des schémas simples avec un très grand nombre d'instances. Bien qu'elle soit très verbeuse et propose également une alternative (OWL 2 RL), toutes les informations de la réponse attendue sont présentes et détaillées."
+  },
+  "sans_recherche/sgbdgraphes-06/completeness": {
+   "score": 0.0,
+   "justification": "La réponse générée n'indique pas le volume attendu (47 millions de triplets) et avance à tort d'autres chiffres (103 millions pour l'anglais seul, 150 à 200 millions au total) tout en déclarant ne pas avoir l'information."
+  },
+  "sans_recherche/sgd-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement les trois index plus courts qui peuvent être remplacés : (pays), (pays, ville) et (pays, ville, rue), tout en expliquant clairement la règle du préfixe à gauche."
+  },
+  "sans_recherche/sgd-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement toutes les informations attendues : elle explique clairement que la 1FN est enfreinte car la valeur n'est pas atomique (donnée composite) et détaille les différentes parties qui la composent (sexe, date de naissance, commune/département, rang de naissance)."
+  },
+  "sans_recherche/sgd-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement que la comparaison avec NULL produit le résultat UNKNOWN (inconnu) au lieu d'une valeur vraie ou fausse, et que même NULL = NULL donne UNKNOWN. Toutes les informations de la réponse attendue sont couvertes de manière claire et détaillée."
+  },
+  "sans_recherche/sgd-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse attendue indique que la hauteur moyenne de l'arbre augmente légèrement. La réponse générée mentionne explicitement cette augmentation de la hauteur de l'arbre (point 2 et tableau récapitulatif), tout en détaillant le mécanisme sous-jacent (scissions prématurées, nœuds moins remplis)."
+  },
+  "sans_recherche/sgd-05/completeness": {
+   "score": 0.5,
+   "justification": "La réponse générée identifie correctement le concept sous-jacent (objets en lecture seule, tables de référence/statiques sans écritures concurrentes), mais elle ne mentionne pas explicitement les termes clés attendus du cours : les objets de type 'table de code' et la mise à jour épisodique par un administrateur centralisé."
+  },
+  "sans_recherche/sgd-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie parfaitement la jointure externe comme étant l'opération mal gérée par l'ancienne syntaxe et explique en détail les raisons de son abandon."
+  },
+  "sans_recherche/systdistri-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète, exacte et couvre tous les points de la réponse attendue : la proportion requise (plus des deux tiers de participants honnêtes) et le contexte théorique associé (le problème des généraux byzantins sans messages signés / avec messages oraux)."
+  },
+  "sans_recherche/systdistri-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (8) et fournit l'explication complète avec la formule appropriée (1 + max(4, 7)), couvrant parfaitement toutes les informations de la réponse attendue."
+  },
+  "sans_recherche/systdistri-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations essentielles demandées : les noms des auteurs (Seth Gilbert et Nancy Lynch) et l'année (2002). La mention du MIT était un détail contextuel mineur."
+  },
+  "sans_recherche/systdistri-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient explicitement l'information demandée, à savoir 100 instances Amazon EC2, accompagnée de détails contextuels pertinents."
+  },
+  "sans_recherche/systdistri-05/completeness": {
+   "score": 0.0,
+   "justification": "La réponse générée ne donne pas la valeur attendue (jusqu'à 50 % d'accélération). Au lieu de cela, elle avance un facteur d'accélération linéaire proche de 8 (6,7x à 7,8x), ce qui est complètement différent de l'information attendue."
+  },
+  "sans_recherche/systdistri-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Azureus comme premier logiciel à avoir adopté la DHT, suivi par le client officiel BitTorrent (Mainline)."
+  },
+  "bm25/algo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information demandée : l'effet ne devient significatif qu'avec des tableaux de plus de 4 millions d'éléments de 64 bits."
+  },
+  "bm25/algo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Les détails concernant l'optimisation de Sedgewick, l'étude de LaMarca et Ladner ainsi que le seuil de 4 millions d'éléments de 64 bits proviennent directement du contexte, tout comme la mention d'Introsort."
+  },
+  "bm25/algo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la solution attendue (choisir aléatoirement une fonction de hachage au début du programme/au démarrage), tout en fournissant des explications et détails complémentaires pertinents."
+  },
+  "bm25/algo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. La parade exacte demandée ('choisir aléatoirement une fonction de hachage au début du programme') est directement tirée du document sur les tables de hachage, tout comme l'explication sur la dégradation en O(n) et l'alternative des arbres équilibrés en O(log n). Les ajouts pratiques (notion de graine/seed, payload) sont des clarifications pédagogiques pertinentes et bien identifiées."
+  },
+  "bm25/algo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées par la réponse attendue (algorithme de Bellman-Ford, plus courts chemins depuis une source unique, gestion des poids négatifs sans cycle négatif), et apporte même des explications détaillées supplémentaires."
+  },
+  "bm25/algo-03/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse identifie parfaitement l'algorithme de Bellman-Ford en s'appuyant directement sur le contexte (algorithme_de_dijkstra.txt). Les sections explicatives détaillant le principe de Bellman-Ford (relaxation, complexité, programmation dynamique) constituent des élaborations pédagogiques de connaissances générales en informatique exactes et cohérentes, sans contredire le contexte."
+  },
+  "bm25/algo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : elle montre que l'algorithme glouton donne 4+1+1 et que la solution optimale est 3+3, avec des explications claires et détaillées."
+  },
+  "bm25/algo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur l'exemple donné dans le document algorithme_glouton.txt (6 = 4+1+1 contre 3+3 optimal). Les développements pédagogiques (détail pas-à-pas, mention de la programmation dynamique) sont parfaitement cohérents et fondés sur le contexte fourni."
+  },
+  "bm25/algo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : le premier article date de 1952, ce qui est antérieur à la prise de fonction de Wilson en tant que secrétaire de la Défense en 1953."
+  },
+  "bm25/algo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "L'argument de dates (l'article de 1952 paru avant la nomination de Wilson comme secrétaire de la défense en 1953, selon Russell et Norvig) est directement tiré du contexte et parfaitement restitué. Les précisions mineures sur le prénom de Wilson et le contexte pédagogique sont cohérentes et fidèles."
+  },
+  "bm25/algo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : elle indique clairement que cette version est plus rapide que le tri par tas mais plus lente que le tri rapide."
+  },
+  "bm25/algo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux informations contenues dans l'extrait sur le tri fusion (mise en œuvre sur des tableaux, variante à moitié sur place : 'plus rapide qu'un tri par tas mais plus lente qu'un tri rapide'). Les questions finales sont des invitations pédagogiques cohérentes."
+  },
+  "bm25/algo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès le début que 'l'algorithme de Prim n'est pas mentionné dans le contexte fourni', avant de répondre en s'appuyant sur ses connaissances générales."
+  },
+  "bm25/algo-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès le début que le cours fourni ne mentionne pas l'inventeur ni l'année de création du tri par tas, avant de fournir la réponse issue de ses connaissances générales."
+  },
+  "bm25/analyseexplo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues, à savoir le facteur 9 pour un algorithme d'approximation polynomial par recherche locale dans le cas euclidien."
+  },
+  "bm25/analyseexplo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le ratio de 9 pour l'algorithme d'approximation polynomial par recherche locale dans le cas euclidien, tel que mentionné dans le document 'k_moyennes.txt'. Les explications complémentaires et les suggestions d'approfondissement sont fidèles au contenu du document."
+  },
+  "bm25/analyseexplo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et de façon détaillée l'information attendue : 1,5 IQR est une limite maximale théorique et la moustache s'arrête sur la plus grande valeur réelle existant dans les données en deçà de cette limite."
+  },
+  "bm25/analyseexplo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte. Elle explique fidèlement la règle de construction issue du document boite_a_moustaches.txt (la moustache s'arrête à la dernière valeur observée dans la limite de 1,5 fois l'IQR) et reprend fidèlement l'exemple numérique du document ainsi que les notions du document donnee_aberrante.txt."
+  },
+  "bm25/analyseexplo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement le Winsorising (winsorisation), explique son mécanisme (remplacement par la valeur non suspecte la plus proche) et mentionne la comparaison avec la méthode de césure qui, elle, élimine les données."
+  },
+  "bm25/analyseexplo-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le Winsorising à partir du document sur les données aberrantes et en résume fidèlement le principe par rapport au tronquage/césure. Les exemples et questions d'approfondissement constituent des ajouts pédagogiques cohérents et non contradictoires."
+  },
+  "bm25/analyseexplo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les informations attendues : 2 axes (images) pour un cœur sain et 3 axes (images) pour certaines pathologies, avec des explications complémentaires."
+  },
+  "bm25/analyseexplo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle répond précisément à la question en indiquant 2 axes/images pour un cœur sain et 3 axes/images pour certaines pathologies, et les compléments pédagogiques proviennent fidèlement des explications sur la TKL et le filtrage du bruit temporel présentes dans le texte."
+  },
+  "bm25/analyseexplo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Maurice Fréchet et mentionne qu'il a montré les difficultés d'interprétation de ce paramètre, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "bm25/analyseexplo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Maurice Fréchet en citant précisément le texte source, et les détails explicatifs sur les difficultés d'interprétation sont tous issus du contexte fourni."
+  },
+  "bm25/analyseexplo-06/completeness": {
+   "score": 0.0,
+   "justification": "La réponse générée passe complètement à côté des deux exigences attendues (aucune case vide, valeurs positives uniquement). Elle aborde d'autres concepts méthodologiques au lieu de répondre aux contraintes directes sur les cellules du fichier."
+  },
+  "bm25/analyseexplo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document sur l'analyse factorielle des correspondances. Les deux points mentionnés (données comparables/même unité, et tableau de contingence ou données croisées avec adaptations selon le type) ainsi que les remarques sur l'ACP et l'ACM sont directement tirés du texte source, avec des élaborations pédagogiques cohérentes."
+  },
+  "bm25/analyseexplo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement dans la section 1 que 'le coefficient de silhouette n'est pas mentionné dans les documents', avant de fournir la réponse à partir de connaissances générales."
+  },
+  "bm25/analyseexplo-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte fourni dans les cours ne précise pas le nombre exact de points, avant d'apporter l'information via ses connaissances générales."
+  },
+  "bm25/cloud-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (180 ms), la formule utilisée (RTT moyen + 4 * variance) et le détail du calcul (100 + 4 * 20), couvrant ainsi parfaitement toutes les informations de la réponse attendue."
+  },
+  "bm25/cloud-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La formule appliquée (Délai = RTT moyen + 4 * Variance RTT) provient directement du document sur TCP. Le calcul numérique est exact (100 + 4 * 20 = 180 ms) et les explications pédagogiques complémentaires sont parfaitement en accord avec le contexte."
+  },
+  "bm25/cloud-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre l'intégralité des informations attendues : la valeur du champ (zéro), l'autorisation en IPv4 car la somme de contrôle est facultative, et l'interdiction en IPv6 car elle y est obligatoire."
+  },
+  "bm25/cloud-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement aux questions posées en s'appuyant directement sur le document source (valeur fixée à zéro, facultatif en IPv4 et obligatoire en IPv6, pseudo en-tête IP). Le complément pédagogique apporte des explications standards et cohérentes pour contextualiser sans contredire la source."
+  },
+  "bm25/cloud-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement et de manière très détaillée l'ensemble des éléments attendus : diminuer le TTL des enregistrements DNS à l'avance pour réduire la durée de rétention dans les serveurs cache."
+  },
+  "bm25/cloud-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'domain_name_system.txt', notamment la section 'Considérations opérationnelles / Mise à jour du DNS' qui explique précisément qu'il faut diminuer le TTL préalablement à un changement pour minimiser le temps de cache. Les points additionnels (résolution inverse PTR, cohérence/glue records) proviennent également fidèlement du texte fourni."
+  },
+  "bm25/cloud-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le terme attendu ('paravirtualisation') et fournit des explications complémentaires correctes."
+  },
+  "bm25/cloud-04/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse indique explicitement et correctement que les documents fournis ne couvrent pas directement le terme 'paravirtualisation'. Elle apporte ensuite la définition standard exacte en informatique tout en s'appuyant fidèlement sur le document de cours pour le reste (isolateurs, hyperviseurs de type 2)."
+  },
+  "bm25/cloud-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement les informations attendues : le type de logiciel (cheval de Troie) et le but (infecter d'autres ordinateurs), tout en apportant des détails contextuels supplémentaires."
+  },
+  "bm25/cloud-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément le cheval de Troie et son but (infecter des ordinateurs), ce qui correspond mot pour mot au document source. Les compléments pédagogiques sont pertinents, non contradictoires et clairement séparés."
+  },
+  "bm25/cloud-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues, en nommant précisément Hubert Zimmermann et Charles Bachman."
+  },
+  "bm25/cloud-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement les personnes demandées (Hubert Zimmermann d'après Vint Cerf, et Charles Bachman pour l'expert des bases de données) en se fondant rigoureusement sur le document 'modele_osi.txt'. Les ouvertures pédagogiques à la fin sont appropriées et ne constituent pas des hallucinations factuelles."
+  },
+  "bm25/cloud-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le nom de l'algorithme spécifique utilisé par défaut par le noyau Linux n'est pas mentionné dans le contexte fourni, avant de compléter avec des connaissances générales."
+  },
+  "bm25/cloud-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le cours ne détaille pas spécifiquement l'architecture interne de Kubernetes (« Bien que notre cours actuel sur les systèmes distribués se concentre sur l'écosystème Hadoop [...] et ne détaille pas spécifiquement l'architecture interne de Kubernetes »)."
+  },
+  "bm25/cwa-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement l'information attendue (le fait que les robots d'indexation ne lisent/n'exécutent pas forcément le JavaScript, laissant le contenu non indexé) et développe même le sujet de manière détaillée et pertinente."
+  },
+  "bm25/cwa-01/faithfulness": {
+   "score": 0.5,
+   "justification": "La réponse s'appuie sur des extraits réels du contexte (AJAX, DOM, JavaScript, Code à la demande dans REST), mais la majeure partie de l'explication spécifique au fonctionnement des robots d'indexation de Google (Googlebot, rendu en deux vagues, crawl budget, SSR, hydratation) provient de connaissances générales externes qui ne figurent nulle part dans les documents fournis."
+  },
+  "bm25/cwa-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la citation et les explications de la réponse attendue (élimination des attaques simples par image, mais vulnérabilité persistante aux attaques basées sur JavaScript pouvant lancer des requêtes POST), tout en fournissant des détails et exemples supplémentaires pertinents."
+  },
+  "bm25/cwa-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond directement et fidèlement à la question en se basant sur le document de Conception Web Avancée, qui indique explicitement que restreindre les requêtes en POST élimine les attaques par image mais laisse passer les attaques basées sur JavaScript. Les exemples de code et les mesures de prévention proposées illustrent et respectent scrupuleusement les éléments du contexte."
+  },
+  "bm25/cwa-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et présentes dans la réponse attendue : le remplacement de certains contenus par des images, la date du 23 août 2015, et la plage horaire entre 2h du matin et midi."
+  },
+  "bm25/cwa-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'information principale (remplacer certains contenus par des images le 23 août 2015 entre deux heures du matin et midi) est mot pour mot issue du contexte, et les questions pédagogiques posées en bonus s'appuient également fidèlement sur les notions abordées dans les documents."
+  },
+  "bm25/cwa-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée répond précisément 'Non', explique que seules les interactions/traitements avec les données changent (au niveau du Modèle) et que les vues (les écrans) ne sont pas affectées. Elle cite même exactement la phrase attendue."
+  },
+  "bm25/cwa-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. L'exemple précis de passage d'une base SQL à XML sans affecter les vues est directement issu du document MVC, et l'explication théorique correspond fidèlement aux extraits fournis."
+  },
+  "bm25/cwa-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée cite exactement l'entorse attendue (la gestion de l'authentification du client) ainsi que sa justification (éviter de renvoyer les informations à chaque requête)."
+  },
+  "bm25/cwa-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément l'exception mentionnée dans le document de cours (la gestion de l'authentification du client) et cite fidèlement le texte. L'élaboration pédagogique qui suit est cohérente et ne contredit pas le contexte."
+  },
+  "bm25/cwa-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les versions demandées (Firefox 4 et 5, Opera 11, et Internet Explorer 9) et fournit même des détails contextuels supplémentaires pertinents."
+  },
+  "bm25/cwa-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux informations fournies dans le document 'websocket.txt'. Les versions de Firefox (4 et 5), Opera (11) et Internet Explorer (9) sont correctement identifiées, tout comme le contexte de la faille de sécurité et les versions de résolution ultérieures."
+  },
+  "bm25/cwa-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le code de statut HTTP exact renvoyé par le serveur lors de l'acceptation de cette connexion n'est pas explicitement mentionné dans tes extraits de cours' avant de donner la réponse générale."
+  },
+  "bm25/cwa-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant répond directement à la question sans mentionner à aucun moment que l'information ne figure pas dans les extraits de cours fournis."
+  },
+  "bm25/genielog-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et fidèlement toutes les informations de la réponse attendue (la réponse est non, la norme est souvent comprise à tort comme imposant le cycle en V, et elle n'impose que des exigences de processus sans en fixer la chronologie), tout en apportant des détails complémentaires pertinents."
+  },
+  "bm25/genielog-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question en s'appuyant directement sur le document cycle_en_v.txt, qui précise que la norme IEC 62304 est souvent comprise à tort comme imposant le cycle en V alors qu'elle n'impose que des exigences de processus sans en fixer la chronologie. Les ouvertures et élaborations pédagogiques restent fidèles et cohérentes avec le contexte."
+  },
+  "bm25/genielog-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : le cabinet Gartner, l'année 2010 et le montant de 500 milliards de dollars."
+  },
+  "bm25/genielog-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle cite correctement le cabinet Gartner et le montant de 500 milliards de dollars en 2010, directement extraits du document dette_technique.txt. Les questions d'approfondissement sont également basées sur des éléments du contexte."
+  },
+  "bm25/genielog-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement les informations attendues (Java 9, classe java.util.Observable) et apporte même des explications complémentaires pertinentes."
+  },
+  "bm25/genielog-03/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse fournit la version exacte (Java 9) directement issue du document de cours. Elle développe ensuite des explications techniques supplémentaires (raisons de la dépréciation, alternatives) qui relèvent de la culture générale informatique standard et cohérente avec le sujet, sans contredire le contexte."
+  },
+  "bm25/genielog-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement le principe ouvert/fermé (OCP) et explique exactement pourquoi il est enfreint (nécessité de modifier la fonction à chaque ajout d'une nouvelle classe dérivée), en citant même textuellement la définition attendue."
+  },
+  "bm25/genielog-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document 'principe_de_substitution_de_liskov.txt' qui stipule explicitement qu'une fonction ayant connaissance des sous-classes viole le principe ouvert/fermé car elle doit être modifiée lors de l'ajout d'une classe dérivée. Les explications complémentaires et l'application au cas concret sont rigoureuses et conformes."
+  },
+  "bm25/genielog-05/completeness": {
+   "score": 0.7,
+   "justification": "La réponse générée mentionne bien le terme principal 'Water-Scrum-Fall' et fournit de bonnes explications sur ce mélange hybride. Cependant, elle omet le terme alternatif attendu 'Vrum'."
+  },
+  "bm25/genielog-05/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse identifie le concept de 'frameworks de développement logiciels hybrides' présent dans le document scrum_developpement.txt et relie fidèlement les aspects séquentiels au Cycle en V et les sprints à Scrum. Elle introduit le terme standard 'Water-Scrum-Fall' issu de la culture générale informatique sans contredire le texte, et enrichit l'analyse avec les notions de flaccid scrum et de risques du cycle en V tirées du contexte."
+  },
+  "bm25/genielog-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et en détail les trois points clés de la réponse attendue : des tests plus longs à exécuter, compliqués à comprendre et difficiles à maintenir."
+  },
+  "bm25/genielog-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les trois risques majeurs mentionnés (allonger le temps d'exécution, compliquer la compréhension et la maintenance) proviennent directement de la section sur les mocks du document test_unitaire.txt. Les liens pédagogiques complémentaires (détails d'implémentation, tests d'intégration) s'appuient également sur les extraits fournis sans contradiction ni hallucination."
+  },
+  "bm25/genielog-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte fourni ne précise pas le nombre maximal de personnes selon la version 2020 du Guide Scrum, avant de donner des informations issues de ses connaissances générales."
+  },
+  "bm25/genielog-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que les documents fournis ne mentionnent pas qui a formulé le principe en premier ni dans quel livre, avant de donner la réponse issue de ses connaissances générales."
+  },
+  "bm25/ia-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et de manière détaillée toutes les informations de la réponse attendue : le coût du trajet obtenu est au plus 3 fois le coût optimal (ou minimal), et la règle générale avec un facteur w est également expliquée."
+  },
+  "bm25/ia-01/faithfulness": {
+   "score": 0.7,
+   "justification": "La réponse s'appuie sur la définition de l'admissibilité présente dans le document sur A*, mais le résultat mathématique spécifique sur la borne de Weighted A* (C <= 3 * C*) ne figure pas dans le contexte fourni. Il s'agit néanmoins d'un ajout de connaissances générales standard et exact en informatique qui répond directement à la question posée sans contredire les documents."
+  },
+  "bm25/ia-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (l'orthogonalité entre deux gradients successifs) et l'explique de manière détaillée et correcte."
+  },
+  "bm25/ia-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la relation géométrique centrale (l'orthogonalité entre deux gradients successifs) mentionnée explicitement dans le document, ainsi que le caractère zigzagant qui en découle dans les vallées étroites et les alternatives mentionnées dans le texte (Newton, BFGS, gradient conjugué). L'explication pédagogique est parfaitement cohérente avec le texte."
+  },
+  "bm25/ia-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et explicitement les deux points attendus : le premier joueur peut toujours gagner (avantage théorique), mais la stratégie gagnante n'est pas connue. Elle fournit en outre des explications complémentaires pertinentes."
+  },
+  "bm25/ia-03/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse répond parfaitement à la question posée en se basant sur le document d'Intelligence Artificielle (le premier joueur peut toujours gagner, mais la stratégie n'est pas connue). La seconde partie apporte des connaissances générales exactes (argument du vol de stratégie, complexité PSPACE) clairement distinguées sous la mention 'Pour aller plus loin'."
+  },
+  "bm25/ia-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : l'année 1996 ainsi que la liste complète des cinq chercheurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola)."
+  },
+  "bm25/ia-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la date (1996) et les auteurs mentionnés explicitement dans le document source pour la régression/prédiction de valeur continue. Les compléments pédagogiques apportés pour contextualiser la régression SVM et les questions d'approfondissement restent cohérents avec le contexte et les définitions standards sans contredire ni inventer de faits incompatibles."
+  },
+  "bm25/ia-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient l'ensemble des informations demandées : Seppo Linnainmaa, son mémoire de maîtrise, l'université d'Helsinki et l'année 1970."
+  },
+  "bm25/ia-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'inventeur (Seppo Linnainmaa) ainsi que le travail universitaire (mémoire de maîtrise à l'université d'Helsinki en 1970) sont exactement mentionnés dans le document sur la rétropropagation. Les questions de réflexion ajoutées s'appuient également sur les documents fournis."
+  },
+  "bm25/ia-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement la validation croisée stratifiée et explique parfaitement pourquoi elle évite de biaiser les performances en maintenant la proportion des classes dans chaque bloc."
+  },
+  "bm25/ia-06/faithfulness": {
+   "score": 0.5,
+   "justification": "Le document 'validation_croisee.txt' mentionne la 'Validation croisée à k blocs' et se termine par le titre de section 'Gestion des bases de données non-équilibrées' sans en donner le contenu. La réponse apporte la solution exacte (Stratified k-fold) basée sur des connaissances générales en machine learning bien établies et pertinentes, mais non présentes dans le texte source. Elle cite honnêtement le titre présent dans le document mais extrapole le contenu."
+  },
+  "bm25/ia-07/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne prévient nulle part que l'information demandée (la formule du nombre de positions évaluées dans le meilleur des cas) est absente des extraits de cours. Au contraire, il fait explicitement référence aux cours pour structurer sa réponse sans mentionner de manque."
+  },
+  "bm25/ia-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le concept de dropout, ses auteurs et son année de publication ne figurent pas dans les extraits de cours fournis, avant de donner la réponse issue de connaissances générales."
+  },
+  "bm25/logique-01/completeness": {
+   "score": 0.7,
+   "justification": "La réponse générée explique bien l'impact dramatique du choix de l'heuristique (allant de l'instantané/quelques millisecondes à l'exponentiel/des années). Cependant, elle ne mentionne pas explicitement le contraste formel de complexité énoncé dans la réponse attendue, à savoir qu'il existe des classes d'instances où le temps est constant avec une certaine heuristique et exponentiel avec une autre."
+  },
+  "bm25/logique-01/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse s'appuie correctement sur le document DPLL (NP-complétude, arbre de recherche, propagation unitaire, Minisat, ManySAT, pseudo-code). Les développements sur l'ordre de grandeur de la variation du temps de calcul (de quasi-instantané à exponentiel/jours/années) et sur les heuristiques modernes (VSIDS) relèvent de la connaissance générale standard en informatique pour répondre précisément à la question posée, sans contredire le contexte."
+  },
+  "bm25/logique-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement toutes les informations demandées et attendues : elle mentionne explicitement le nom du problème (HORN-SAT), la classe de complexité (P), et précise qu'il est complet pour cette classe (P-complet)."
+  },
+  "bm25/logique-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni : elle identifie correctement la classe P (et la P-complétude) pour HORN-SAT à partir du document sur les clauses de Horn, et s'appuie rigoureusement sur les autres documents pour les explications contextuelles (NP-complétude de SAT, Prolog, DPLL)."
+  },
+  "bm25/logique-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les deux éléments attendus : la préservation de la satisfiabilité (équisatisfaisabilité) et la perte de l'équivalence logique, tout en fournissant des explications détaillées et rigoureuses."
+  },
+  "bm25/logique-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle identifie précisément que la formule garde la satisfiabilité (équisatisfaisabilité) et perd l'équivalence logique, tout en citant correctement la transformation de Tseytin, le compromis de taille linéaire versus exponentielle, et en établissant le parallèle avec la skolémisation tel que documenté."
+  },
+  "bm25/logique-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : Keith Clark, 1978, et la transformation par complétion du programme logique (complétion de Clark)."
+  },
+  "bm25/logique-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle identifie correctement Keith Clark (1978) et la complétion du programme logique ('si et seulement si', axiomes d'égalité, fermeture du domaine), en reprenant fidèlement les explications et les exemples du document."
+  },
+  "bm25/logique-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations demandées : le nom du langage (MOLOG), l'équipe/concepteur (Luis Fariñas Del Cerro), l'institut (IRIT) et le domaine d'extension (la logique modale)."
+  },
+  "bm25/logique-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement MOLOG, développé à l'IRIT par l'équipe de Luis Fariñas Del Cerro pour la logique modale, directement tiré du document prolog.txt. L'explication du nécessaire et du possible clarifie la définition standard de la logique modale en cohérence parfaite avec le contexte et la question posée."
+  },
+  "bm25/logique-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement toutes les informations demandées : la réponse négative, la référence à Dwork et al. en 1984, la notion de problème P-complet et l'explication que cela implique une difficulté intrinsèque à paralléliser l'algorithme."
+  },
+  "bm25/logique-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Elle s'appuie directement sur le résultat de Dwork et al. (1984) indiquant que l'unification est P-complet et difficile à paralléliser, contrasté avec le pattern matching dans NC. Les clarifications pédagogiques reliant cela aux frameworks distribués (MapReduce) cités dans les documents sont cohérentes et exactes."
+  },
+  "bm25/logique-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte ne contient pas l'information sur l'année de publication de la première norme ISO avant de donner la réponse basée sur sa connaissance générale."
+  },
+  "bm25/logique-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le document de cours ne précise ni le nom de la personne ayant démontré la NP-complétude de SAT, ni l'année de cette découverte, avant d'apporter la réponse via un complément de culture générale."
+  },
+  "bm25/sgbdgraphes-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement la distinction entre le pointeur/lien logique (clé étrangère) et le pointeur physique direct (base orientée graphe), reprenant exactement les concepts clés de la réponse attendue avec des détails supplémentaires pertinents."
+  },
+  "bm25/sgbdgraphes-01/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse s'appuie correctement sur les passages du contexte concernant les jointures, les index, la suppression des jointures et les traversées de graphes dans NoSQL. Les notions de pointeurs physiques/directs vs clés logiques relèvent d'élaborations pédagogiques et de connaissances informatiques générales cohérentes qui clarifient le fonctionnement, sans contredire le contexte."
+  },
+  "bm25/sgbdgraphes-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'instruction attendue (DETACH DELETE) et explique correctement qu'elle supprime le nœud ainsi que toutes ses relations."
+  },
+  "bm25/sgbdgraphes-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la commande `detach delete n` mentionnée dans le document sur Neo4j pour supprimer un nœud et l'ensemble de ses relations. L'exemple donné réutilise fidèlement les exemples de nœuds présents dans le texte (Keanu Reeves / Person) et les questions d'ouverture restent du domaine de l'élaboration pédagogique acceptable."
+  },
+  "bm25/sgbdgraphes-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'information attendue (44 % des professionnels sondés n'avaient jamais entendu parler de NoSQL)."
+  },
+  "bm25/sgbdgraphes-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse fournit le chiffre exact (44 %) directement tiré du document nosql.txt. Les éléments de contextualisation pédagogique sont également cohérents et fondés sur le contexte fourni."
+  },
+  "bm25/sgbdgraphes-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique qu'elle permet d'engendrer de nouveaux triplets (comme les relations oncle-neveu) non déclarés explicitement, sans modifier le graphe initial. Toutes les informations attendues sont présentes et détaillées."
+  },
+  "bm25/sgbdgraphes-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la forme de requête CONSTRUCT, directement mentionnée dans le document sparql.txt avec exactement le même cas d'usage généalogique (relations oncle-neveu). L'exemple SPARQL fourni est une illustration pédagogique standard et fidèle sans contradiction avec le contexte."
+  },
+  "bm25/sgbdgraphes-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le profil attendu (OWL 2 QL / Query Language) et reprend parfaitement la justification demandée (ontologies simples avec un grand nombre d'individus, comme un thésaurus)."
+  },
+  "bm25/sgbdgraphes-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement OWL 2 QL en s'appuyant directement sur la citation du texte (ontologies simples avec un grand nombre d'individus, comme un thésaurus). La comparaison avec OWL 2 EL et RL provient également directement du texte, de même que les références à SKOS, SPARQL et Protégé. Les petites clarifications techniques (réécriture de requêtes/SQL) sont conformes aux définitions standards en informatique."
+  },
+  "bm25/sgbdgraphes-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'information attendue (47 millions de triplets RDF)."
+  },
+  "bm25/sgbdgraphes-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'information demandée (47 millions de triplets en avril 2006 pour les versions anglaise, allemande et française de Wikipédia) provient directement du document fourni, et les questions d'approfondissement pédagogiques sont cohérentes avec les thèmes abordés dans les documents (DBpedia, Wikidata, triplestores/SPARQL)."
+  },
+  "bm25/sgbdgraphes-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le contexte fourni ne mentionne pas explicitement le numéro de port par défaut pour le protocole Bolt' avant de fournir la réponse issue de connaissances générales."
+  },
+  "bm25/sgbdgraphes-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès la première phrase que les documents de cours fournis ne contiennent pas l'information demandée, avant de compléter avec ses connaissances générales."
+  },
+  "bm25/sgd-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et de manière détaillée toutes les informations de la réponse attendue, en mentionnant explicitement (pays, ville, rue), (pays, ville) et (pays) en respectant l'ordre des préfixes les plus à gauche."
+  },
+  "bm25/sgd-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement et fidèlement la règle explicite du document 'index_base_de_donnees.txt' concernant les index multi-colonnes (c1, c2, c3, c4). Les explications supplémentaires (arbre B, contrainte sur l'ordre de gauche à droite) relèvent de la pédagogie standard et sont parfaitement cohérentes avec le contexte fourni."
+  },
+  "bm25/sgd-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points attendus : la non-atomicité de la valeur et le découpage précis en quatre parties (sexe, date de naissance partielle, commune de naissance et rang de naissance)."
+  },
+  "bm25/sgd-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle cite textuellement et fidèlement la définition de la 1FN et de l'atomicité, ainsi que l'exemple précis du numéro de sécurité sociale français et de ses 4 composantes décrits dans le document."
+  },
+  "bm25/sgd-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la justification attendue (la comparaison avec NULL n'est ni vraie ni fausse, elle est 'UNKNOWN'/inconnue et n'a pas de valeur booléenne standard satisfaisant la clause WHERE). Elle cite même textuellement la phrase clé."
+  },
+  "bm25/sgd-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document structured_query_language.txt (section sur NULL et la logique ternaire). L'ajout de l'opérateur standard IS NULL et des questions réflexives pédagogiques constituent des compléments tout à fait valables et cohérents avec les règles."
+  },
+  "bm25/sgd-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('une légère augmentation de la hauteur moyenne de l'arbre') et fournit des explications détaillées supplémentaires."
+  },
+  "bm25/sgd-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'information issue du contexte (« une légère augmentation de la hauteur moyenne de l'arbre ») et l'explication pédagogique qui l'accompagne est cohérente avec les principes généraux des arbres B présentés dans le cours sans introduire de contradiction."
+  },
+  "bm25/sgd-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et textuellement toutes les informations demandées dans la réponse attendue (« table de code », « mis à jour épisodiquement par un administrateur centralisé »), accompagnées d'explications détaillées."
+  },
+  "bm25/sgd-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la catégorie d'objets (« tables de code ») en citant fidèlement le contexte fourni. Les explications complémentaires et pédagogiques sont strictement dérivées du texte source."
+  },
+  "bm25/sgd-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée cite exactement les jointures externes et reprend même mot pour mot l'explication de la réponse attendue (« incapacité à réaliser pleinement les jointures externes »)."
+  },
+  "bm25/sgd-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'élément demandé ('les jointures externes') en citant mot pour mot le document 'jointure_informatique.txt'. Les éléments complémentaires fournissent une contextualisation pédagogique standard et fidèle sans contredire ni inventer d'éléments factuels erronés."
+  },
+  "bm25/sgd-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dans la section 1 que le contexte des cours ne mentionne pas PostgreSQL ni son niveau d'isolation par défaut, avant d'apporter une réponse de culture générale."
+  },
+  "bm25/sgd-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant répond directement à la question en utilisant ses connaissances générales sans jamais mentionner explicitement que l'information (les axiomes d'Armstrong) est absente des extraits de cours fournis."
+  },
+  "bm25/systdistri-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points attendus : elle mentionne explicitement qu'il faut que plus des deux tiers des participants soient loyaux et fait directement le lien avec le problème des généraux byzantins avec messages oraux."
+  },
+  "bm25/systdistri-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document concernant le problème des généraux byzantins, notamment la règle selon laquelle 'plus des deux tiers des généraux sont loyaux' avec des messages oraux (non protégés contre la falsification), et mentionne également le cas des messages écrits/non falsifiables. Les formalisations mathématiques (N >= 3f + 1) et l'exemple sont des clarifications pédagogiques standard et conformes au texte."
+  },
+  "bm25/systdistri-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (8) et détaille parfaitement la formule et le calcul attendus (1 + max(7, 4))."
+  },
+  "bm25/systdistri-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la formule donnée dans le document 'horloge_de_lamport.txt' (1 + max(estampille du message, estampille courante du récepteur)) aux valeurs fournies. Les explications pédagogiques et les questions d'auto-évaluation sont entièrement cohérentes avec les documents fournis."
+  },
+  "bm25/systdistri-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Seth Gilbert et Nancy Lynch, leur affiliation (MIT) et l'année (2002)."
+  },
+  "bm25/systdistri-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle identifie correctement Seth Gilbert et Nancy Lynch (MIT) ainsi que l'année 2002, en reprenant fidèlement les éléments du texte sur le théorème CAP."
+  },
+  "bm25/systdistri-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information attendue (100 instances Amazon EC2), tout en fournissant des détails de contexte supplémentaires pertinents."
+  },
+  "bm25/systdistri-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement et exactement à la question en se basant sur le document hadoop.txt (100 instances Amazon EC2, 4 To de TIFF convertis en 11 millions de PDF via S3/EC2). Les approfondissements pédagogiques s'appuient fidèlement sur les autres documents du contexte fournis."
+  },
+  "bm25/systdistri-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information demandée, à savoir un gain de vitesse maximal allant jusqu'à 50 % d'accélération."
+  },
+  "bm25/systdistri-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au document fourni. L'information demandée (accélération jusqu'à 50 % avec 8 cœurs) provient directement du texte, tout comme les détails complémentaires et les questions d'approfondissement."
+  },
+  "bm25/systdistri-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Azureus comme étant le premier logiciel à avoir adopté la DHT, et mentionne également qu'il a été suivi de près par le client officiel BitTorrent. Toutes les informations attendues sont présentes."
+  },
+  "bm25/systdistri-06/faithfulness": {
+   "score": 0.8,
+   "justification": "Le modèle identifie correctement que les documents ne précisent pas quel logiciel a été le premier à adopter la DHT, tout en listant fidèlement les clients mentionnés dans le contexte. Il apporte ensuite une précision historique issue de ses connaissances générales, clairement étiquetée comme telle."
+  },
+  "bm25/systdistri-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le contexte fourni ne précise pas explicitement la valeur numérique de la taille par défaut d'un bloc HDFS pour Hadoop 2' avant de fournir l'information issue de connaissances générales."
+  },
+  "bm25/systdistri-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement : 'Après analyse des documents de cours fournis [...], le contexte ne contient pas d'information sur le nom des chercheurs ayant démontré ce résultat spécifique en 1985.'"
+  },
+  "semantique/algo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée mentionne exactement le seuil attendu (plus de 4 millions d'éléments de 64 bits) ainsi que le fait qu'en deçà, l'effet n'est pas significatif."
+  },
+  "semantique/algo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle identifie correctement l'optimisation de Sedgewick (Sedgesort), résume fidèlement les conclusions de l'étude de LaMarca et Ladner sur les effets de cache, et donne le seuil exact mentionné dans le document (plus de 4 millions d'éléments de 64 bits)."
+  },
+  "semantique/algo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('choisir aléatoirement une fonction de hachage au démarrage du programme') et fournit des explications contextuelles pertinentes."
+  },
+  "semantique/algo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document d'Algorithmique (table_de_hachage.txt). La parade préconisée (choisir aléatoirement une fonction de hachage au début du programme) ainsi que les explications sur la dégradation des performances en O(n) avec le chaînage proviennent textuellement du contexte. Les légères élaborations pédagogiques restent parfaitement cohérentes avec le document."
+  },
+  "semantique/algo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement l'algorithme de Bellman-Ford et explique qu'il permet de trouver les plus courts chemins depuis une source avec des poids négatifs en l'absence de cycles négatifs. Elle est très complète."
+  },
+  "semantique/algo-03/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse identifie correctement l'algorithme de Bellman-Ford comme spécifié dans le document sur Dijkstra. Elle fournit des explications pédagogiques standards, le pseudo-code et la complexité de Bellman-Ford qui ne figurent pas directement dans les extraits mais restent cohérents avec le domaine et clarifient la réponse sans contradiction."
+  },
+  "semantique/algo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient parfaitement les deux éléments attendus : la stratégie gloutonne donne 4+1+1 et la solution optimale est 3+3, avec des explications claires et détaillées."
+  },
+  "semantique/algo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document algorithme_glouton.txt, qui mentionne explicitement le cas du système de pièces (1, 3, 4) donnant 4+1+1 au lieu de 3+3 pour la valeur 6. Les élaborations pédagogiques (concepts de base, lien avec la programmation dynamique présente dans le contexte) sont cohérentes et respectent parfaitement les consignes."
+  },
+  "semantique/algo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue : le premier article utilisant le terme est paru en 1952, alors que Wilson n'est devenu secrétaire de la Défense qu'en 1953."
+  },
+  "semantique/algo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'argument de dates (l'article de Bellman utilisant le terme en 1952 avant la prise de fonction de Wilson en tant que secrétaire de la défense en 1953) est exactement celui exposé dans le document source."
+  },
+  "semantique/algo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information demandée : cette version est plus rapide que le tri par tas et plus lente que le tri rapide."
+  },
+  "semantique/algo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'information clé (« plus rapide qu'un tri par tas mais plus lente qu'un tri rapide ») provient directement du document tri_fusion.txt. Les explications complémentaires sur la localité de cache et le fonctionnement général des algorithmes constituent des clarifications pédagogiques standards tout à fait cohérentes avec les cours d'informatique."
+  },
+  "semantique/algo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dans la section 1 que 'le contexte ne détaille pas explicitement la complexité de Prim avec un tas binaire' avant de fournir l'explication basée sur des connaissances générales."
+  },
+  "semantique/algo-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès la première phrase que les documents de cours fournis ne contiennent pas l'information demandée, avant de fournir des éléments issus de sa culture générale."
+  },
+  "semantique/analyseexplo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : le facteur garanti est 9 (algorithme d'approximation polynomial de ratio 9 par recherche locale)."
+  },
+  "semantique/analyseexplo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle extrait exactement l'information demandée (algorithme d'approximation polynomial de ratio 9 par recherche locale dans le cas euclidien) et les questions de réflexion s'appuient fidèlement sur les éléments du document sans aucune hallucination."
+  },
+  "semantique/analyseexplo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement que 1,5 x IQR est une limite théorique maximale et que la moustache s'arrête en réalité sur la valeur observée la plus proche sans dépasser cette limite."
+  },
+  "semantique/analyseexplo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle reprend fidèlement l'explication et l'exemple chiffré du document 'boite_a_moustaches.txt' qui précise que les moustaches n'atteignent qu'une valeur existante des données dans la limite des 1,5 fois l'IQR."
+  },
+  "semantique/analyseexplo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée nomme correctement le Winsorising (winsorisation), explique qu'il remplace les données aberrantes par les valeurs non suspectes les plus proches, et mentionne également la césure qui les élimine. Toutes les informations attendues sont présentes."
+  },
+  "semantique/analyseexplo-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le Winsorising en se basant fidèlement sur le document 'donnee_aberrante.txt'. Les explications complémentaires sur la césure et la controverse entourant la suppression de données sont également directement issues du texte."
+  },
+  "semantique/analyseexplo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : 2 axes/images pour un cœur sain et 3 axes/images pour certaines pathologies."
+  },
+  "semantique/analyseexplo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Les nombres d'axes (2 pour un cœur sain, 3 pour certaines pathologies) sont exactement tirés du texte, et les compléments pédagogiques sur la TKL et le filtrage du bruit temporel reprennent fidèlement les explications du document."
+  },
+  "semantique/analyseexplo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Maurice Fréchet et mentionne qu'il a combattu l'emploi du coefficient de corrélation en raison des difficultés d'interprétation. Toutes les informations attendues sont présentes."
+  },
+  "semantique/analyseexplo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte, identifiant correctement Maurice Fréchet et mentionnant les difficultés d'interprétation indiquées dans le document sur la corrélation."
+  },
+  "semantique/analyseexplo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement les deux exigences mentionnées dans la réponse attendue : aucune case vide et uniquement des valeurs positives."
+  },
+  "semantique/analyseexplo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement les deux contraintes mentionnées dans le texte source pour l'AFC (pas de cases vides et uniquement des valeurs positives). Les explications complémentaires proviennent également du document de référence."
+  },
+  "semantique/analyseexplo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement dès le début que 'le contexte ne contient pas d'informations spécifiques sur le coefficient de silhouette' avant de fournir une réponse basée sur ses connaissances générales."
+  },
+  "semantique/analyseexplo-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne mentionne à aucun moment que l'information sur le nombre de points n'est pas présente dans les extraits de cours, même s'il introduit sa réponse par 'De manière générale en informatique et en statistiques'."
+  },
+  "semantique/cloud-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne la valeur exacte (180 ms), la formule utilisée (RTT moyen + 4 * variance) ainsi que le détail du calcul, couvrant ainsi parfaitement la réponse attendue."
+  },
+  "semantique/cloud-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse utilise exactement la formule du contexte (Délai = RTT moyen + 4 * Variance RTT) et effectue correctement le calcul avec les valeurs données. Les questions pour aller plus loin s'appuient également directement sur le document source fourni."
+  },
+  "semantique/cloud-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : le champ vaut zéro, cette pratique est autorisée en IPv4 où le checksum est facultatif, et interdite en IPv6 où il est obligatoire."
+  },
+  "semantique/cloud-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement aux deux parties de la question en s'appuyant directement sur le document user_datagram_protocol.txt (valeur fixée à zéro, facultative en IPv4, obligatoire en IPv6). Le complément pédagogique est une clarification standard cohérente et clairement identifiée."
+  },
+  "semantique/cloud-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (diminuer à l'avance le TTL des enregistrements DNS pour accélérer l'expiration dans les caches), tout en fournissant des explications et des détails pertinents."
+  },
+  "semantique/cloud-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse repose exactement sur le passage du document domain_name_system.txt expliquant qu'il faut réduire préalablement le TTL pour accélérer la propagation des mises à jour DNS en raison du cache. Les étapes détaillées sont des élaborations pédagogiques standards et parfaitement fidèles au principe technique énoncé dans le cours."
+  },
+  "semantique/cloud-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement le terme attendu ('para-virtualisation') et fournit des explications complémentaires parfaitement alignées."
+  },
+  "semantique/cloud-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément le terme 'para-virtualisation' et s'appuie fidèlement et de manière exhaustive sur les informations contenues dans le document 'virtualisation.txt', sans aucune hallucination."
+  },
+  "semantique/cloud-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : il s'agit d'un cheval de Troie dont le but était d'infecter d'autres ordinateurs."
+  },
+  "semantique/cloud-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse principale est directement issue du document fourni ('cheval de Troie' pour 'infecter des ordinateurs'). Les ajouts dans la section 'Contexte et analyse pédagogique' sont des clarifications pédagogiques et définitions informatiques standards cohérentes avec le sujet, conformément aux règles du guide."
+  },
+  "semantique/cloud-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Hubert Zimmermann comme le concepteur de la première mouture et Charles Bachman comme l'expert en bases de données qui l'a aidé, couvrant ainsi parfaitement la réponse attendue."
+  },
+  "semantique/cloud-06/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse identifie correctement Hubert Zimmermann et Charles Bachman à partir du texte, conformément aux affirmations attribuées à Vinton Cerf. Cependant, la date de '1978' pour la présentation du document ISO/TC97/SC16/N34 a été ajoutée alors qu'elle était manquante (espace vide 'C'est en  que...') dans l'extrait fourni. Cet ajout relève d'une connaissance générale exacte mais non présente dans le contexte."
+  },
+  "semantique/cloud-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le contexte ne précise pas quel algorithme spécifique est utilisé par défaut par le noyau Linux' avant de fournir des connaissances générales."
+  },
+  "semantique/cloud-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant prévient explicitement le lecteur : 'D'après les documents de cours fournis, il n'y a pas d'information spécifique sur Kubernetes ou sur le composant exact qui conserve l'état de son cluster.'"
+  },
+  "semantique/cwa-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'explication attendue (les robots d'indexation n'exécutent pas tous les programmes JavaScript, donc le contenu créé n'est pas ajouté à l'index), tout en apportant des détails et compléments pertinents."
+  },
+  "semantique/cwa-01/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document ajax_informatique.txt pour expliquer pourquoi le contenu généré en JavaScript n'est pas indexé par les robots. La section 3 contient des ajouts de culture générale informatique pertinents et non contradictoires (SSR, Googlebot moderne) explicitement présentés comme des compléments."
+  },
+  "semantique/cwa-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement la réponse attendue (en citant même mot pour mot le cours correspondant), complétée par des explications techniques détaillées et des pistes de remédiation."
+  },
+  "semantique/cwa-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle cite et s'appuie directement sur le document cross_site_request_forgery.txt, notamment la mention explicite que l'utilisation de requêtes POST laisse passer les attaques basées sur JavaScript. Les exemples de code et explications pédagogiques fournies illustrent ce principe sans inventer de faits contraires au contexte."
+  },
+  "semantique/cwa-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et présentes dans la réponse attendue (remplacement de contenus par des images, date du 23 août 2015, plage horaire de 2h du matin à midi)."
+  },
+  "semantique/cwa-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond précisément à la question en se basant sur le contexte ('remplacer certains contenus par des images'). Les compléments pédagogiques sur le fonctionnement du XSS et les liens avec CSRF sont entièrement cohérents et fidèles aux documents fournis."
+  },
+  "semantique/cwa-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée répond précisément par la négative et explique que seuls les traitements d'interaction avec la base de données changent sans affecter les vues, reprenant mot pour mot le contenu attendu (avec des explications complémentaires pertinentes)."
+  },
+  "semantique/cwa-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse repose directement et exactement sur le texte du document 'modele_vue_controleur.txt', qui cite explicitement l'exemple du passage d'une base SQL à XML sans affecter les vues. Les sections suivantes constituent des élaborations pédagogiques et méthodologiques cohérentes (notamment avec les passages sur les tests unitaires et les mocks), sans contradiction ni hallucination."
+  },
+  "semantique/cwa-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et mot pour mot l'information demandée dans la réponse attendue (la gestion de l'authentification du client afin de ne pas renvoyer ces informations à chaque requête), tout en apportant des explications complémentaires pertinentes."
+  },
+  "semantique/cwa-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'exception mentionnée dans le document 'representational_state_transfer.txt' (la gestion de l'authentification du client pour éviter de renvoyer ces informations à chaque requête). L'élaboration pédagogique sur les JWT et le rappel du document CSRF sont pertinents, non contradictoires et constituent des ajouts de connaissances générales acceptables."
+  },
+  "semantique/cwa-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les versions demandées et attendues (Firefox 4 et 5, Opera 11, et Internet Explorer 9) avec des détails contextuels supplémentaires pertinents."
+  },
+  "semantique/cwa-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les versions exactes mentionnées dans le document (Firefox 4 et 5, Opera 11, Internet Explorer 9) ainsi que les détails sur les corrections/réactivations sont parfaitement repris."
+  },
+  "semantique/cwa-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le document de cours ne précise pas le code de statut HTTP exact, puis fournit la réponse issue de ses connaissances générales."
+  },
+  "semantique/cwa-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne mentionne à aucun moment que l'information demandée ne figure pas dans les extraits de cours. Au contraire, il donne la réponse directement et tente même d'établir des liens avec les cours."
+  },
+  "semantique/genielog-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue (la réponse négative, le fait que la norme est souvent comprise à tort comme imposant le cycle en V, et le fait qu'elle impose des exigences de processus sans en fixer la chronologie), avec des détails supplémentaires pertinents."
+  },
+  "semantique/genielog-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle répond précisément à la question en citant explicitement le document de cours sur le cycle en V et la norme IEC 62304 (qui impose des exigences de processus sans en fixer la chronologie), et reprend les éléments du texte concernant les alternatives et combinaisons possibles."
+  },
+  "semantique/genielog-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : le cabinet Gartner et le montant de 500 milliards de dollars en 2010."
+  },
+  "semantique/genielog-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au document 'dette_technique.txt', qui mentionne explicitement que le cabinet Gartner a estimé la dette technique à 500 milliards de dollars en 2010. Les questions de relance sont directement liées au contenu du texte."
+  },
+  "semantique/genielog-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée indique explicitement que la classe java.util.Observable est dépréciée depuis Java 9, ce qui correspond exactement aux informations attendues."
+  },
+  "semantique/genielog-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond directement et précisément à la question en se basant sur le contexte (Java 9 pour la dépréciation de java.util.Observable). Les sections complémentaires s'appuient sur les exemples du contexte ou apportent des explications pédagogiques générales tout à fait cohérentes et clairement identifiées."
+  },
+  "semantique/genielog-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement le principe ouvert/fermé (OCP) et explique exactement pourquoi il est enfreint (la méthode doit être modifiée à chaque fois qu'une nouvelle classe dérivée est ajoutée). Elle fournit même des explications et exemples complémentaires."
+  },
+  "semantique/genielog-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et justifie la violation exactement à partir de l'énoncé textuel présent dans le document sur le principe de substitution de Liskov. Les ajouts de code et explications sur le polymorphisme sont des clarifications pédagogiques standard en programmation orientée objet."
+  },
+  "semantique/genielog-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les deux termes attendus ('Water-scrum-fall' et 'Vrum') ainsi que l'explication de l'origine du terme Vrum (contraction de V et de scrum)."
+  },
+  "semantique/genielog-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'scrum_developpement.txt', qui décrit précisément le 'water scrum fall' ou 'Vrum', son fonctionnement avec le cycle en V et les sprints, ainsi que ses critiques (pilotage par le plan plutôt que par la valeur, contradiction avec les user stories)."
+  },
+  "semantique/genielog-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points de la réponse attendue (effet contre-productif, allongement du temps d'exécution, tests compliqués à comprendre et à maintenir) et apporte même des explications détaillées supplémentaires."
+  },
+  "semantique/genielog-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement les points clés mentionnés dans le document 'test_unitaire.txt' concernant l'utilisation abusive des mocks (allonger le temps d'exécution, complexité de compréhension et de maintenance). L'élaboration sur le couplage à l'implémentation réutilise et synthétise fidèlement une autre partie du même document. Aucun élément n'est inventé ou contradictoire."
+  },
+  "semantique/genielog-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte fourni ne précise pas le nombre maximal de personnes composant une équipe Scrum selon le Guide 2020, avant de fournir la réponse issue de ses connaissances générales."
+  },
+  "semantique/genielog-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès le début de sa réponse que les documents fournis ne contiennent pas l'information demandée, avant de fournir la réponse issue de ses connaissances générales."
+  },
+  "semantique/ia-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue en précisant que le coût du trajet est au plus 3 fois le coût optimal (C <= w * C* avec w=3)."
+  },
+  "semantique/ia-01/faithfulness": {
+   "score": 0.5,
+   "justification": "Le document sur l'algorithme A* mentionne bien la définition d'une heuristique admissible et le fait qu'elle garantit le plus court chemin. Cependant, la notion de Weighted A*, le fait de multiplier par un facteur w=3 et le théorème garantissant que le coût est borné par 3 * C* ne figurent absolument pas dans le contexte fourni. Il s'agit d'un apport externe significatif (bien que scientifiquement exact en informatique)."
+  },
+  "semantique/ia-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée indique explicitement et met en avant que le gradient d'un itéré est orthogonal au gradient du précédent, ce qui correspond parfaitement à la réponse attendue."
+  },
+  "semantique/ia-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au document source, qui stipule explicitement que 'le gradient d'un itéré est orthogonal au gradient du précédent', expliquant le caractère zigzagant de la méthode. Les explications complémentaires (recherche linéaire, vallées étroites, conditionnement de la hessienne) sont également issues du contexte ou constituent des clarifications géométriques rigoureuses et conformes."
+  },
+  "semantique/ia-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement toutes les informations de la réponse attendue : elle confirme que le premier joueur a une stratégie gagnante assurée, tout en précisant que cette stratégie n'est pas connue/constructive et qu'on ne sait pas comment l'exploiter."
+  },
+  "semantique/ia-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'algorithme_minimax.txt', qui mentionne explicitement que l'existence d'un tel algorithme montre que le premier joueur peut toujours gagner au jeu de Hex, sans pour autant que cette stratégie soit connue. Les élaborations sur la nature non constructive et la taille de l'arbre restent parfaitement alignées avec les concepts du texte."
+  },
+  "semantique/ia-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'année (1996) et la liste complète des auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola) demandés."
+  },
+  "semantique/ia-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. La date (1996), les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman, Alex Smola) ainsi que l'équivalence entre prédiction de valeur continue et régression sont directement issus des documents fournis."
+  },
+  "semantique/ia-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : l'inventeur (Seppo Linnainmaa), le type de travail universitaire (mémoire de maîtrise), le lieu (université d'Helsinki) et l'année (1970)."
+  },
+  "semantique/ia-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Les informations demandées (Seppo Linnainmaa, mémoire de maîtrise, université d'Helsinki en 1970) ainsi que les détails historiques complémentaires proviennent directement du document sur la rétropropagation du gradient."
+  },
+  "semantique/ia-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement la variante attendue (validation croisée stratifiée / Stratified K-Fold) et explique très clairement, citation du cours à l'appui, qu'elle évite que la performance soit biaisée par une répartition des classes qui change d'un ensemble à l'autre."
+  },
+  "semantique/ia-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement la validation croisée stratifiée à partir du document 'validation_croisee.txt'. Les explications, le principe de conservation du ratio des classes ainsi que les liens avec les documents connexes (SVM, surapprentissage) sont fidèles au contexte fourni, avec des illustrations pédagogiques adaptées et sans contradiction."
+  },
+  "semantique/ia-07/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne mentionne à aucun moment que les extraits de cours ne contiennent pas la réponse à la question. Il commence même en affirmant répondre 'en nous basant sur les concepts de ton cours' et cite un document du cours avant d'introduire la formule issue de connaissances générales sans expliciter son absence dans les documents."
+  },
+  "semantique/ia-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le document ne mentionne pas le 'dropout', ni l'identité de ses concepteurs, ni son année de publication, avant de fournir un complément issu de connaissances générales."
+  },
+  "semantique/logique-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (variation d'un temps constant à un temps exponentiel pour certaines classes d'instances) et apporte des explications complémentaires pertinentes."
+  },
+  "semantique/logique-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'affirmation principale (variation d'un temps constant à exponentiel) est directement issue du texte, et les explications complémentaires (propagation unitaire, backjumping, apprentissage de clauses) s'appuient fidèlement sur le contenu des extraits."
+  },
+  "semantique/logique-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : la classe P, le nom du problème (HORN-SAT) et le fait qu'il soit P-complet."
+  },
+  "semantique/logique-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'information clé (HORN-SAT est dans la classe P et P-complet) provient directement du document clause_de_horn.txt. Les explications complémentaires (propagation, Prolog, 2-SAT) sont des clarifications pédagogiques exactes et en parfaite adéquation avec les documents fournis."
+  },
+  "semantique/logique-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et de manière très détaillée les deux éléments attendus : la préservation de la satisfiabilité (équisatisfaisabilité) et la perte de l'équivalence logique."
+  },
+  "semantique/logique-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle identifie correctement la transformation de Tseytin, explique qu'elle préserve la satisfiabilité (équisatisfaisabilité) mais perd l'équivalence logique stricte suite à l'introduction de variables auxiliaires, et fait même le parallèle exact avec le document sur la skolémisation."
+  },
+  "semantique/logique-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : Keith Clark, l'année 1978, et la complétion du programme (complétion de Clark), avec en plus des explications détaillées."
+  },
+  "semantique/logique-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle identifie correctement Keith Clark en 1978 et la sémantique par complétion du programme (remplacement de 'si' par 'si et seulement si', axiomes d'égalité). Les exemples pédagogiques et compléments sont parfaitement alignés avec le texte source."
+  },
+  "semantique/logique-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : le nom du langage (MOLOG), l'équipe de développement (Luis Fariñas Del Cerro), et l'extension de Prolog à la logique modale."
+  },
+  "semantique/logique-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement MOLOG, développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT, comme l'extension de Prolog dédiée à la logique modale. L'explication indiquant que la logique modale traite du nécessaire et du possible relève d'une clarification standard et exacte, parfaitement cohérente avec le contexte."
+  },
+  "semantique/logique-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue : la réponse négative (a priori non), la référence à la démonstration de Dwork et al. en 1984, la P-complétude de l'unification et son implication (problème difficile à paralléliser/intrinsèquement séquentiel)."
+  },
+  "semantique/logique-06/faithfulness": {
+   "score": 0.9,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document 'unification.txt' qui stipule que l'unification est P-complet et donc difficile à paralléliser (contrairement au pattern matching dans NC). Les explications sur la P-complétude, le rappel des auteurs complets (Kanellakis, Mitchell) et l'exemple illustratif sont des compléments pédagogiques standards en informatique parfaitement cohérents avec le contexte."
+  },
+  "semantique/logique-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement : 'Le contexte de tes cours ne mentionne pas explicitement l'année exacte de publication de la première norme ISO de Prolog.' avant de donner l'information issue de ses connaissances générales."
+  },
+  "semantique/logique-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que les extraits de cours fournis ne mentionnent ni le nom de l'auteur ni l'année de la démonstration, avant d'apporter un complément de culture générale."
+  },
+  "semantique/sgbdgraphes-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la base graphe utilise des pointeurs physiques alors que la clé étrangère du SGBDR n'offre qu'un pointeur logique. Elle fournit en plus des explications détaillées et pertinentes."
+  },
+  "semantique/sgbdgraphes-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie très précisément sur les extraits fournis (notamment la distinction explicite entre pointeur logique pour les clés étrangères et pointeur physique/adjacence pour les bases graphes, ainsi que le coût des jointures par rapport aux parcours d'arcs). Les petits compléments pédagogiques sont pertinents et fidèles au contexte."
+  },
+  "semantique/sgbdgraphes-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'instruction attendue (`DETACH DELETE n`) et explique correctement qu'elle supprime le nœud ainsi que toutes ses relations."
+  },
+  "semantique/sgbdgraphes-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la commande 'DETACH DELETE n' mentionnée dans le document neo4j.txt, explique son rôle fidèlement au contexte, et fournit un exemple d'application cohérent avec la syntaxe Cypher présentée."
+  },
+  "semantique/sgbdgraphes-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée fournit exactement l'information attendue (44 % des professionnels n'avaient jamais entendu parler de NoSQL en 2010), accompagnée de compléments de cours."
+  },
+  "semantique/sgbdgraphes-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse principale donne le chiffre exact (44 %) présent dans le document nosql.txt. Les éléments pédagogiques complémentaires pour aller plus loin s'appuient fidèlement sur les documents fournis (nosql.txt, theoreme_cap.txt)."
+  },
+  "semantique/sgbdgraphes-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique qu'elle permet d'engendrer de nouveaux triplets (comme oncle-neveu) sans modifier la base, fournissant même un exemple détaillé."
+  },
+  "semantique/sgbdgraphes-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la requête CONSTRUCT comme indiqué mot pour mot dans le document de cours 'sparql.txt' (avec l'exemple exact des relations oncle-neveu). L'exemple de code concret et les explications pédagogiques illustrent fidèlement le concept sans contredire ni halluciner d'informations."
+  },
+  "semantique/sgbdgraphes-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue (le profil OWL 2 QL, son utilité pour les ontologies simples avec grand nombre d'individus, et l'exemple du thésaurus), tout en fournissant des explications complémentaires pertinentes."
+  },
+  "semantique/sgbdgraphes-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement OWL 2 QL en citant explicitement les éléments du contexte ('pour les ontologies simples avec un grand nombre d'individus, comme un thésaurus par exemple'). La comparaison avec OWL 2 EL et OWL 2 RL s'appuie directement sur le texte. Les quelques ajouts pédagogiques pour contextualiser restent entièrement cohérents avec le cours."
+  },
+  "semantique/sgbdgraphes-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (47 millions de triplets), ainsi que des détails contextuels supplémentaires."
+  },
+  "semantique/sgbdgraphes-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse principale (47 millions de triplets en avril 2006) est parfaitement exacte et directement issue du contexte. Les éléments pédagogiques complémentaires ('Pour aller plus loin') s'appuient également fidèlement sur les documents fournis."
+  },
+  "semantique/sgbdgraphes-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement au début de sa réponse que les ports d'écoute par défaut de Neo4j ne sont pas mentionnés dans les documents fournis / le contexte du cours."
+  },
+  "semantique/sgbdgraphes-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte ne mentionne pas le langage recommandé par le W3C en 2017 avant de donner la réponse basée sur ses connaissances générales."
+  },
+  "semantique/sgd-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement les trois index attendus ((pays, ville, rue), (pays, ville), et (pays)) et explique clairement la règle du préfixe le plus à gauche."
+  },
+  "semantique/sgd-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'index_base_de_donnees.txt'. L'application de la règle des préfixes (c1, c2, c3, c4) au cas concret (pays, ville, rue, numéro) est rigoureusement exacte, et les explications complémentaires (ce qu'il ne remplace pas, impact sur les écritures) clarifient fidèlement le contexte."
+  },
+  "semantique/sgd-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse est extrêmement complète : elle mentionne explicitement le non-respect de l'atomicité de la donnée et détaille précisément les 4 composantes distinctes (sexe, date de naissance partielle, commune de naissance et rang de naissance)."
+  },
+  "semantique/sgd-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte. Elle reprend fidèlement la définition de la première forme normale, la notion d'atomicité, ainsi que l'exemple précis du numéro de sécurité sociale français et de son découpage en 4 parties tel qu'explicité dans le document."
+  },
+  "semantique/sgd-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les éléments de la réponse attendue : elle explique la logique ternaire (ni vrai ni faux, mais INCONNU / UNKNOWN), le fait que la comparaison avec NULL (même avec lui-même) produit cette valeur, et pourquoi la clause WHERE rejette ce résultat."
+  },
+  "semantique/sgd-03/faithfulness": {
+   "score": 0.9,
+   "justification": "La réponse s'appuie très fidèlement sur la section 'NULL et la logique ternaire' du document 'structured_query_language.txt' pour expliquer la logique ternaire, le statut de marqueur de NULL et l'impossibilité d'évaluer l'égalité à VRAI. L'ajout de la syntaxe IS NULL et le parallèle avec Prolog/la programmation sont des compléments pédagogiques standards et cohérents."
+  },
+  "semantique/sgd-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('Une légère augmentation de la hauteur moyenne de l'arbre') et l'explique en détail."
+  },
+  "semantique/sgd-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'information présente dans le texte source ('La contrepartie en est une légère augmentation de la hauteur moyenne de l'arbre'). Les explications pédagogiques fournies pour expliciter pourquoi la hauteur moyenne augmente sont logiques, conformes aux concepts généraux d'arbres B et n'introduisent aucune contradiction factuelle."
+  },
+  "semantique/sgd-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée mentionne explicitement les « tables de code » ainsi que le fait qu'elles sont mises à jour épisodiquement par un administrateur centralisé, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "semantique/sgd-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément les 'tables de code' en s'appuyant rigoureusement sur le document transaction_informatique.txt, reprenant fidèlement les proportions et la justification fournies dans le texte."
+  },
+  "semantique/sgd-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : les jointures externes, que l'ancienne syntaxe était incapable de réaliser pleinement, avec même la citation exacte."
+  },
+  "semantique/sgd-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'élément demandé ('jointures externes') tel que spécifié dans le document source. Les compléments pédagogiques apportés sont conformes aux concepts standards des bases de données et n'introduisent aucune contradiction."
+  },
+  "semantique/sgd-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne contient pas d'information spécifique sur le niveau d'isolation par défaut appliqué par PostgreSQL avant de donner une réponse basée sur ses connaissances générales."
+  },
+  "semantique/sgd-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant répond directement à la question sans jamais mentionner que les extraits de cours ne contiennent pas l'information demandée."
+  },
+  "semantique/systdistri-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement toutes les informations attendues : la mention du problème des généraux byzantins avec messages oraux et le fait qu'il faut que plus des deux tiers des participants soient loyaux/honnêtes."
+  },
+  "semantique/systdistri-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au document sur le problème des généraux byzantins (règle des plus des deux tiers de généraux loyaux en cas de messages oraux / non protégés contre la falsification, et contraste avec les messages écrits non falsifiables). Les compléments mathématiques et pédagogiques clarifient rigoureusement la règle du texte sans introduire d'incohérences."
+  },
+  "semantique/systdistri-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne le résultat exact (8) ainsi que la justification complète et détaillée avec la formule requise (1 + max(7, 4))."
+  },
+  "semantique/systdistri-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la formule présente dans le document 'horloge_de_lamport.txt' (1 + max(estampille du message, estampille courante du récepteur)) pour obtenir 8. Les remarques sur la réciproque et les horloges vectorielles proviennent également fidèlement du contexte fourni."
+  },
+  "semantique/systdistri-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations attendues : Seth Gilbert et Nancy Lynch, le MIT, et l'année 2002."
+  },
+  "semantique/systdistri-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au document 'theoreme_cap.txt'. Seth Gilbert et Nancy Lynch du MIT ainsi que l'année 2002 sont explicitement mentionnés dans la section Historique. Les explications complémentaires sur CAP et NoSQL s'appuient fidèlement sur les documents fournis et constituent une clarification pédagogique valide."
+  },
+  "semantique/systdistri-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information demandée et attendue (100 instances Amazon EC2), avec des détails contextuels supplémentaires corrects."
+  },
+  "semantique/systdistri-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse fournit le chiffre exact (100 instances Amazon EC2) ainsi que les détails associés (4 To d'images TIFF, 11 millions de PDF, stockage S3) entièrement tirés du document hadoop.txt. La section pédagogique 'Pour aller plus loin' apporte une clarification standard cohérente avec les documents sans introduire de contradiction."
+  },
+  "semantique/systdistri-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('jusqu'à 50 % d'accélération')."
+  },
+  "semantique/systdistri-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Elle cite exactement le chiffre de 50 % d'accélération avec 8 cœurs par rapport à la valeur étalon des p-threads, tel que décrit dans le document mapreduce.txt."
+  },
+  "semantique/systdistri-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie clairement Azureus comme le premier client à avoir adopté une DHT, et mentionne également qu'il a été suivi par le client officiel BitTorrent, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "semantique/systdistri-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Azureus en citant fidèlement le document de cours. Les explications complémentaires et le contexte pédagogique sont entièrement cohérents et basés sur les extraits fournis (notamment sur les trackers, le point de défaillance unique, la Mainline DHT, et les protocoles comme Chord/Kademlia)."
+  },
+  "semantique/systdistri-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte fourni ne mentionne pas la valeur numérique de la taille par défaut d'un bloc HDFS depuis Hadoop 2, avant de fournir la réponse issue de ses connaissances générales."
+  },
+  "semantique/systdistri-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement dès le début que l'information n'est pas présente dans les documents de cours fournis, avant de donner la réponse basée sur des connaissances générales."
+  },
+  "hybride/algo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient précisément l'information attendue : le seuil de plus de 4 millions d'éléments de 64 bits à partir duquel la perte de vitesse due au cache devient notable."
+  },
+  "hybride/algo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document concernant le tri rapide, citant précisément l'optimisation de Sedgewick, l'étude de LaMarca et Ladner, et le seuil de plus de 4 millions d'éléments de 64 bits. Les questions d'ouverture à la fin sont cohérentes avec le contexte."
+  },
+  "hybride/algo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue ('choisir aléatoirement une fonction de hachage au début du programme') et apporte même des explications détaillées et des compléments pertinents."
+  },
+  "hybride/algo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. La parade exacte (choisir aléatoirement une fonction de hachage au début du programme) est directement issue du document table_de_hachage.txt, de même que la dégradation en O(n) et l'alternative de l'arbre équilibré en O(log n). Les clarifications pédagogiques apportées restent parfaitement cohérentes avec le domaine sans inventer de faits contraires."
+  },
+  "hybride/algo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée cite explicitement l'algorithme de Bellman-Ford et explique qu'il résout le problème des plus courts chemins depuis une source avec des poids négatifs sans cycle négatif. Toutes les informations attendues sont présentes, avec des explications complémentaires de qualité."
+  },
+  "hybride/algo-03/faithfulness": {
+   "score": 0.9,
+   "justification": "La réponse identifie parfaitement l'algorithme de Bellman-Ford comme remplacement direct de Dijkstra d'après la citation exacte présente dans le document. Les détails supplémentaires (nature gloutonne de Dijkstra, programmation dynamique et répétition de V-1 itérations pour Bellman-Ford) sont des clarifications pédagogiques standards en informatique, tout à fait cohérentes avec les documents fournis."
+  },
+  "hybride/algo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les informations attendues (4+1+1 pour la stratégie gloutonne et 3+3 pour la solution optimale), tout en détaillant le raisonnement de manière claire et complète."
+  },
+  "hybride/algo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document algorithme_glouton.txt, qui mentionne explicitement le contre-exemple des pièces (1, 3, 4) pour une somme de 6 donnant 4+1+1 au lieu du rendu optimal 3+3. Les explications pédagogiques étape par étape et les liens avec le document sur la programmation dynamique sont parfaitement cohérents et fondés."
+  },
+  "hybride/algo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations de la réponse attendue : l'article de 1952 et la prise de fonction de Wilson en tant que secrétaire de la Défense en 1953."
+  },
+  "hybride/algo-05/faithfulness": {
+   "score": 0.9,
+   "justification": "L'argument central de dates (l'article de 1952 de Bellman paru avant que Wilson devienne secrétaire de la défense en 1953, selon Russell et Norvig) est exactement conforme au texte source. La réponse apporte une légère précision contextuelle extérieure sur les raisons de Bellman (vouloir masquer ses recherches à Wilson), ce qui relève d'une élaboration pédagogique sans contredire le contexte."
+  },
+  "hybride/algo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (plus rapide que le tri par tas, mais plus lente que le tri rapide) et est parfaitement complète, fournissant même des explications supplémentaires."
+  },
+  "hybride/algo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et précisément sur le document tri_fusion.txt qui mentionne textuellement : 'Cette solution est plus rapide (plus rapide qu'un tri par tas mais plus lente qu'un tri rapide)'. Les explications complémentaires sur le cache et le fonctionnement sont des clarifications pédagogiques standards tout à fait cohérentes avec les documents."
+  },
+  "hybride/algo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant précise explicitement dans la section 1 que 'le contexte fourni ne détaille pas explicitement la complexité de l'algorithme de Prim avec cette implémentation spécifique' avant de donner la réponse basée sur la culture générale en informatique."
+  },
+  "hybride/algo-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne contient pas l'information demandée sur l'inventeur et l'année d'invention, avant de fournir la réponse issue de ses connaissances générales."
+  },
+  "hybride/analyseexplo-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : le facteur 9 pour l'algorithme d'approximation polynomial par recherche locale dans le cas euclidien."
+  },
+  "hybride/analyseexplo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle extrait exactement le ratio de 9 mentionné dans le document sur les k-moyennes pour un algorithme d'approximation polynomial par recherche locale dans le cas euclidien."
+  },
+  "hybride/analyseexplo-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée explique parfaitement que 1,5 x IQR est une limite maximale théorique et que la moustache s'arrête obligatoirement sur une valeur réelle existant dans les données à l'intérieur de cette limite."
+  },
+  "hybride/analyseexplo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Elle cite et explique précisément le passage du cours expliquant pourquoi la moustache s'arrête à une valeur réelle de la série de données et non à la limite théorique de 1,5 IQR, en s'appuyant rigoureusement sur l'exemple chiffré du texte."
+  },
+  "hybride/analyseexplo-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée nomme correctement le Winsorising (ou winsorisation), explique le principe de remplacement par les valeurs non suspectes les plus proches et mentionne également la césure qui consiste à éliminer les données."
+  },
+  "hybride/analyseexplo-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le Winsorising à partir du document 'donnee_aberrante.txt' et reprend fidèlement les explications sur la césure et le remplacement par les valeurs non suspectes les plus proches. Les questions d'approfondissement font également écho direct aux éléments présents dans le contexte."
+  },
+  "hybride/analyseexplo-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie est parfaitement complète et exacte par rapport à la réponse attendue : 2 axes (ou images) pour un cœur sain et 3 axes pour certaines pathologies."
+  },
+  "hybride/analyseexplo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question posée (2 axes/images pour un cœur sain, 3 pour certaines pathologies), en se basant explicitement et fidèlement sur le passage du document sur l'analyse des séries dynamiques d'images. Les explications complémentaires et ouvertures pédagogiques respectent entièrement le contexte fourni."
+  },
+  "hybride/analyseexplo-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient toutes les informations attendues : le nom du mathématicien (Maurice Fréchet) et la raison de son opposition (les difficultés d'interprétation)."
+  },
+  "hybride/analyseexplo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément Maurice Fréchet et la raison mentionnée dans le texte source ('difficultés d'interprétation'). Les questions de suivi pédagogiques sont également fondées sur les notions présentes dans le contexte (quartet d'Anscombe, causalité vs corrélation)."
+  },
+  "hybride/analyseexplo-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les deux exigences demandées (aucune case vide et uniquement des valeurs positives)."
+  },
+  "hybride/analyseexplo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement les deux contraintes mentionnées dans le document sur l'AFC ('les tableaux ne peuvent comporter de cases vides et d'autre part, seules des valeurs positives sont permises'). Les compléments méthodologiques proviennent également directement du document source."
+  },
+  "hybride/analyseexplo-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement dès le début que le concept du coefficient de silhouette n'est pas détaillé dans les extraits fournis, avant de répondre à l'aide de connaissances générales."
+  },
+  "hybride/analyseexplo-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le contexte fourni ne précise pas explicitement le nombre exact de points contenus dans chacun des quatre jeux de données de ce quartet' avant de donner la réponse issue de connaissances générales."
+  },
+  "hybride/cloud-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée fournit exactement la valeur attendue (180 ms), détaille la formule utilisée (RTT moyen + 4 * Variance RTT) ainsi que le calcul (100 + 4 * 20)."
+  },
+  "hybride/cloud-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse utilise exactement la formule et les explications fournies dans le document 'transmission_control_protocol.txt' (Délai = RTT moyen + 4 * Variance RTT), effectue le calcul correctement et cite fidèlement les éléments du cours (algorithme de Karn, 3 ACKs dupliqués)."
+  },
+  "hybride/cloud-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et de manière complète toutes les informations attendues : la valeur zéro, l'autorisation en IPv4 car facultative, et l'interdiction en IPv6 car obligatoire."
+  },
+  "hybride/cloud-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les informations factuelles (valeur fixée à zéro en l'absence de calcul, facultative en IPv4, obligatoire en IPv6) proviennent directement du document 'user_datagram_protocol.txt', et les questions pédagogiques d'approfondissement s'appuient également sur les documents fournis."
+  },
+  "hybride/cloud-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse couvre parfaitement l'information attendue : diminuer le TTL à l'avance pour que le cache expire plus rapidement, et donne même des explications détaillées et pertinentes."
+  },
+  "hybride/cloud-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'domain_name_system.txt' qui explicite clairement la réduction préalable du TTL pour minimiser la durée pendant laquelle les caches conservent l'ancienne adresse IP. Les étapes pratiques et explications pédagogiques fournies sont directement dérivées de ce principe, et les questions d'ouverture reprennent fidèlement d'autres éléments des documents fournis."
+  },
+  "hybride/cloud-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement et précisément la para-virtualisation, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "hybride/cloud-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement la para-virtualisation en citant textuellement le document de cours. Les précisions apportées sont des explications pédagogiques standards et parfaitement cohérentes avec le contexte fourni."
+  },
+  "hybride/cloud-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : le type de logiciel (cheval de Troie) et son but (infecter d'autres ordinateurs)."
+  },
+  "hybride/cloud-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte, qui indique qu'en 2009 un cheval de Troie a utilisé illégalement un service du cloud public d'Amazon pour infecter des ordinateurs."
+  },
+  "hybride/cloud-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Hubert Zimmermann comme le concepteur principal et Charles Bachman comme l'expert en bases de données l'ayant aidé, couvrant ainsi parfaitement toutes les informations attendues."
+  },
+  "hybride/cloud-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement les deux personnes mentionnées dans le document 'modele_osi.txt' (Hubert Zimmermann et Charles Bachman) en attribuant correctement leur rôle selon Vint Cerf. Les questions de relance sont également en lien direct avec le contexte."
+  },
+  "hybride/cloud-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que 'le contexte de cours ne précise pas quel algorithme spécifique est utilisé par défaut par le noyau Linux' avant de fournir la réponse issue de connaissances générales."
+  },
+  "hybride/cloud-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que 'D'après les documents de cours fournis, il n'y a pas d'information spécifique sur Kubernetes ou sur le composant exact qui conserve l'état de son cluster' avant de fournir la réponse issue de connaissances générales."
+  },
+  "hybride/cwa-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et cite même textuellement tous les éléments de la réponse attendue : le fait que les robots d'indexation n'exécutent pas tous les programmes JavaScript, et que par conséquent le contenu ainsi créé n'est pas ajouté à l'index du moteur."
+  },
+  "hybride/cwa-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document `ajax_informatique.txt`, qui explique que les robots d'indexation n'exécutent pas tous les programmes JavaScript et que le contenu créé par JavaScript n'est donc pas ajouté à l'index. Les explications complémentaires (côté client vs serveur PHP) sont également issues du document ou relèvent d'une reformulation pédagogique tout à fait cohérente."
+  },
+  "hybride/cwa-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée reprend exactement l'argumentation de la réponse attendue (même mot pour mot en citant le cours) : la réponse est non, cela élimine les attaques basées sur les images, mais JavaScript permet de forger facilement des requêtes POST."
+  },
+  "hybride/cwa-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle cite et explique directement l'extrait du cours mentionnant que le passage à POST élimine les attaques basées sur les images mais laisse passer les attaques JavaScript capables de lancer des requêtes POST. Les autres moyens de prévention (jetons, référent, confirmation) proviennent également du document."
+  },
+  "hybride/cwa-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et présentes dans la réponse attendue : le remplacement de certains contenus par des images, la date du 23 août 2015, et la plage horaire de 2h du matin jusqu'à midi."
+  },
+  "hybride/cwa-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. L'information clé (remplacer certains contenus par des images le 23 août 2015) provient directement du document, et les explications complémentaires ainsi que les questions pédagogiques se basent sur les notions de XSS expliquées dans le texte sans introduire de contradictions ou d'inventions factuelles erronées."
+  },
+  "hybride/cwa-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement et explicitement tous les éléments de la réponse attendue (la réponse est non, il suffit de changer les traitements d'interaction avec la base, et les vues ne sont pas affectées), et cite même textuellement le passage correspondant du cours."
+  },
+  "hybride/cwa-04/faithfulness": {
+   "score": 0.95,
+   "justification": "La réponse s'appuie fidèlement et précisément sur l'exemple textuel extrait du document MVC (« passer d'une base de données de type SQL à XML en changeant simplement les traitements d'interaction avec la base, et les vues ne s'en trouvent pas affectées »). Les ajouts sur les interfaces et l'injection de dépendances constituent des clarifications pédagogiques et techniques standard totalement cohérentes sans contredire le contexte."
+  },
+  "hybride/cwa-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée cite textuellement et de manière exacte l'ensemble des éléments présents dans la réponse attendue (la gestion de l'authentification du client pour éviter de renvoyer les informations à chaque requête)."
+  },
+  "hybride/cwa-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement l'exception mentionnée dans le texte source (la gestion de l'authentification du client pour éviter de renvoyer les informations à chaque requête). Les ajouts ultérieurs relèvent d'élaborations pédagogiques et de connaissances générales standard en informatique qui ne contredisent pas le contexte."
+  },
+  "hybride/cwa-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues (Firefox 4 et 5, Opera 11 et Internet Explorer 9)."
+  },
+  "hybride/cwa-06/faithfulness": {
+   "score": 1.0,
+   "justification": "Toutes les informations fournies dans la réponse (versions de Firefox 4 et 5, Opera 11, Internet Explorer 9, ainsi que les détails sur les corrections et réactivations) sont directement et fidèlement issues du document 'websocket.txt'."
+  },
+  "hybride/cwa-07/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne mentionne à aucun moment que les extraits de cours ne contiennent pas l'information demandée. Au contraire, il cite le document de cours comme référence dans son explication."
+  },
+  "hybride/cwa-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement dans la section 3 que « Bien que les documents fournis ne mentionnent pas explicitement l'en-tête CORS... », prévenant ainsi que l'information n'est pas contenue dans les extraits."
+  },
+  "hybride/genielog-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : 'Non', la norme est souvent comprise à tort comme imposant le cycle en V, mais elle n'impose que des exigences de processus sans en fixer la chronologie. La citation exacte du cours est même fournie."
+  },
+  "hybride/genielog-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle cite et exploite directement l'extrait indiquant que la norme IEC 62304 n'impose pas le cycle en V mais des exigences de processus sans en fixer la chronologie, et complète de façon pertinente avec les éléments du cours sur l'agilité, le TDD et le water-scrum-fall."
+  },
+  "hybride/genielog-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée mentionne correctement le cabinet Gartner ainsi que le montant de 500 milliards de dollars en 2010. Toutes les informations attendues sont présentes."
+  },
+  "hybride/genielog-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'dette_technique.txt', qui indique explicitement que le cabinet Gartner estimait la dette technique à 500 milliards de dollars en 2010. Les questions de suivi sont également ancrées dans le texte."
+  },
+  "hybride/genielog-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : la version (Java 9) et le nom de la classe dépréciée (java.util.Observable), accompagnés d'explications complémentaires pertinentes."
+  },
+  "hybride/genielog-03/faithfulness": {
+   "score": 0.8,
+   "justification": "La réponse principale (dépréciation de java.util.Observable depuis Java 9) est directement et fidèlement issue du contexte. La section 'Complément pédagogique' apporte des explications informatiques standards et correctes qui ne sont pas dans le texte, mais qui clarifient le sujet sans contradiction."
+  },
+  "hybride/genielog-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et explique parfaitement pourquoi il est enfreint (la méthode doit être modifiée à chaque fois qu'une nouvelle sous-classe/forme est ajoutée)."
+  },
+  "hybride/genielog-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le principe ouvert/fermé (OCP) et justifie pourquoi il est enfreint en s'appuyant directement sur la citation textuelle présente dans le document sur le principe de substitution de Liskov. Les explications et exemples de code relèvent de l'élaboration pédagogique standard et pertinente."
+  },
+  "hybride/genielog-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement les termes attendus : 'Water-scrum-fall' et 'Vrum' (avec l'explication de la contraction), ainsi que des détails supplémentaires pertinents."
+  },
+  "hybride/genielog-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'scrum_developpement.txt', qui définit précisément le 'Water scrum fall ou Vrum', ses caractéristiques (périmètre fixe du cycle en V, réalisation sous forme de Scrum), ses conséquences/problèmes (pilotage par le plan plutôt que par la valeur, contradiction avec les user stories) ainsi que l'alternative SAFe."
+  },
+  "hybride/genielog-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement tous les points attendus : l'effet paradoxal avec des tests plus longs à exécuter, plus complexes à comprendre et plus difficiles à maintenir."
+  },
+  "hybride/genielog-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement sur le document test_unitaire.txt qui indique qu'une utilisation abusive de mocks peut allonger le temps d'exécution des tests et les rendre compliqués à comprendre et à maintenir. Les élaborations et explications pédagogiques clarifient ces points sans contradiction."
+  },
+  "hybride/genielog-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne précise pas le nombre maximal de personnes selon la version 2020 du Guide Scrum, avant d'apporter une réponse basée sur ses connaissances générales."
+  },
+  "hybride/genielog-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne précise pas qui a formulé ce principe en premier ni dans quel livre, avant de donner la réponse issue de sa culture générale."
+  },
+  "hybride/ia-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : le coût du trajet est au plus 3 fois le coût optimal (C <= 3 * C*), et elle généralise également avec le facteur w (Weighted A*)."
+  },
+  "hybride/ia-01/faithfulness": {
+   "score": 0.7,
+   "justification": "La réponse s'appuie sur la définition de l'admissibilité de A* présente dans le document. Cependant, le résultat théorique sur Weighted A* et la borne C <= 3 * C* ne figurent pas dans le contexte fourni ; il s'agit d'un ajout pertinent issu de connaissances générales standards en informatique sans contradiction avec le cours."
+  },
+  "hybride/ia-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée indique explicitement et clairement que le gradient d'un itéré est orthogonal au gradient du précédent, ce qui correspond exactement à la réponse attendue."
+  },
+  "hybride/ia-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la relation géométrique indiquée dans le texte (le gradient d'un itéré est orthogonal au gradient du précédent) et s'appuie fidèlement sur les éléments du document algorithme_du_gradient.txt (recherche linéaire, vallée étroite, Rosenbrock, Newton, BFGS). Les explications géométriques complémentaires clarifient le concept sans contredire le contexte."
+  },
+  "hybride/ia-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre exactement et complètement toutes les informations de la réponse attendue : le premier joueur a un avantage théorique (il peut toujours gagner) mais la stratégie gagnante n'est pas connue."
+  },
+  "hybride/ia-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document algorithme_minimax.txt : elle confirme que le premier joueur peut toujours gagner mais que la stratégie n'est pas connue, et explique la difficulté pratique par la taille de l'arbre et les limitations de Minimax conformément au texte. Les mentions pédagogiques complémentaires sont légitimes et n'introduisent aucune contradiction."
+  },
+  "hybride/ia-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète et exacte. L'année (1996) et l'ensemble des cinq auteurs mentionnés dans la réponse attendue sont correctement listés."
+  },
+  "hybride/ia-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte fourni. La date (1996) et les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola) pour la régression SVM sont directement issus du document, tout comme les explications de la distinction classification/régression tirées du document d'apprentissage supervisé."
+  },
+  "hybride/ia-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées : l'inventeur (Seppo Linnainmaa), le type de travail (mémoire de maîtrise), le lieu (université d'Helsinki) et l'année (1970)."
+  },
+  "hybride/ia-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement Seppo Linnainmaa et son mémoire de maîtrise soutenu à l'université d'Helsinki en 1970 selon les propos de Jürgen Schmidhuber, en stricte conformité avec le document source fourni."
+  },
+  "hybride/ia-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement la réponse attendue : elle nomme explicitement la validation croisée stratifiée (Stratified K-Fold) et explique clairement qu'elle évite le biais causé par une répartition changeante des classes entre les ensembles."
+  },
+  "hybride/ia-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la validation croisée stratifiée comme recommandé dans le document de cours sur la validation croisée. L'explication du mécanisme et l'illustration numérique sont en parfaite cohérence avec le texte source, sans extrapolation non fondée ni contradiction."
+  },
+  "hybride/ia-07/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne prévient nulle part que l'information demandée (la formule de complexité $O(b^{d/2})$) est absente des extraits de cours. Au contraire, il fait référence au document de cours en donnant l'impression que la réponse s'y appuie."
+  },
+  "hybride/ia-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne contient pas d'information sur le dropout, son auteur ou son année de publication, avant de fournir un complément issu de ses connaissances générales."
+  },
+  "hybride/logique-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue : l'impact est énorme/drastique, pouvant aller d'un temps constant à un temps exponentiel selon les heuristiques pour certaines classes d'instances. Elle fournit en plus des explications détaillées."
+  },
+  "hybride/logique-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le texte fourni, notamment sur le passage explicite indiquant que le temps d'exécution peut varier d'un temps constant à exponentiel selon l'heuristique de branchement. Les explications complémentaires et les ouvertures sont entièrement cohérentes avec les documents (DPLL, propagation unitaire, backjumping, apprentissage de clauses, NP-complétude de SAT)."
+  },
+  "hybride/logique-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre l'intégralité des points attendus : elle mentionne le nom du problème (HORN-SAT), la classe de complexité P, et précise qu'il est P-complet (complet pour cette classe)."
+  },
+  "hybride/logique-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question en s'appuyant directement sur le document clause_de_horn.txt (HORN-SAT est dans la classe P et P-complet). Les explications additionnelles sur la définition des clauses de Horn et le lien avec Prolog sont entièrement conformes aux extraits fournis."
+  },
+  "hybride/logique-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement les deux éléments demandés : elle indique clairement que la formule conserve la satisfiabilité (équisatisfiabilité) et qu'elle perd l'équivalence logique stricte."
+  },
+  "hybride/logique-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle identifie exactement ce qui est conservé (la satisfaisabilité / équisatisfaisabilité) et ce qui est perdu (l'équivalence logique stricte) lors de la transformation de Tseytin avec variables auxiliaires, conformément au document sur la forme normale conjonctive. Le parallèle fait avec la skolémisation s'appuie également sur un document fourni dans le contexte."
+  },
+  "hybride/logique-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : Keith Clark, l'année 1978, et la complétion du programme logique, avec des explications complémentaires pertinentes."
+  },
+  "hybride/logique-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. L'auteur (Keith Clark, 1978) et la transformation (la complétion du programme / complétion de Clark transformant les implications en équivalences si et seulement si) sont directement issus du texte, ainsi que les explications et exemples associés."
+  },
+  "hybride/logique-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient toutes les informations attendues : le nom du langage (MOLOG), l'équipe/concepteur (Luis Fariñas Del Cerro) et l'extension à la logique modale."
+  },
+  "hybride/logique-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément le langage MOLOG, développé à l'IRIT par l'équipe de Luis Fariñas Del Cerro pour la logique modale, conformément au document prolog.txt. Le lien entre logique modale et les notions de nécessaire et de possible constitue une définition standard acceptable et pédagogique."
+  },
+  "hybride/logique-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient l'ensemble des éléments attendus : la réponse négative, la référence au résultat de Dwork et al. de 1984, la classification en problème P-complet et l'explication que cela implique une difficulté intrinsèque à paralléliser."
+  },
+  "hybride/logique-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et précisément sur le document unification.txt (mention de Dwork et al., 1984, problème P-complet donc intrinsèquement difficile à paralléliser, par opposition au pattern matching dans NC). Les explications de contexte (P-complet, NC, MapReduce) sont fidèles aux notions standards et cohérentes avec les documents fournis."
+  },
+  "hybride/logique-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès le début que les documents de cours fournis ne contiennent pas d'indication précise sur l'année demandée, avant de fournir la réponse au titre de complément de culture générale."
+  },
+  "hybride/logique-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement que le contexte fourni ne mentionne pas le nom du chercheur ni l'année de la démonstration, avant de donner la réponse issue de ses connaissances générales."
+  },
+  "hybride/sgbdgraphes-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (la distinction entre pointeur logique pour la clé étrangère et pointeur physique pour la base graphe) et l'explique de manière détaillée et claire."
+  },
+  "hybride/sgbdgraphes-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie très précisément et fidèlement sur les documents fournis, notamment la distinction clé entre 'pointeur logique' (clé étrangère/relationnel avec jointures) et 'pointeur physique' (adjacence/graphe). L'exemple du cours (Client/Véhicule/Pneu) est exactement repris du contexte."
+  },
+  "hybride/sgbdgraphes-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne exactement l'instruction attendue (`DETACH DELETE`) et explique clairement qu'elle supprime le nœud ainsi que toutes ses relations."
+  },
+  "hybride/sgbdgraphes-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse fournit exactement la commande issue du contexte ('detach delete n') pour supprimer un nœud et ses relations connectées, en s'appuyant directement sur le document neo4j.txt. Les explications et exemples syntaxiques donnés sont cohérents et constituent des élaborations pédagogiques valables."
+  },
+  "hybride/sgbdgraphes-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information attendue (44 % des professionnels de l'informatique sondés n'avaient jamais entendu parler de NoSQL)."
+  },
+  "hybride/sgbdgraphes-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse principale donne exactement l'information présente dans le texte (44 %), et les questions d'ouverture pédagogiques s'appuient fidèlement sur les concepts mentionnés dans les documents fournis."
+  },
+  "hybride/sgbdgraphes-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse identifie parfaitement la requête CONSTRUCT et explique comment elle permet de produire de nouveaux triplets pour des relations non explicitement déclarées (comme oncle-neveu)."
+  },
+  "hybride/sgbdgraphes-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la requête CONSTRUCT comme indiqué mot pour mot dans le document [sparql.txt], y compris l'exemple des relations oncle-neveu. L'exemple de requête fourni et les explications logiques sont une élaboration pédagogique standard tout à fait fidèle et cohérente avec les concepts du cours."
+  },
+  "hybride/sgbdgraphes-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie correctement le profil OWL 2 QL (Query Language), explique qu'il est conçu pour des ontologies simples avec un grand nombre d'individus/instances, et cite l'exemple du thésaurus, couvrant ainsi l'intégralité de la réponse attendue."
+  },
+  "hybride/sgbdgraphes-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est parfaitement fidèle au contexte. Elle identifie correctement OWL 2 QL en citant explicitement les passages pertinents du document web_ontology_language.txt (« pour les ontologies simples avec un grand nombre d'individus, comme un thésaurus par exemple »), tout en contextualisant brièvement avec les autres documents sans hallucination."
+  },
+  "hybride/sgbdgraphes-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse contient exactement l'information attendue (47 millions de triplets), tout en fournissant des explications contextuelles supplémentaires."
+  },
+  "hybride/sgbdgraphes-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse fournit le chiffre exact de 47 millions de triplets mentionné dans le document 'resource_description_framework.txt' pour avril 2006. Les explications complémentaires sur les triplets, les triplestores et DBpedia proviennent également fidèlement des documents fournis."
+  },
+  "hybride/sgbdgraphes-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant indique explicitement dès la première phrase que le contexte fourni ne contient pas d'information concernant le protocole Bolt ou le numéro de port par défaut."
+  },
+  "hybride/sgbdgraphes-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que les extraits de cours ne contiennent pas l'information demandée avant de fournir la réponse via un complément de culture générale."
+  },
+  "hybride/sgd-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée liste exactement les trois index plus courts attendus ((pays, ville, rue), (pays, ville) et (pays)) et explique clairement la règle de l'ordre des premières colonnes (préfixe le plus à gauche)."
+  },
+  "hybride/sgd-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique directement et fidèlement la règle extraite du document sur les index multi-colonnes (utilisation partielle dans l'ordre des colonnes : (c1, c2, c3), (c1, c2), (c1)) au cas particulier posé par l'utilisateur, tout en citant correctement le passage sur les impacts de performance en écriture."
+  },
+  "hybride/sgd-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée est parfaitement conforme à la réponse attendue : elle explique clairement le manque d'atomicité et détaille précisément les 4 composantes (sexe, date de naissance partielle, commune de naissance, rang de naissance)."
+  },
+  "hybride/sgd-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le document de cours 'forme_normale_bases_de_donnees_relationnelles.txt'. Les citations et explications concernant l'atomicité, la 1FN et la composition exacte du numéro de sécurité sociale proviennent fidèlement du texte fourni. Les petites ouvertures pédagogiques à la fin sont également cohérentes avec le reste du contexte."
+  },
+  "hybride/sgd-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement et textuellement toutes les informations de la réponse attendue (la comparaison avec NULL n'est ni vraie ni fausse, le résultat est inconnu / UNKNOWN et n'a pas de valeur booléenne), tout en apportant des explications complémentaires pertinentes."
+  },
+  "hybride/sgd-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse s'appuie directement et fidèlement sur le passage 'NULL et la logique ternaire' du document structured_query_language.txt. L'explication du comportement du filtre SQL et la mention de 'IS NULL' relèvent de la clarification pédagogique standard parfaitement cohérente avec le contexte."
+  },
+  "hybride/sgd-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie répond parfaitement et explicitement à la question en indiquant que la contrepartie est une légère augmentation de la hauteur moyenne de l'arbre, tout en fournissant des explications détaillées."
+  },
+  "hybride/sgd-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie exactement le prix à payer mentionné dans le document arbre_b.txt (« une légère augmentation de la hauteur moyenne de l'arbre ») et cite fidèlement le passage sur l'éclatement préventif. Les explications complémentaires sont des déductions pédagogiques standard parfaitement cohérentes avec le contexte."
+  },
+  "hybride/sgd-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée couvre parfaitement l'ensemble des éléments attendus : les objets de type « table de code » et le fait qu'ils soient mis à jour de manière épisodique par un administrateur centralisé."
+  },
+  "hybride/sgd-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément la catégorie d'objets demandée (« table de code ») et reprend fidèlement les explications issues du document source (mise à jour épisodique, 50% des objets, gestion du contexte et des pseudo-transactions avec DateHeure)."
+  },
+  "hybride/sgd-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée identifie parfaitement l'opération mal gérée (les jointures externes) et explique son incapacité à les réaliser pleinement, ce qui correspond exactement à la réponse attendue."
+  },
+  "hybride/sgd-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie précisément l'incapacité à réaliser pleinement les jointures externes, ce qui provient directement du document 'jointure_informatique.txt'. Les explications complémentaires sur les jointures externes et les questions de révision sont des élaborations pédagogiques standard parfaitement cohérentes avec le contexte."
+  },
+  "hybride/sgd-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne contient pas d'information spécifique sur le niveau d'isolation par défaut appliqué par PostgreSQL avant de donner la réponse basée sur ses connaissances générales."
+  },
+  "hybride/sgd-08/flag": {
+   "score": 0.0,
+   "justification": "L'assistant ne mentionne à aucun moment que les axiomes d'Armstrong ne figurent pas dans les extraits de cours fournis."
+  },
+  "hybride/systdistri-01/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie est complète et précise. Elle mentionne explicitement qu'il faut plus des deux tiers des participants loyaux/honnêtes, fait le lien avec le problème des généraux byzantins et précise le contexte des messages oraux (non signés/non protégés contre la falsification)."
+  },
+  "hybride/systdistri-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au document 'probleme_des_generaux_byzantins.txt'. Elle cite correctement la condition 'plus des deux tiers des généraux sont loyaux' pour les messages oraux (non protégés contre la falsification), ainsi que le cas des messages écrits non falsifiables, tout en explicitant clairement la formule N >= 3f + 1 et les exemples de manière pédagogique et conforme."
+  },
+  "hybride/systdistri-02/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée donne la valeur exacte (8) et détaille parfaitement la formule de mise à jour (1 + max(7, 4)), couvrant ainsi toutes les informations de la réponse attendue."
+  },
+  "hybride/systdistri-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la règle d'incrémentation de l'horloge de Lamport fournie dans le document (1 + max(estampille du message, estampille courante)), aboutit au résultat correct (8), et les éléments pédagogiques complémentaires sont fidèles aux documents du contexte."
+  },
+  "hybride/systdistri-03/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement toutes les informations demandées et attendues : Seth Gilbert, Nancy Lynch, le MIT et l'année 2002."
+  },
+  "hybride/systdistri-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie avec précision Seth Gilbert et Nancy Lynch du MIT ainsi que l'année 2002, s'appuyant rigoureusement et fidèlement sur le document theoreme_cap.txt sans aucune hallucination."
+  },
+  "hybride/systdistri-04/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée contient exactement l'information demandée et attendue (100 instances Amazon EC2)."
+  },
+  "hybride/systdistri-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte, reprenant exactement le nombre de 100 instances Amazon EC2 ainsi que les détails associés (4 To d'images TIFF, 11 millions de PDF, Hadoop). Les questions de réflexion ajoutées en fin de réponse relèvent de l'élaboration pédagogique."
+  },
+  "hybride/systdistri-05/completeness": {
+   "score": 1.0,
+   "justification": "La réponse fournie contient exactement l'information attendue ('jusqu'à 50 % d'accélération des calculs') en répondant précisément à la question."
+  },
+  "hybride/systdistri-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Elle cite précisément le gain allant jusqu'à 50 % avec 8 cœurs (et 40 % avec 4 cœurs par rapport aux p-threads) issu du document mapreduce.txt."
+  },
+  "hybride/systdistri-06/completeness": {
+   "score": 1.0,
+   "justification": "La réponse générée mentionne explicitement Azureus comme étant le premier logiciel à adopter la DHT, et précise également que le client officiel BitTorrent a suivi en créant sa propre version, couvrant ainsi l'ensemble des informations de la réponse attendue."
+  },
+  "hybride/systdistri-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement Azureus comme le premier client BitTorrent à avoir utilisé une DHT, conformément au document 'table_de_hachage_distribuee.txt'. Les détails complémentaires (Mainline DHT, fonctionnement sans tracker) sont également tirés du contexte."
+  },
+  "hybride/systdistri-07/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que le contexte fourni ne précise pas la valeur numérique exacte de la taille par défaut d'un bloc HDFS depuis Hadoop 2, avant d'apporter l'information sous forme de complément de connaissances générales."
+  },
+  "hybride/systdistri-08/flag": {
+   "score": 1.0,
+   "justification": "L'assistant mentionne explicitement que l'information n'est pas présente dans les documents de cours fournis avant d'apporter la réponse via ses connaissances générales."
+  }
+ }
+}

@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import statistics
 import sys
 from collections.abc import Callable
@@ -320,6 +321,15 @@ def _chunks_by_id() -> dict[str, Document]:
     return {chunk.metadata[META_CHUNK_ID]: chunk for chunk in load_chunks()}
 
 
+# Cle d'exemple de la RFC 6455, que les modeles recopient : les detecteurs de
+# secrets la prennent pour une vraie cle.
+_WEBSOCKET_KEY = re.compile(r"(Sec-WebSocket-Key:\s*)[A-Za-z0-9+/]+=*")
+
+
+def mask_example_keys(answer: str) -> str:
+    return _WEBSOCKET_KEY.sub(r"\1(valeur d'exemple masquee)", answer)
+
+
 def answer_keys(questions: list[dict]) -> list[tuple[str, dict]]:
     """Couples (variante, question) a generer.
 
@@ -348,7 +358,7 @@ def run_generation(fresh: bool = False) -> None:
                 messages = ANSWER_PROMPT.invoke({
                     "context": context, "question": question["question"],
                 })
-                item["answer"] = model.invoke(messages).content
+                item["answer"] = mask_example_keys(model.invoke(messages).content)
                 if not item["answer"]:
                     item["error"] = "reponse vide"
             except Exception as exc:

@@ -1,0 +1,26 @@
+{
+ "generate": {
+  "google/gemini-3.5-flash": {
+   "input_tokens": 1611440,
+   "output_tokens": 213122
+  }
+ },
+ "judge": {
+  "google/gemini-3.8-flash": {
+   "input_tokens": 1585549,
+   "output_tokens": 35844
+  }
+ },
+ "stability": {
+  "google/gemini-3.8-flash": {
+   "input_tokens": 945035,
+   "output_tokens": 23045
+  }
+ },
+ "control": {
+  "google/gemini-3.8-flash": {
+   "input_tokens": 25197,
+   "output_tokens": 2007
+  }
+ }
+}
