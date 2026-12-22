@@ -15,6 +15,7 @@
 
 import { createRequire } from 'node:module'
 import { bm25Search, prepareIndex } from '../src/demo/bm25.js'
+import { latexToText } from '../src/demo/latex.js'
 
 const require = createRequire(import.meta.url)
 const index = prepareIndex(require('../src/demo/data/index.json'))
@@ -29,6 +30,7 @@ const SYSTEM = [
   'Après chaque affirmation, cite la fiche entre crochets, par exemple [cours_tri.txt].',
   'Si les extraits ne permettent pas de répondre, dis-le en une phrase.',
   'Réponse de 80 à 220 mots, en Markdown simple (listes, gras, pas de titres).',
+  'Jamais de LaTeX ni de dollars : écris les formules en texte, par exemple O(n log n) ou n².',
 ].join(' ')
 
 export function model(env = process.env) {
@@ -108,7 +110,7 @@ export default async function handler(req, res) {
     const data = await response.json()
     const answer = data.choices?.[0]?.message?.content?.trim()
     if (!answer) return res.status(502).json({ error: 'Réponse vide du modèle' })
-    return res.status(200).json({ answer, model: name })
+    return res.status(200).json({ answer: latexToText(answer), model: name })
   } catch {
     return res.status(504).json({ error: "Le modèle n'a pas répondu à temps" })
   }

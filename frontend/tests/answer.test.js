@@ -47,12 +47,13 @@ test('avec clé : appel à Vertex, réponse et modèle renvoyés', async () => {
   const sent = []
   globalThis.fetch = async (url, init) => {
     sent.push({ url, init, body: JSON.parse(init.body) })
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Le tri fusion est en O(n log n) [cours_tri.txt].' } }] }) }
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Le tri fusion est en $O(n \\log n)$ [cours_tri.txt].' } }] }) }
   }
   const { status, payload } = await call({ question: 'Quelle est la complexité du tri fusion ?' }, { ip: '5.6.7.8' })
   assert.equal(status, 200)
   assert.equal(payload.model, 'gemini-3.5-flash-lite')
-  assert.match(payload.answer, /O\(n log n\)/)
+  assert.equal(payload.answer, 'Le tri fusion est en O(n log n) [cours_tri.txt].')
+  assert.match(sent[0].body.messages[0].content, /Jamais de LaTeX/)
   assert.equal(sent[0].init.headers['x-goog-api-key'], 'cle-de-test')
   assert.equal(sent[0].body.model, 'google/gemini-3.5-flash-lite')
   assert.equal(sent[0].body.reasoning_effort, 'none')
