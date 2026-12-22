@@ -41,13 +41,13 @@ def _run_async(coro):
 def gdrive_status():
     """Check Google Drive service availability and connection status."""
     from core.config import CONFIG
-    mcp_cfg = CONFIG.get("mcp", {}).get("google-drive", {})
+    connector_cfg = CONFIG.get("connectors", {}).get("google-drive", {})
 
     return jsonify({
         "available": gdrive_service.available,
         "connected": gdrive_service.connected,
-        "enabled": mcp_cfg.get("enabled", False),
-        "default_folder_id": mcp_cfg.get("default_folder_id", ""),
+        "enabled": connector_cfg.get("enabled", False),
+        "default_folder_id": connector_cfg.get("default_folder_id", ""),
         "message": (
             "Google Drive connecte et pret"
             if gdrive_service.connected
@@ -57,7 +57,7 @@ def gdrive_status():
                 if not gdrive_service.available
                 else (
                     "Service non active dans config.yaml"
-                    if not mcp_cfg.get("enabled", False)
+                    if not connector_cfg.get("enabled", False)
                     else "Non connecte — cliquez Connecter"
                 )
             )

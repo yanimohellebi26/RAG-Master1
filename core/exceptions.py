@@ -33,16 +33,16 @@ class CopilotError(RAGException):
     pass
 
 
-class MCPError(RAGException):
-    """Raised when there's an error with an MCP server."""
+class ConnectorError(RAGException):
+    """Raised when there's an error with a connector."""
     pass
 
 
-class MCPConnectionError(MCPError):
-    """Raised when an MCP server connection fails."""
+class ConnectorConnectionError(ConnectorError):
+    """Raised when a connector connection fails."""
     pass
 
 
-class MCPToolError(MCPError):
-    """Raised when an MCP tool execution fails."""
+class ConnectorToolError(ConnectorError):
+    """Raised when a connector tool execution fails."""
     pass

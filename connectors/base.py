@@ -1,7 +1,7 @@
 """
-Base MCP Server -- Classe abstraite pour tous les serveurs MCP.
+Base Connecteur -- Classe abstraite pour tous les connecteurs.
 
-Chaque serveur MCP herite de BaseMCPServer et implemente :
+Chaque connecteur herite de BaseConnector et implemente :
   - connect()    : etablir la connexion au service
   - disconnect() : fermer la connexion proprement
   - health()     : verifier que le service est accessible
@@ -19,8 +19,8 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
-class MCPStatus(str, Enum):
-    """Etat d'un serveur MCP."""
+class ConnectorStatus(str, Enum):
+    """Etat d'un connecteur."""
     DISABLED = "disabled"
     DISCONNECTED = "disconnected"
     CONNECTING = "connecting"
@@ -29,8 +29,8 @@ class MCPStatus(str, Enum):
 
 
 @dataclass
-class MCPToolDefinition:
-    """Definition d'un outil expose par un serveur MCP."""
+class ToolDefinition:
+    """Definition d'un outil expose par un connecteur."""
     name: str
     description: str
     parameters: dict[str, Any] = field(default_factory=dict)
@@ -38,15 +38,15 @@ class MCPToolDefinition:
 
 
 @dataclass
-class MCPServerInfo:
-    """Metadonnees d'un serveur MCP."""
+class ConnectorInfo:
+    """Metadonnees d'un connecteur."""
     id: str
     name: str
     category: str
     description: str
-    status: MCPStatus = MCPStatus.DISABLED
+    status: ConnectorStatus = ConnectorStatus.DISABLED
     version: str = "0.1.0"
-    tools: list[MCPToolDefinition] = field(default_factory=list)
+    tools: list[ToolDefinition] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -68,41 +68,41 @@ class MCPServerInfo:
         }
 
 
-class BaseMCPServer(ABC):
+class BaseConnector(ABC):
     """
-    Classe abstraite pour un serveur MCP.
+    Classe abstraite pour un connecteur.
 
     Chaque implementation concrete doit definir :
-      - SERVER_ID   : identifiant unique (ex: "gmail", "brave-search")
-      - SERVER_NAME : nom affichable (ex: "Gmail", "Brave Search")
+      - CONNECTOR_ID   : identifiant unique (ex: "gmail", "brave-search")
+      - CONNECTOR_NAME : nom affichable (ex: "Gmail", "Brave Search")
       - CATEGORY    : categorie de la checklist
       - DESCRIPTION : description courte
 
     Et implementer les methodes abstraites.
     """
 
-    SERVER_ID: str = ""
-    SERVER_NAME: str = ""
+    CONNECTOR_ID: str = ""
+    CONNECTOR_NAME: str = ""
     CATEGORY: str = ""
     DESCRIPTION: str = ""
 
     def __init__(self, config: dict[str, Any] | None = None):
         self.config = config or {}
-        self._status = MCPStatus.DISABLED
-        self._tools: list[MCPToolDefinition] = []
-        self.logger = logging.getLogger(f"mcp.{self.SERVER_ID}")
+        self._status = ConnectorStatus.DISABLED
+        self._tools: list[ToolDefinition] = []
+        self.logger = logging.getLogger(f"connectors.{self.CONNECTOR_ID}")
 
     # -- Proprietes ---------------------------------------------------------
 
     @property
-    def status(self) -> MCPStatus:
+    def status(self) -> ConnectorStatus:
         return self._status
 
     @property
-    def info(self) -> MCPServerInfo:
-        return MCPServerInfo(
-            id=self.SERVER_ID,
-            name=self.SERVER_NAME,
+    def info(self) -> ConnectorInfo:
+        return ConnectorInfo(
+            id=self.CONNECTOR_ID,
+            name=self.CONNECTOR_NAME,
             category=self.CATEGORY,
             description=self.DESCRIPTION,
             status=self._status,
@@ -111,7 +111,7 @@ class BaseMCPServer(ABC):
 
     @property
     def is_connected(self) -> bool:
-        return self._status == MCPStatus.CONNECTED
+        return self._status == ConnectorStatus.CONNECTED
 
     @property
     def is_enabled(self) -> bool:
@@ -135,7 +135,7 @@ class BaseMCPServer(ABC):
         ...
 
     @abstractmethod
-    def tools(self) -> list[MCPToolDefinition]:
+    def tools(self) -> list[ToolDefinition]:
         """Retourner la liste des outils exposes par ce serveur."""
         ...
 
@@ -146,16 +146,16 @@ class BaseMCPServer(ABC):
         if self.is_connected:
             return True
         if not self.is_enabled:
-            self.logger.debug(f"MCP {self.SERVER_ID} is disabled.")
+            self.logger.debug(f"Connector {self.CONNECTOR_ID} is disabled.")
             return False
-        self._status = MCPStatus.CONNECTING
+        self._status = ConnectorStatus.CONNECTING
         try:
             success = await self.connect()
-            self._status = MCPStatus.CONNECTED if success else MCPStatus.ERROR
+            self._status = ConnectorStatus.CONNECTED if success else ConnectorStatus.ERROR
             return success
         except Exception as exc:
-            self.logger.error(f"Connection failed for {self.SERVER_ID}: {exc}")
-            self._status = MCPStatus.ERROR
+            self.logger.error(f"Connection failed for {self.CONNECTOR_ID}: {exc}")
+            self._status = ConnectorStatus.ERROR
             return False
 
     async def safe_disconnect(self) -> None:
@@ -163,9 +163,9 @@ class BaseMCPServer(ABC):
         try:
             await self.disconnect()
         except Exception as exc:
-            self.logger.warning(f"Error disconnecting {self.SERVER_ID}: {exc}")
+            self.logger.warning(f"Error disconnecting {self.CONNECTOR_ID}: {exc}")
         finally:
-            self._status = MCPStatus.DISCONNECTED
+            self._status = ConnectorStatus.DISCONNECTED
 
     async def execute_tool(self, tool_name: str, **kwargs: Any) -> Any:
         """
@@ -173,5 +173,5 @@ class BaseMCPServer(ABC):
         A surcharger dans les implementations concretes.
         """
         raise NotImplementedError(
-            f"Tool '{tool_name}' not implemented in {self.SERVER_ID}"
+            f"Tool '{tool_name}' not implemented in {self.CONNECTOR_ID}"
         )

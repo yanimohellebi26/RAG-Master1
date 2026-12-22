@@ -1,5 +1,5 @@
 """
-MCP Server -- Notion.
+Connecteur -- Notion.
 
 Connecter les notes personnelles Notion comme source de connaissances.
 Permet aussi de sauvegarder des syntheses de chat vers Notion.
@@ -12,7 +12,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp.base import BaseMCPServer, MCPToolDefinition, MCPStatus
+from connectors.base import BaseConnector, ToolDefinition, ConnectorStatus
 
 logger = logging.getLogger(__name__)
 
@@ -57,13 +57,13 @@ def map_tag_to_subject(tag: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# MCP Server
+# Connecteur
 # ---------------------------------------------------------------------------
 
 
-class NotionServer(BaseMCPServer):
-    SERVER_ID = "notion"
-    SERVER_NAME = "Notion"
+class NotionConnector(BaseConnector):
+    CONNECTOR_ID = "notion"
+    CONNECTOR_NAME = "Notion"
     CATEGORY = "content"
     DESCRIPTION = "Connecter les notes personnelles Notion comme source"
 
@@ -76,26 +76,26 @@ class NotionServer(BaseMCPServer):
         """Set an OAuth access token (used by OAuth flow)."""
         self._access_token = token
 
-    def tools(self) -> list[MCPToolDefinition]:
+    def tools(self) -> list[ToolDefinition]:
         return [
-            MCPToolDefinition(
+            ToolDefinition(
                 name="search_pages",
                 description="Rechercher dans les pages Notion",
                 parameters={"query": "str"},
                 required_params=["query"],
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="get_page",
                 description="Recuperer le contenu d'une page Notion",
                 parameters={"page_id": "str"},
                 required_params=["page_id"],
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="sync_pages",
                 description="Synchroniser les pages Notion vers ChromaDB",
                 parameters={"database_id": "str"},
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="create_page",
                 description="Creer une page de synthese dans Notion",
                 parameters={
@@ -131,7 +131,7 @@ class NotionServer(BaseMCPServer):
             self._client = NotionClient(auth=api_key)
             # Quick health check
             self._client.users.me()
-            self._status = MCPStatus.CONNECTED
+            self._status = ConnectorStatus.CONNECTED
             self.logger.info("Notion server connected")
             return True
         except Exception as exc:
@@ -141,7 +141,7 @@ class NotionServer(BaseMCPServer):
 
     async def disconnect(self) -> None:
         self._client = None
-        self._status = MCPStatus.DISCONNECTED
+        self._status = ConnectorStatus.DISCONNECTED
 
     async def health(self) -> bool:
         if not self._client:

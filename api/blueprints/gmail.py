@@ -51,12 +51,12 @@ def _check_llm_rate_limit(endpoint: str) -> str | None:
 def gmail_status():
     """Check Gmail service availability and connection status."""
     from core.config import CONFIG
-    mcp_cfg = CONFIG.get("mcp", {}).get("gmail", {})
+    connector_cfg = CONFIG.get("connectors", {}).get("gmail", {})
 
     return jsonify({
         "available": gmail_service.available,
         "connected": gmail_service.connected,
-        "enabled": mcp_cfg.get("enabled", False),
+        "enabled": connector_cfg.get("enabled", False),
         "address": gmail_service.address,
         "message": (
             "Gmail connecte et pret"
@@ -66,7 +66,7 @@ def gmail_status():
                 if not gmail_service.available
                 else (
                     "Service non active dans config.yaml"
-                    if not mcp_cfg.get("enabled", False)
+                    if not connector_cfg.get("enabled", False)
                     else "Non connecte — cliquez Connecter"
                 )
             )

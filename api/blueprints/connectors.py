@@ -1,14 +1,14 @@
 """
-MCP API Blueprint -- Endpoints pour gerer les serveurs MCP.
+Connectors API Blueprint -- Endpoints pour gerer les connecteurs.
 
 Routes :
-    GET  /api/mcp/servers          -- Liste de tous les serveurs MCP
-    GET  /api/mcp/servers/<id>     -- Details d'un serveur
-    GET  /api/mcp/categories       -- Liste des categories
-    POST /api/mcp/servers/<id>/connect    -- Connecter un serveur
-    POST /api/mcp/servers/<id>/disconnect -- Deconnecter un serveur
-    POST /api/mcp/servers/<id>/tool       -- Executer un outil
-    GET  /api/mcp/stats            -- Statistiques du registre
+    GET  /api/connectors          -- Liste de tous les connecteurs
+    GET  /api/connectors/<id>     -- Details d'un serveur
+    GET  /api/connectors/categories       -- Liste des categories
+    POST /api/connectors/<id>/connect    -- Connecter un serveur
+    POST /api/connectors/<id>/disconnect -- Deconnecter un serveur
+    POST /api/connectors/<id>/tool       -- Executer un outil
+    GET  /api/connectors/stats            -- Statistiques du registre
 """
 
 from __future__ import annotations
@@ -17,10 +17,10 @@ import asyncio
 import logging
 from flask import Blueprint, jsonify, request
 
-from mcp.registry import mcp_registry
+from connectors.registry import connector_registry
 
 logger = logging.getLogger(__name__)
-mcp_bp = Blueprint("mcp", __name__)
+connectors_bp = Blueprint("connectors", __name__)
 
 
 def _run_async(coro):
@@ -36,30 +36,30 @@ def _run_async(coro):
         return asyncio.run(coro)
 
 
-@mcp_bp.route("/mcp/servers", methods=["GET"])
+@connectors_bp.route("/connectors", methods=["GET"])
 def list_servers():
-    """Liste de tous les serveurs MCP avec leur statut."""
+    """Liste de tous les connecteurs avec leur statut."""
     category = request.args.get("category")
     if category:
-        servers = mcp_registry.list_by_category(category)
+        servers = connector_registry.list_by_category(category)
     else:
-        servers = mcp_registry.list_servers()
-    return jsonify({"servers": servers, "stats": mcp_registry.stats})
+        servers = connector_registry.list_servers()
+    return jsonify({"servers": servers, "stats": connector_registry.stats})
 
 
-@mcp_bp.route("/mcp/servers/<server_id>", methods=["GET"])
+@connectors_bp.route("/connectors/<server_id>", methods=["GET"])
 def get_server(server_id: str):
-    """Details d'un serveur MCP specifique."""
-    server = mcp_registry.get(server_id)
+    """Details d'un connecteur specifique."""
+    server = connector_registry.get(server_id)
     if not server:
         return jsonify({"error": f"Server '{server_id}' not found"}), 404
     return jsonify(server.info.to_dict())
 
 
-@mcp_bp.route("/mcp/categories", methods=["GET"])
+@connectors_bp.route("/connectors/categories", methods=["GET"])
 def list_categories():
-    """Liste des categories MCP avec le nombre de serveurs."""
-    servers = mcp_registry.list_servers()
+    """Liste des categories avec le nombre de serveurs."""
+    servers = connector_registry.list_servers()
     categories: dict[str, int] = {}
     for s in servers:
         cat = s["category"]
@@ -67,10 +67,10 @@ def list_categories():
     return jsonify({"categories": categories})
 
 
-@mcp_bp.route("/mcp/servers/<server_id>/connect", methods=["POST"])
+@connectors_bp.route("/connectors/<server_id>/connect", methods=["POST"])
 def connect_server(server_id: str):
-    """Connecter un serveur MCP."""
-    server = mcp_registry.get(server_id)
+    """Connecter un connecteur."""
+    server = connector_registry.get(server_id)
     if not server:
         return jsonify({"error": f"Server '{server_id}' not found"}), 404
     success = _run_async(server.ensure_connected())
@@ -81,10 +81,10 @@ def connect_server(server_id: str):
     })
 
 
-@mcp_bp.route("/mcp/servers/<server_id>/disconnect", methods=["POST"])
+@connectors_bp.route("/connectors/<server_id>/disconnect", methods=["POST"])
 def disconnect_server(server_id: str):
-    """Deconnecter un serveur MCP."""
-    server = mcp_registry.get(server_id)
+    """Deconnecter un connecteur."""
+    server = connector_registry.get(server_id)
     if not server:
         return jsonify({"error": f"Server '{server_id}' not found"}), 404
     _run_async(server.safe_disconnect())
@@ -94,10 +94,10 @@ def disconnect_server(server_id: str):
     })
 
 
-@mcp_bp.route("/mcp/servers/<server_id>/tool", methods=["POST"])
+@connectors_bp.route("/connectors/<server_id>/tool", methods=["POST"])
 def execute_tool(server_id: str):
-    """Executer un outil d'un serveur MCP."""
-    server = mcp_registry.get(server_id)
+    """Executer un outil d'un connecteur."""
+    server = connector_registry.get(server_id)
     if not server:
         return jsonify({"error": f"Server '{server_id}' not found"}), 404
 
@@ -121,7 +121,7 @@ def execute_tool(server_id: str):
         return jsonify({"error": str(exc)}), 500
 
 
-@mcp_bp.route("/mcp/stats", methods=["GET"])
-def mcp_stats():
-    """Statistiques globales du registre MCP."""
-    return jsonify(mcp_registry.stats)
+@connectors_bp.route("/connectors/stats", methods=["GET"])
+def connector_stats():
+    """Statistiques globales du registre."""
+    return jsonify(connector_registry.stats)

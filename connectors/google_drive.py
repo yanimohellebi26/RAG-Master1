@@ -1,5 +1,5 @@
 """
-MCP Server -- Google Drive.
+Connecteur -- Google Drive.
 
 Acces aux documents partages (slides, annales, PDF).
 Synchronise les fichiers d'un dossier Drive vers ChromaDB.
@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from mcp.base import BaseMCPServer, MCPToolDefinition, MCPStatus
+from connectors.base import BaseConnector, ToolDefinition, ConnectorStatus
 
 logger = logging.getLogger(__name__)
 
@@ -64,13 +64,13 @@ SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 
 
 # ---------------------------------------------------------------------------
-# MCP Server
+# Connecteur
 # ---------------------------------------------------------------------------
 
 
-class GoogleDriveServer(BaseMCPServer):
-    SERVER_ID = "google-drive"
-    SERVER_NAME = "Google Drive"
+class GoogleDriveConnector(BaseConnector):
+    CONNECTOR_ID = "google-drive"
+    CONNECTOR_NAME = "Google Drive"
     CATEGORY = "content"
     DESCRIPTION = "Acces aux documents partages (slides, annales, PDF)"
 
@@ -78,20 +78,20 @@ class GoogleDriveServer(BaseMCPServer):
         super().__init__(config)
         self._service: Any = None  # googleapiclient Resource
 
-    def tools(self) -> list[MCPToolDefinition]:
+    def tools(self) -> list[ToolDefinition]:
         return [
-            MCPToolDefinition(
+            ToolDefinition(
                 name="list_files",
                 description="Lister les fichiers d'un dossier Drive",
                 parameters={"folder_id": "str", "query": "str"},
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="get_file_content",
                 description="Telecharger et extraire le texte d'un fichier",
                 parameters={"file_id": "str"},
                 required_params=["file_id"],
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="sync_folder",
                 description="Synchroniser un dossier Drive vers ChromaDB",
                 parameters={"folder_id": "str", "subject": "str"},
@@ -124,7 +124,7 @@ class GoogleDriveServer(BaseMCPServer):
             self._service = build_service("drive", "v3", credentials=creds)
             # Quick health check
             self._service.about().get(fields="user").execute()
-            self._status = MCPStatus.CONNECTED
+            self._status = ConnectorStatus.CONNECTED
             self.logger.info("Google Drive server connected")
             return True
         except Exception as exc:
@@ -134,7 +134,7 @@ class GoogleDriveServer(BaseMCPServer):
 
     async def disconnect(self) -> None:
         self._service = None
-        self._status = MCPStatus.DISCONNECTED
+        self._status = ConnectorStatus.DISCONNECTED
 
     async def health(self) -> bool:
         if not self._service:

@@ -1,8 +1,8 @@
 """
-Notion Service -- Interface haut-niveau pour le MCP Notion.
+Notion Service -- Interface haut-niveau pour le connecteur Notion.
 
 Utilise par le blueprint /api/notion pour exposer les fonctionnalites
-sans coupler directement Flask au MCP server.
+sans coupler directement Flask au connecteur.
 """
 
 from __future__ import annotations
@@ -10,8 +10,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp.servers.content.notion import (
-    NotionServer,
+from connectors.notion import (
+    NotionConnector,
     NOTION_AVAILABLE,
     map_subject_to_tag,
 )
@@ -23,18 +23,18 @@ class NotionService:
     """Service singleton for Notion operations."""
 
     def __init__(self) -> None:
-        self._server: NotionServer | None = None
+        self._server: NotionConnector | None = None
 
     @property
     def available(self) -> bool:
         return NOTION_AVAILABLE
 
     @property
-    def server(self) -> NotionServer:
+    def server(self) -> NotionConnector:
         if self._server is None:
             from core.config import CONFIG
-            mcp_cfg = CONFIG.get("mcp", {}).get("notion", {})
-            self._server = NotionServer(config=mcp_cfg)
+            connector_cfg = CONFIG.get("connectors", {}).get("notion", {})
+            self._server = NotionConnector(config=connector_cfg)
         return self._server
 
     @property

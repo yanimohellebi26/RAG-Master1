@@ -1,5 +1,5 @@
 """
-MCP Server -- YouTube Transcript.
+Connecteur -- YouTube Transcript.
 
 Deux modes :
   1. **Enrichissement** : indexer la transcription dans ChromaDB pour enrichir
@@ -14,7 +14,7 @@ import re
 import logging
 from typing import Any
 
-from mcp.base import BaseMCPServer, MCPToolDefinition, MCPStatus
+from connectors.base import BaseConnector, ToolDefinition, ConnectorStatus
 
 logger = logging.getLogger(__name__)
 
@@ -131,22 +131,22 @@ def clean_transcript(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# MCP Server
+# Connecteur
 # ---------------------------------------------------------------------------
 
 
-class YouTubeTranscriptServer(BaseMCPServer):
-    SERVER_ID = "youtube-transcript"
-    SERVER_NAME = "YouTube Transcript"
+class YouTubeTranscriptConnector(BaseConnector):
+    CONNECTOR_ID = "youtube-transcript"
+    CONNECTOR_NAME = "YouTube Transcript"
     CATEGORY = "content"
     DESCRIPTION = (
         "Transcrire les cours video YouTube, les indexer dans ChromaDB, "
         "ou les analyser avec l'IA (resume, concepts cles, clarification)"
     )
 
-    def tools(self) -> list[MCPToolDefinition]:
+    def tools(self) -> list[ToolDefinition]:
         return [
-            MCPToolDefinition(
+            ToolDefinition(
                 name="get_transcript",
                 description="Recuperer la transcription brute d'une video YouTube",
                 parameters={
@@ -155,7 +155,7 @@ class YouTubeTranscriptServer(BaseMCPServer):
                 },
                 required_params=["video_url"],
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="index_transcript",
                 description=(
                     "Indexer la transcription dans ChromaDB pour enrichir "
@@ -168,7 +168,7 @@ class YouTubeTranscriptServer(BaseMCPServer):
                 },
                 required_params=["video_url", "subject"],
             ),
-            MCPToolDefinition(
+            ToolDefinition(
                 name="analyze_video",
                 description=(
                     "Analyse complete : transcription + resume + concepts cles "
@@ -189,12 +189,12 @@ class YouTubeTranscriptServer(BaseMCPServer):
                 "run: pip install youtube-transcript-api"
             )
             return False
-        self._status = MCPStatus.CONNECTED
+        self._status = ConnectorStatus.CONNECTED
         self.logger.info("YouTube Transcript server connected")
         return True
 
     async def disconnect(self) -> None:
-        self._status = MCPStatus.DISCONNECTED
+        self._status = ConnectorStatus.DISCONNECTED
 
     async def health(self) -> bool:
         return YT_TRANSCRIPT_AVAILABLE

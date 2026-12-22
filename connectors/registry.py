@@ -1,14 +1,14 @@
 """
-MCP Registry -- Enregistrement et gestion centralisee des serveurs MCP.
+Connector registry -- Enregistrement et gestion centralisee des connecteurs.
 
 Usage:
-    from mcp import mcp_registry
+    from connectors import connector_registry
 
-    mcp_registry.register(GmailServer)
-    mcp_registry.configure_all(config)
+    connector_registry.register(GmailConnector)
+    connector_registry.configure_all(config)
 
-    servers = mcp_registry.list_servers()
-    gmail = mcp_registry.get("gmail")
+    servers = connector_registry.list_servers()
+    gmail = connector_registry.get("gmail")
 """
 
 from __future__ import annotations
@@ -16,49 +16,49 @@ from __future__ import annotations
 import logging
 from typing import Any, Type
 
-from mcp.base import BaseMCPServer, MCPStatus
+from connectors.base import BaseConnector, ConnectorStatus
 
 logger = logging.getLogger(__name__)
 
 
-class MCPRegistry:
-    """Registre central de tous les serveurs MCP disponibles."""
+class ConnectorRegistry:
+    """Registre central de tous les connecteurs disponibles."""
 
     def __init__(self) -> None:
-        self._server_classes: dict[str, Type[BaseMCPServer]] = {}
-        self._instances: dict[str, BaseMCPServer] = {}
+        self._server_classes: dict[str, Type[BaseConnector]] = {}
+        self._instances: dict[str, BaseConnector] = {}
         self._global_config: dict[str, Any] = {}
 
     # -- Enregistrement -----------------------------------------------------
 
-    def register(self, server_class: Type[BaseMCPServer]) -> None:
-        """Enregistrer une classe de serveur MCP."""
-        server_id = server_class.SERVER_ID
+    def register(self, server_class: Type[BaseConnector]) -> None:
+        """Enregistrer une classe de connecteur."""
+        server_id = server_class.CONNECTOR_ID
         if not server_id:
-            raise ValueError(f"SERVER_ID manquant pour {server_class.__name__}")
+            raise ValueError(f"CONNECTOR_ID manquant pour {server_class.__name__}")
         if server_id in self._server_classes:
-            logger.warning(f"MCP server '{server_id}' already registered, overwriting.")
+            logger.warning(f"Connector '{server_id}' already registered, overwriting.")
         self._server_classes[server_id] = server_class
-        logger.debug(f"Registered MCP server: {server_id}")
+        logger.debug(f"Registered Connector: {server_id}")
 
     # -- Configuration ------------------------------------------------------
 
-    def configure_all(self, mcp_config: dict[str, Any]) -> None:
+    def configure_all(self, connectors_config: dict[str, Any]) -> None:
         """
-        Configurer tous les serveurs a partir de la section 'mcp' du config.yaml.
+        Configurer tous les serveurs a partir de la section 'connectors' du config.yaml.
 
-        Attendu: mcp_config = {"gmail": {"enabled": true, ...}, ...}
+        Attendu: connectors_config = {"gmail": {"enabled": true, ...}, ...}
         """
-        self._global_config = mcp_config
+        self._global_config = connectors_config
         for server_id, server_class in self._server_classes.items():
-            server_cfg = mcp_config.get(server_id, {})
+            server_cfg = connectors_config.get(server_id, {})
             self._instances[server_id] = server_class(config=server_cfg)
             status = "enabled" if server_cfg.get("enabled") else "disabled"
-            logger.info(f"MCP {server_id}: {status}")
+            logger.info(f"Connector {server_id}: {status}")
 
     # -- Acces aux serveurs -------------------------------------------------
 
-    def get(self, server_id: str) -> BaseMCPServer | None:
+    def get(self, server_id: str) -> BaseConnector | None:
         """Recuperer l'instance d'un serveur par son ID."""
         return self._instances.get(server_id)
 
@@ -72,10 +72,10 @@ class MCPRegistry:
             else:
                 result.append({
                     "id": server_id,
-                    "name": server_class.SERVER_NAME,
+                    "name": server_class.CONNECTOR_NAME,
                     "category": server_class.CATEGORY,
                     "description": server_class.DESCRIPTION,
-                    "status": MCPStatus.DISABLED.value,
+                    "status": ConnectorStatus.DISABLED.value,
                     "tools": [],
                 })
         return result
@@ -84,11 +84,11 @@ class MCPRegistry:
         """Filtrer les serveurs par categorie."""
         return [s for s in self.list_servers() if s["category"] == category]
 
-    def get_enabled(self) -> list[BaseMCPServer]:
+    def get_enabled(self) -> list[BaseConnector]:
         """Retourner uniquement les serveurs actives."""
         return [s for s in self._instances.values() if s.is_enabled]
 
-    def get_connected(self) -> list[BaseMCPServer]:
+    def get_connected(self) -> list[BaseConnector]:
         """Retourner uniquement les serveurs connectes."""
         return [s for s in self._instances.values() if s.is_connected]
 
@@ -99,7 +99,7 @@ class MCPRegistry:
         results = {}
         for server in self.get_enabled():
             success = await server.ensure_connected()
-            results[server.SERVER_ID] = success
+            results[server.CONNECTOR_ID] = success
         return results
 
     async def disconnect_all(self) -> None:
@@ -124,4 +124,4 @@ class MCPRegistry:
 
 # -- Singleton global -------------------------------------------------------
 
-mcp_registry = MCPRegistry()
+connector_registry = ConnectorRegistry()
