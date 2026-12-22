@@ -65,7 +65,7 @@ python -m pytest -q -m "not slow"                     # sans l'évaluation compl
 python -m pytest tests/test_rag.py::TestRetrieval -v  # un groupe précis
 ```
 
-Sans `OPENAI_API_KEY`, les tests qui appellent OpenAI sont sautés ; les autres
+Sans clé LLM, les tests qui appellent un modèle sont sautés ; les autres
 (BM25, utilitaires d'indexation, métriques, test de bout en bout hors ligne
 `tests/test_offline_pipeline.py`) s'exécutent toujours.
 
@@ -74,11 +74,10 @@ Sans `OPENAI_API_KEY`, les tests qui appellent OpenAI sont sautés ; les autres
 ## Vérifier l'état de l'index
 
 ```python
-from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
+from core.llm import get_embeddings
 
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-vs = Chroma(persist_directory="./chroma_db", embedding_function=embeddings)
+vs = Chroma(persist_directory="./chroma_db", embedding_function=get_embeddings())
 
 all_docs = vs.get(include=["metadatas"])
 print(f"Total chunks: {len(all_docs['ids'])}")
@@ -101,7 +100,8 @@ core/indexer.py              # Indexation (complète ou incrémentale)
 └── main()
 core/watcher.py              # Mode surveillance
 core/retrieval.py            # Reformulation, BM25, recherche hybride, re-ranking, compression
-evaluation/evaluator.py      # Jeu d'évaluation et métriques
+evaluation/evaluator.py      # Évaluation sur vos cours : questions et métriques
+evaluation/benchmark.py      # Banc d'essai reproductible sur le corpus public
 scripts/index.py             # CLI : python -m scripts.index [-i|-f|-w]
 scripts/evaluate.py          # CLI : python -m scripts.evaluate
 tests/                       # Suite pytest
@@ -120,9 +120,9 @@ python -m scripts.index --force   # réindexation complète
 Vérifier aussi `excluded_patterns` dans `config.yaml` : un fichier situé dans un dossier
 exclu (`.git`, `venv`, `node_modules`...) n'est pas indexé.
 
-### Les tests OpenAI sont sautés
+### Des tests sont sautés
 
-Définir `OPENAI_API_KEY` dans l'environnement ou dans `.env`, puis installer les
+Définir une clé LLM (`VERTEX_API_KEY` et `VERTEX_PROJECT`, ou `OPENAI_API_KEY`) dans `.env`, puis installer les
 dépendances : `pip install -r requirements.txt`.
 
 ---
@@ -141,7 +141,8 @@ python web_app.py                # API Flask (port 5000)
 cd frontend && npm run dev       # interface React (port 5173)
 
 # Évaluation
-python -m scripts.evaluate
+python -m scripts.evaluate                # sur vos cours
+python -m evaluation.benchmark report      # tableaux du banc d'essai public, sans clé
 
 # Tests
 python -m pytest -q
@@ -149,4 +150,4 @@ python -m pytest -q
 
 ---
 
-**Intégrations MCP :** [MCP_INTEGRATION.md](MCP_INTEGRATION.md)
+**Serveur MCP :** [MCP.md](MCP.md)

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml)
 
-**Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)** — version statique hors
-ligne : recherche BM25 dans le navigateur sur trois fiches d'exemple, réponses extractives,
-sans modèle de langage ni clé API (détails dans « [Démo et déploiement](#démo-et-déploiement) »).
+**Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)** — recherche BM25 dans le
+navigateur sur trois fiches d'exemple, puis réponse rédigée par Gemini 3.5 Flash-Lite à partir
+des passages retrouvés (détails dans « [Démo et déploiement](#démo-et-déploiement) »).
 
 Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pour répondre aux questions sur les cours du **Master 1 Informatique** — Université de Bourgogne.
 
@@ -27,11 +27,16 @@ Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pou
 - **Flashcards** — Cartes de révision recto-verso
 - **Mind Map** — Carte mentale structurée
 
-### Serveurs MCP intégrés
-- **YouTube Transcript** — Indexation de cours vidéo
-- **Brave Search, Arxiv, Wikipedia** — Recherche externe
-- **Gmail, Google Drive, Notion** — Acquisition de contenu
+### Connecteurs
+- **YouTube** — transcription, résumé et indexation de cours vidéo
+- **Notion, Google Drive** — import et indexation de documents
+- **Gmail** — lecture, résumé, classement et rédaction de mails
 
+Notion, Google Drive et Gmail demandent vos identifiants.
+
+### Serveur MCP
+`mcp_server.py`, écrit avec le SDK officiel, expose la recherche de cours (`search_courses`,
+`list_subjects`) aux clients MCP. Voir [docs/MCP.md](docs/MCP.md).
 
 ## Architecture
 
@@ -48,7 +53,7 @@ Gemini 3.5 Flash (Vertex AI)  GitHub Copilot SDK
                     |
         +----------+----------+
         |                     |
-   ChromaDB              Serveurs MCP
+   ChromaDB               Connecteurs
   (Vector Store)      (YouTube, Gmail, ...)
 ```
 
@@ -149,24 +154,28 @@ core/                  # Modules principaux
 ├── config.py          # Configuration centralisee
 ├── indexer.py         # Indexation documents -> ChromaDB
 ├── retrieval.py       # Pipeline RAG ameliore
+├── corpus.py          # Passages d'un dossier, sans base vectorielle ni cle
+├── llm.py             # Choix du fournisseur (Vertex AI ou OpenAI)
 ├── validators.py      # Validation des entrees
 └── exceptions.py      # Exceptions personnalisees
 api/                   # Endpoints Flask (blueprints)
 evaluation/            # Systeme d'evaluation automatique
-├── evaluator.py       # Metriques et evaluation
+├── evaluator.py       # Metriques et evaluation sur vos cours
+├── benchmark.py       # Banc d'essai reproductible (corpus public)
+├── corpus/            # 82 articles de Wikipedia (CC BY-SA)
+├── questions/         # 80 questions, avec passage source
+└── results/           # Reponses et notes brutes
 tools/                 # Integrations externes
 ├── copilot.py         # GitHub Copilot SDK
-mcp/                   # Serveurs MCP
-├── base.py            # Classe de base MCP
-├── registry.py        # Registre des serveurs
-└── discovery.py       # Decouverte automatique
+connectors/            # Connecteurs YouTube, Notion, Google Drive, Gmail
+mcp_server.py          # Serveur MCP (SDK officiel) : recherche de cours
 tests/                 # Tests unitaires et integration
 frontend/              # Interface React (Vite)
-├── src/demo/          # Démo hors ligne : BM25 dans le navigateur, données exportées
+├── src/demo/          # Démo en ligne : BM25 dans le navigateur, données exportées
 scripts/               # Scripts utilitaires (index, evaluate, verify, export_demo)
 examples/corpus/       # Corpus d'exemple (3 fiches rédigées pour la démo)
 docs/                  # Documentation du projet
-config.yaml            # Configuration indexation & MCP
+config.yaml            # Configuration indexation et connecteurs
 web_app.py             # Serveur Flask
 ```
 
@@ -176,95 +185,141 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé, la suite tourne entièrement hors ligne : 38 tests passent
-(BM25, utilitaires d'indexation, métriques de recherche, un test de bout en bout
-corpus d'exemple → ChromaDB → `POST /api/chat` avec un embedding lexical et un
-modèle de chat factices, voir `tests/test_offline_pipeline.py`, les restrictions
-du mode démo, voir `tests/test_demo_mode.py`, et la fraîcheur des données de la démo
-hors ligne, voir `tests/test_demo_export.py`, et le choix du fournisseur LLM avec des
-réponses HTTP simulées, voir `tests/test_llm.py`). Les 13 tests qui appellent un LLM sont
-sautés ; ils s'exécutent avec l'un ou l'autre fournisseur configuré dans `.env` (51 tests
-passés avec Gemini via Vertex AI le 14 décembre 2026).
+Sans clé, la suite tourne entièrement hors ligne (85 tests) : BM25, indexation, un parcours
+de bout en bout du corpus d'exemple à `POST /api/chat` avec des modèles factices, mode démo,
+notation de l'évaluation, connecteurs, serveur MCP appelé par le client du SDK officiel, et
+accord entre les tableaux de ce README et les résultats bruts. Les 13 tests qui appellent un LLM
+sont alors sautés ; ils s'exécutent si `.env` contient une clé.
 
 ```bash
 # Un groupe de tests précis
 python -m pytest tests/test_rag.py::TestRetrieval -v
 
-# Frontend : portage JavaScript de BM25 de la démo hors ligne (13 tests, node --test)
+# Frontend : BM25 en JavaScript, fonction de réponse, formules (29 tests, node --test)
 cd frontend && npm test
 ```
 
 ## Évaluation
 
+### Banc d'essai public
+
+Quatre façons de répondre aux mêmes 80 questions, sur un corpus que chacun peut réutiliser :
+82 articles de Wikipédia en français couvrant les 10 matières (version figée,
+[CC BY-SA](evaluation/corpus/README.md)). 60 questions ont leur réponse dans le corpus, avec le
+passage exact annoté ; 20 n'y ont pas de réponse, et servent à voir si l'assistant prévient.
+
+**À retenir :**
+
+- **La recherche hybride ne gagne pas.** Elle fait mieux que BM25, mais place le bon passage
+  moins haut que la recherche sémantique seule. BM25 pénalise la fusion sur ces questions, qui
+  reformulent le cours au lieu d'en reprendre les mots.
+- **Pour la réponse finale, hybride et sémantique font jeu égal** : avec 10 passages, le bon est
+  presque toujours fourni au modèle.
+- **Le modèle seul répond déjà bien.** Wikipédia fait très probablement partie de ses données
+  d'entraînement ; l'écart serait sans doute plus grand sur des cours inédits.
+- **L'assistant ne prévient pas toujours** quand le cours ne contient pas la réponse : 3 ou 4
+  fois sur 20, il répond de mémoire sans le dire.
+
+<!-- TABLEAUX:DEBUT -->
+**Recherche** (60 questions avec passage annoté, embeddings `gemini-embedding-001`)
+
+| Recherche | Rappel@1 | Rappel@3 | Rappel@5 | Rappel@10 | MRR@10 |
+|---|---|---|---|---|---|
+| BM25 seul | 48,3 % [35,0 ; 61,7] | 66,7 % [55,0 ; 78,3] | 75,0 % [63,3 ; 85,0] | 85,0 % [75,0 ; 93,3] | 0,596 [0,491 ; 0,698] |
+| Sémantique seule (MMR) | 83,3 % [73,3 ; 91,7] | 98,3 % [95,0 ; 100,0] | 98,3 % [95,0 ; 100,0] | 98,3 % [95,0 ; 100,0] | 0,906 [0,847 ; 0,958] |
+| Sémantique, similarité simple | 83,3 % [73,3 ; 91,7] | 95,0 % [88,3 ; 100,0] | 100,0 % [100,0 ; 100,0] | 100,0 % [100,0 ; 100,0] | 0,901 [0,843 ; 0,956] |
+| Hybride (BM25 + MMR) | 66,7 % [55,0 ; 78,3] | 91,7 % [85,0 ; 98,3] | 96,7 % [91,7 ; 100,0] | 98,3 % [95,0 ; 100,0] | 0,792 [0,714 ; 0,867] |
+
+**Réponses** (génération `gemini-3.5-flash`, juge `gemini-3.8-flash`, 10 passages)
+
+| Variante | Complétude (n = 60) | Fidélité au contexte (n = 60) | Absence signalée (n = 20) |
+|---|---|---|---|
+| LLM sans recherche | 88,7 % [81,7 ; 94,8] | — | — |
+| BM25 seul | 97,3 % [93,0 ; 100,0] | 95,2 % [92,2 ; 97,8] | 85,0 % [70,0 ; 100,0] |
+| Sémantique seule (MMR) | 100,0 % [100,0 ; 100,0] | 97,8 % [95,7 ; 99,5] | 80,0 % [60,0 ; 95,0] |
+| Hybride (BM25 + MMR) | 100,0 % [100,0 ; 100,0] | 98,8 % [97,3 ; 99,8] | 85,0 % [70,0 ; 100,0] |
+
+**Écarts appariés** (mêmes questions, première variante moins seconde)
+
+| Comparaison | Écart moyen | n | Intervalle hors de zéro |
+|---|---|---|---|
+| Rappel@10 : hybride − BM25 seul | +13,3 pts [+5,0 ; +23,3] | 60 | oui |
+| MRR (× 100) : hybride − BM25 seul | +19,6 pts [+12,6 ; +26,8] | 60 | oui |
+| Rappel@10 : hybride − Sémantique seule (MMR) | +0,0 pts [+0,0 ; +0,0] | 60 | non |
+| MRR (× 100) : hybride − Sémantique seule (MMR) | -11,3 pts [-18,0 ; -4,9] | 60 | oui |
+| Complétude : hybride − LLM sans recherche | +11,3 pts [+5,2 ; +18,3] | 60 | oui |
+| Complétude : hybride − BM25 seul | +2,7 pts [+0,0 ; +7,0] | 60 | non |
+| Complétude : hybride − Sémantique seule (MMR) | +0,0 pts [+0,0 ; +0,0] | 60 | non |
+
+Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 10000 tirages).
+
+**Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
+
+| Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |
+|---|---|---|---|---|---|---|
+| Complétude | 40 | 1 | 0,003 | 0,110 | 0,20 | 98,0 % à 98,5 % |
+| Fidélité | 20 | 2 | 0,008 | 0,110 | 0,20 | 97,2 % à 98,2 % |
+
+**Contrôle négatif** : 30 réponses à une autre question, soumises au même juge ; 30 ont reçu 0 en complétude (moyenne 0,0 %).
+<!-- TABLEAUX:FIN -->
+
+- **Rappel@k** : part des questions dont le passage annoté est dans les k premiers résultats.
+  **MRR** : moyenne de 1 / rang de ce passage.
+- **Complétude** : la réponse couvre-t-elle la réponse attendue ? **Fidélité** : s'appuie-t-elle
+  sur les passages fournis ? **Absence signalée** : dit-elle que le cours ne contient pas
+  l'information ? Les trois sont notées de 0 à 1 par un juge LLM.
+- Reformulation de la question, re-ranking et compression sont coupés, pour ne comparer que la
+  recherche. L'application, elle, reformule par défaut.
+
+Reproduire :
+
+```bash
+python -m evaluation.benchmark report   # recalcule ces tableaux depuis les JSON, sans clé
+python -m evaluation.benchmark all --fresh   # refait tout : index, réponses, notes (clé Vertex)
+```
+
+Un nouveau passage complet fait environ 1 100 appels et coûte à peu près 6,50 $ aux tarifs Vertex AI
+de décembre 2026. Les réponses du modèle varient d'un passage à l'autre, donc les chiffres aussi.
+Données brutes : `evaluation/results/` (écart-type du juge pour chaque réponse dans
+`stability_by_answer.csv`).
+
+### Limites
+
+- **Juge de la même famille que le générateur** (Gemini tous les deux) : un biais commun reste
+  possible. Aucune note n'a été vérifiée par un humain de façon systématique.
+- **Questions et passages écrits par un agent IA**, puis contrôlés par script (le passage existe
+  mot pour mot dans le corpus), pas par un enseignant.
+- **Notes proches du maximum** : avec le bon passage, ces questions précises sont faciles. La
+  complétude ne départage donc pas les recherches, et la stabilité du juge est mesurée surtout
+  sur de bonnes réponses ; elle peut être moindre sur des réponses moyennes.
+- **Un seul passage annoté par question** : un autre passage peut aussi contenir la réponse, ce
+  qui sous-estime un peu le rappel. BM25 obtient ainsi 1 en complétude sur 6 des 9 questions dont
+  il n'a pas retrouvé le passage, grâce à un autre passage ou à la mémoire du modèle.
+
+### Évaluer vos propres cours
+
 ```bash
 python -m scripts.evaluate     # ou bouton « Lancer l'évaluation » de la page Évaluation
 ```
 
-Le jeu d'évaluation (`EVAL_DATASET` dans `evaluation/evaluator.py`) compte 13 questions
-couvrant 10 matières, chacune avec une réponse attendue et des mots-clés. Configuration :
-10 sources, reformulation de la requête et recherche hybride, sans re-ranking ni
-compression ; génération et jugement par le modèle du fournisseur configuré (température
-0 pour le juge). Les résultats ci-dessous ont été obtenus avec OpenAI : `gpt-4o-mini` et
-embeddings `text-embedding-3-small`.
+Cette évaluation pose 13 questions générales, sur 9 des 10 matières (aucune sur SGBD Graphes),
+à l'index de vos documents, avec les réglages de l'application. Sept métriques (poids dans
+`core/constants.py`) : fidélité, pertinence et complétude notées par le juge, similarité avec la
+réponse attendue, mots-clés dans la réponse et dans les documents, matière des documents. Un appel
+au juge en échec ou une note illisible est une mesure manquante, comptée à part et exclue des
+moyennes.
 
-| Métrique | Calcul |
-|---|---|
-| Fidélité | juge LLM : la réponse s'appuie-t-elle sur le contexte récupéré ? |
-| Pertinence | juge LLM : la réponse traite-t-elle la question ? |
-| Complétude | juge LLM : la réponse couvre-t-elle la réponse attendue ? |
-| Similarité sémantique | cosinus entre les embeddings de la réponse générée et de la réponse attendue |
-| Mots-clés (réponse) | part des mots-clés attendus présents dans la réponse |
-| Matière retrouvée | part des documents récupérés étiquetés avec la matière attendue |
-| Mots-clés (recherche) | part des mots-clés attendus présents dans les documents récupérés |
-| Score global | moyenne pondérée des sept métriques (poids dans `core/constants.py`) |
+### Anciens résultats (9 février 2026)
 
-### Résultats du 9 février 2026
+`eval_results/eval_latest.json`, affiché par la page Évaluation de la démo : score global de
+84,2 % sur les 13 questions, avec `gpt-4o-mini` comme générateur et comme juge. **Ce chiffre
+n'est ni reproductible ni comparable aux nouveaux** : le corpus des cours n'est pas publié, et
+l'ancienne notation coupait le contexte du juge à 10 000 caractères (dépassés pour 7 questions
+sur 13), comptait un appel en échec comme un 0 et donnait un demi-point sur les 4 premières
+lettres d'un mot-clé. Il récompensait aussi les réponses de mémoire : la question sur SOLID
+obtenait 0 % de fidélité et 100 % de complétude.
 
-Source : `eval_results/eval_latest.json` (13 questions). Ces chiffres ont été mesurés sur le
-corpus complet des cours du Master, qui n'est pas publié dans ce dépôt : ils ne sont pas
-reproductibles avec le seul corpus d'exemple.
-
-| Score global | Fidélité | Pertinence | Complétude | Similarité sémantique | Mots-clés (réponse) | Matière retrouvée | Mots-clés (recherche) | Latence moyenne |
-|---|---|---|---|---|---|---|---|---|
-| 84,2 % | 90,8 % | 100 % | 95,4 % | 72,5 % | 85,3 % | 41,5 % | 70,1 % | 11,6 s |
-
-<details>
-<summary>Détail par question</summary>
-
-| # | Matière | Question | Fidélité | Pertinence | Complétude | Sim. sémantique | Matière retrouvée | Latence |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Algorithmique | Quelle est la complexite temporelle du tri par fusion (merge sort) ? | 100 % | 100 % | 100 % | 42 % | 100 % | 8.4 s |
-| 2 | Algorithmique | Qu'est-ce qu'un algorithme glouton et donner un exemple ? | 100 % | 100 % | 70 % | 68 % | 50 % | 13.5 s |
-| 3 | Intelligence Artificielle | Quelle est la difference entre l'apprentissage supervise et non supervise ? | 100 % | 100 % | 100 % | 66 % | 100 % | 11.1 s |
-| 4 | Intelligence Artificielle | Qu'est-ce que la descente de gradient ? | 100 % | 100 % | 100 % | 79 % | 90 % | 10.8 s |
-| 5 | Logique & Prolog | Qu'est-ce que l'unification en Prolog ? | 100 % | 100 % | 100 % | 79 % | 100 % | 16.0 s |
-| 6 | Logique & Prolog | Expliquer le principe de resolution en logique des predicats. | 100 % | 100 % | 70 % | 69 % | 100 % | 15.0 s |
-| 7 | Systemes Distribues | Qu'est-ce que le paradigme MapReduce et comment fonctionne-t-il ? | 100 % | 100 % | 100 % | 81 % | 0 % | 12.2 s |
-| 8 | Systemes Distribues | Expliquer le consensus dans les systemes distribues. | 100 % | 100 % | 100 % | 75 % | 0 % | 10.8 s |
-| 9 | Cloud & Reseaux | Quelles sont les couches du modele OSI et a quoi servent-elles ? | 100 % | 100 % | 100 % | 86 % | 0 % | 11.6 s |
-| 10 | Genie Logiciel | Quels sont les principes SOLID en genie logiciel ? | 0 % | 100 % | 100 % | 67 % | 0 % | 12.1 s |
-| 11 | Conception Web Avancee | Qu'est-ce que le pattern MVC ? | 80 % | 100 % | 100 % | 71 % | 0 % | 11.2 s |
-| 12 | Analyse Exploratoire de Donnees | Qu'est-ce que l'ACP (Analyse en Composantes Principales) ? | 100 % | 100 % | 100 % | 82 % | 0 % | 8.1 s |
-| 13 | Systemes de Gestion de Donnees | Qu'est-ce que la normalisation dans les bases de donnees relationnelles ? | 100 % | 100 % | 100 % | 76 % | 0 % | 10.3 s |
-
-</details>
-
-![Page Évaluation de l'interface, affichant ces résultats](docs/screenshots/evaluation.png)
-
-### Limites constatées
-
-- **Matière retrouvée à 0 % pour 7 questions sur 13.** Pour plusieurs d'entre elles les
-  sources récupérées portent pourtant sur le bon sujet (par exemple `Ch7-MapReduce.pdf`
-  pour la question MapReduce) : l'écart vient vraisemblablement de l'étiquetage des
-  dossiers de cours plutôt que de la recherche elle-même. Non vérifié, le corpus n'étant
-  pas dans le dépôt.
-- **Le juge est instable sur la fidélité.** Les exports antérieurs du même jeu de questions
-  (`eval_results/file*.csv`, configuration non enregistrée) donnent une fidélité moyenne
-  de 31,5 %, 61,5 %, 64,6 % et 80,8 %, avec des questions qui passent de 0 % à 100 %
-  d'une exécution à l'autre. Le même modèle génère et juge les réponses, et un appel au
-  juge en échec compte pour 0 : le chiffre de fidélité est à lire avec prudence.
-- **La pertinence vaut 100 % partout** : sur ce jeu de questions, la métrique ne
-  discrimine pas.
+![Page Évaluation de l'interface, affichant ces anciens résultats](docs/screenshots/evaluation.png)
 
 ## Configuration avancee
 
@@ -277,16 +332,16 @@ embedding_model: text-embedding-3-small
 supported_extensions: [.pdf, .txt, .csv]
 ```
 
-### Serveurs MCP (`config.yaml`)
+### Connecteurs (`config.yaml`)
 
 ```yaml
-mcp:
+connectors:
   youtube-transcript:
     enabled: true
     default_language: fr
-  brave-search:
+  google-drive:
     enabled: false
-    # api_key: ""
+    credentials_path: ./credentials/gdrive_service_account.json
 ```
 
 ### Variables d'environnement
@@ -297,6 +352,7 @@ mcp:
 | `VERTEX_PROJECT` | Projet Google Cloud de la clé Vertex | avec `VERTEX_API_KEY` | - |
 | `VERTEX_LOCATION` | Région Vertex AI | Non | `global` |
 | `GEMINI_MODEL` | Modèle de chat Gemini | Non | `gemini-3.5-flash` |
+| `JUDGE_MODEL` | Modèle qui note les réponses de l'évaluation | Non | `gemini-3.8-flash` (Vertex), `gpt-4o-mini` (OpenAI) |
 | `OPENAI_API_KEY` | Cle API OpenAI | Vertex ou OpenAI | - |
 | `LLM_PROVIDER` | `openai` ou `vertex` si les deux clés sont présentes | Non | `vertex` |
 | `FLASK_SECRET_KEY` | Secret Flask sessions | Non | Auto-genere |
@@ -307,14 +363,14 @@ mcp:
 | `DEMO_DAILY_QUOTA` | Questions par adresse IP et par jour en mode démo | Non | 20 |
 | `CORS_ORIGIN` | Origine autorisée si le frontend est servi ailleurs | Non | - |
 | `VITE_API_BASE` | URL de l'API, au build du frontend hébergé à part | Non | `/api` |
-| `VITE_DEMO_OFFLINE` | `1` : build de la démo statique hors ligne (`npm run build:demo`) | Non | désactivé |
+| `VITE_DEMO_OFFLINE` | `1` : build de la démo publique (`npm run build:demo`) | Non | désactivé |
 
 ## Démo et déploiement
 
-### Démo en ligne (hors ligne, sans clé)
+### Démo en ligne
 
-La démo publique est un site statique (Vercel) : l'interface React fonctionne sans
-serveur ni clé API, sur le corpus d'exemple. Ce qu'elle fait réellement :
+La démo publique (Vercel) est l'interface React sans l'API Flask, sur le corpus d'exemple. Ce
+qu'elle fait réellement :
 
 - **Recherche** : la composante BM25 de la recherche hybride, exécutée dans le navigateur.
   `python -m scripts.export_demo` charge et découpe le corpus d'exemple avec le chargeur
@@ -323,18 +379,22 @@ serveur ni clé API, sur le corpus d'exemple. Ce qu'elle fait réellement :
   ne fait que tokeniser la question et calculer les scores (`frontend/src/demo/bm25.js`).
   Les accents sont retirés des deux côtés, le corpus d'exemple étant écrit sans accents.
   `npm test` vérifie que les classements sont identiques à ceux de Python.
-- **Réponse** : extractive. Aucun modèle de langage n'est appelé : l'interface affiche
-  les trois passages les mieux classés, mots de la question surlignés, avec leurs scores.
-- **Page Évaluation** : les résultats enregistrés du 9 février 2026 (ci-dessus), en
-  lecture seule.
+- **Réponse** : la fonction Vercel `frontend/api/answer.js` refait la même recherche sur le même
+  index et demande à Gemini 3.5 Flash-Lite (Vertex AI) de rédiger la réponse à partir de ces
+  passages, en citant les fiches. Limite : 20 questions par heure et par adresse IP. Les formules
+  LaTeX que le modèle écrirait malgré la consigne sont converties en texte
+  (`frontend/src/demo/latex.js`).
+- **Sans modèle** (pas de clé, quota atteint, panne) : l'interface affiche les trois passages les
+  mieux classés, mots de la question surlignés, avec leurs scores.
+- **Page Évaluation** : les anciens résultats du 9 février 2026, en lecture seule.
 - **Absent de la démo** : reformulation de la requête, recherche sémantique, re-ranking,
-  compression, génération par un LLM, outils Copilot, YouTube, Drive, Gmail,
-  Notion. Ils demandent un serveur et une clé : voir l'installation ci-dessus ou l'image
+  compression, outils Copilot, YouTube, Drive, Gmail, Notion. Ils demandent un serveur et
+  une clé : voir l'installation ci-dessus ou l'image
   Docker ci-dessous.
 
 ```bash
 python -m scripts.export_demo           # après une modification du corpus d'exemple
-cd frontend && npm run build:demo       # build statique (VITE_DEMO_OFFLINE=1)
+cd frontend && npm run build:demo       # interface de la démo (VITE_DEMO_OFFLINE=1)
 npx vercel deploy --prod --yes          # depuis frontend/, vercel.json lance build:demo
 ```
 
@@ -355,7 +415,7 @@ Sans clé, l'interface s'affiche mais `/api/chat` renvoie 503 (« Serveur non co
 En mode démo :
 
 - seuls le chat, la configuration et la lecture des résultats d'évaluation répondent ;
-  Gmail, Google Drive, Notion, YouTube, Copilot, MCP et le lancement d'une évaluation
+  Gmail, Google Drive, Notion, YouTube, Copilot et le lancement d'une évaluation
   renvoient 403 ; une demande de vidéo dans le chat est traitée comme une question
   ordinaire (pas de recherche YouTube côté serveur) ;
 - chaque adresse IP a un quota de questions par jour (`DEMO_DAILY_QUOTA`) ; au-delà,
@@ -386,30 +446,28 @@ Hébergement :
 
 ## Projet voisin : RAG-M1
 
-`RAG-M1` (dépôt `yanimohellebi26/RAG-M1`, privé à ce jour) vise le même usage — interroger
-et réviser les cours du Master 1 — avec une autre architecture : un orchestrateur route
-chaque requête vers des agents spécialisés (RAG, notes, exercices, mémoire, web,
-recherche). Les deux dépôts restent séparés, leurs piles techniques n'ayant presque rien
-en commun :
+[RAG-M1](https://github.com/yanimohellebi26/RAG-M1) vise le même usage (interroger et réviser les
+cours du Master 1) avec une autre architecture : un orchestrateur confie chaque question à l'un de
+six agents spécialisés. Les deux dépôts restent séparés, leurs piles techniques n'ayant presque
+rien en commun :
 
 | | RAG Master 1 (ce dépôt) | RAG-M1 |
 |---|---|---|
-| Orchestration | pipeline RAG unique (LangChain) | orchestrateur et agents spécialisés (LlamaIndex) |
-| Embeddings | `gemini-embedding-001` (Vertex AI) ou OpenAI `text-embedding-3-small` | modèles Hugging Face (sentence-transformers) |
-| Base vectorielle | ChromaDB (fichiers locaux) | Qdrant (Docker) |
-| Recherche | reformulation, hybride BM25 + MMR, re-ranking LLM en option | re-ranking BGE-M3 (FlagEmbedding) |
+| Orchestration | pipeline RAG unique (LangChain) | routeur LLM et six agents, sans LangChain |
+| Embeddings | `gemini-embedding-001` (Vertex AI) ou OpenAI `text-embedding-3-small` | bge-m3 (sentence-transformers) |
+| Base vectorielle | ChromaDB (fichiers locaux) | Qdrant |
+| Recherche | reformulation, hybride BM25 + MMR, re-ranking LLM en option | re-ranking par cross-encoder (bge-reranker-v2-m3) |
 | Interface | API Flask (SSE) + interface React | CLI (Typer) et API FastAPI |
-| Évaluation | 13 questions, métriques ci-dessus | pas de module d'évaluation |
-
-Ce dépôt est la version avec interface web et évaluation chiffrée.
 
 ## Documentation
 
 - `docs/DESCRIPTION.md` -- Description detaillee du projet et du pipeline
-- `docs/MCP_INTEGRATION.md` -- Roadmap des integrations MCP et vision globale
+- `docs/MCP.md` -- Serveur MCP : outils, configuration d'un client
 - `docs/USAGE_GUIDE.md` -- Guide d'utilisation
 
 ## Licence
 
 Code sous licence MIT, voir [LICENSE](LICENSE). Le dépôt ne contient aucun support de
-cours : les fiches de `examples/corpus/` ont été rédigées pour la démonstration.
+cours : les fiches de `examples/corpus/` ont été rédigées pour la démonstration, et le corpus
+d'évaluation vient de Wikipédia, sous licence CC BY-SA
+(voir [evaluation/corpus/README.md](evaluation/corpus/README.md)).

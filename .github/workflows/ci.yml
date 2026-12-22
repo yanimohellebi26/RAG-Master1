@@ -28,8 +28,8 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
 
-      # Sans OPENAI_API_KEY : les tests hors ligne s'exécutent (dont le test de
-      # bout en bout corpus d'exemple -> /api/chat), ceux qui appellent OpenAI sont sautés.
+      # Sans cle LLM : les tests hors ligne s'exécutent (dont le test de
+      # bout en bout corpus d'exemple -> /api/chat), ceux qui appellent un modele sont sautés.
       - name: Tests
         env:
           ANONYMIZED_TELEMETRY: "False"
