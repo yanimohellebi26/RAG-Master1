@@ -20,9 +20,19 @@ const DEFAULT_SETTINGS = {
   copilotModel: 'gpt-4o',
 }
 
+function initialTheme() {
+  try {
+    const saved = localStorage.getItem('theme')
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    // Stockage refusé : on suit le réglage du système.
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export function AppProvider({ children }) {
   const [config, setConfig] = useState(null)
-  const [theme, setTheme] = useState('dark')
+  const [theme, setTheme] = useState(initialTheme)
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
   const [loading, setLoading] = useState(true)
 
@@ -46,8 +56,14 @@ export function AppProvider({ children }) {
   }, [theme])
 
   const toggleTheme = useCallback(() => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
-  }, [])
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // Le choix vaut alors pour cette visite seulement.
+    }
+  }, [theme])
 
   const updateSettings = useCallback((patch) => {
     setSettings(prev => ({ ...prev, ...patch }))

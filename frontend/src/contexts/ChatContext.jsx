@@ -89,6 +89,13 @@ export function ChatProvider({ children }) {
               return next
             })
             setCurrentContext(data.context)
+          } else if (data.type === 'demo') {
+            setMessages(prev => {
+              if (!prev[assistantIndex]) return prev
+              const next = [...prev]
+              next[assistantIndex] = { ...next[assistantIndex], outcome: data.outcome }
+              return next
+            })
           } else if (data.type === 'token') {
             setMessages(prev => {
               const next = [...prev]
@@ -142,7 +149,7 @@ export function ChatProvider({ children }) {
         if (!next[idx]) return prev
         next[idx] = {
           ...next[idx],
-          content: `Erreur: ${err.message || 'Impossible de contacter le serveur.'}`,
+          content: err.message || 'Le serveur ne répond pas.',
           error: true,
         }
         return next

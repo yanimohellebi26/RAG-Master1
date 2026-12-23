@@ -2,13 +2,14 @@
 
 [![CI](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml)
 
-**Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)** — recherche BM25 dans le
-navigateur sur trois fiches d'exemple, puis réponse rédigée par Gemini 3.5 Flash-Lite à partir
-des passages retrouvés (détails dans « [Démo et déploiement](#démo-et-déploiement) »).
+**Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)**. Posez une question sur 82 articles
+de Wikipédia : Gemini 3.5 Flash-Lite rédige la réponse, et chaque phrase renvoie à la phrase du
+passage qui la prouve. La page montre aussi où chaque recherche, par le sens et par les mots, avait
+classé ce passage (détails dans « [Démo et déploiement](#démo-et-déploiement) »).
 
 Assistant conversationnel basé sur **RAG (Retrieval-Augmented Generation)** pour répondre aux questions sur les cours du **Master 1 Informatique** — Université de Bourgogne.
 
-![Interface de chat : filtre par matière, nombre de sources et options du pipeline RAG](docs/screenshots/chat.png)
+![Une réponse sur une page de cahier ; dans la marge, le passage cité est surligné et relié à la phrase](docs/screenshots/chat.png)
 
 ## Fonctionnalités
 
@@ -164,16 +165,17 @@ evaluation/            # Systeme d'evaluation automatique
 ├── benchmark.py       # Banc d'essai reproductible (corpus public)
 ├── corpus/            # 82 articles de Wikipedia (CC BY-SA)
 ├── questions/         # 80 questions, avec passage source
-└── results/           # Reponses et notes brutes
+└── results/           # Reponses, notes brutes et mesures de la demo
 tools/                 # Integrations externes
 ├── copilot.py         # GitHub Copilot SDK
 connectors/            # Connecteurs YouTube, Notion, Google Drive, Gmail
 mcp_server.py          # Serveur MCP (SDK officiel) : recherche de cours
 tests/                 # Tests unitaires et integration
 frontend/              # Interface React (Vite)
-├── src/demo/          # Démo en ligne : BM25 dans le navigateur, données exportées
+├── src/demo/          # Démo en ligne : recherches, citations, données exportées
+├── api/answer.js      # Démo en ligne : fonction Vercel (recherche par le sens, réponse)
 scripts/               # Scripts utilitaires (index, evaluate, verify, export_demo)
-examples/corpus/       # Corpus d'exemple (3 fiches rédigées pour la démo)
+examples/corpus/       # Corpus d'exemple (3 fiches) pour essayer l'application
 docs/                  # Documentation du projet
 config.yaml            # Configuration indexation et connecteurs
 web_app.py             # Serveur Flask
@@ -185,8 +187,9 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé, la suite tourne entièrement hors ligne (85 tests) : BM25, indexation, un parcours
+Sans clé, la suite tourne entièrement hors ligne (89 tests) : BM25, indexation, un parcours
 de bout en bout du corpus d'exemple à `POST /api/chat` avec des modèles factices, mode démo,
+export de la démo,
 notation de l'évaluation, connecteurs, serveur MCP appelé par le client du SDK officiel, et
 accord entre les tableaux de ce README et les résultats bruts. Les 13 tests qui appellent un LLM
 sont alors sautés ; ils s'exécutent si `.env` contient une clé.
@@ -195,7 +198,7 @@ sont alors sautés ; ils s'exécutent si `.env` contient une clé.
 # Un groupe de tests précis
 python -m pytest tests/test_rag.py::TestRetrieval -v
 
-# Frontend : BM25 en JavaScript, fonction de réponse, formules (29 tests, node --test)
+# Frontend : recherches, citations, fonction de réponse, page Évaluation (40 tests, node --test)
 cd frontend && npm test
 ```
 
@@ -253,6 +256,15 @@ passage exact annoté ; 20 n'y ont pas de réponse, et servent à voir si l'assi
 
 Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 10000 tirages).
 
+**Recherches de la démo en ligne** (mêmes 60 questions, mêmes passages)
+
+| Recherche | Rappel@1 | Rappel@3 | Rappel@5 | Rappel@10 | MRR@10 |
+|---|---|---|---|---|---|
+| BM25, accents retirés | 46,7 % [33,3 ; 60,0] | 65,0 % [53,3 ; 76,7] | 75,0 % [63,3 ; 85,0] | 85,0 % [75,0 ; 93,3] | 0,584 [0,480 ; 0,687] |
+| Sémantique, 768 dimensions sur 8 bits | 85,0 % [75,0 ; 93,3] | 96,7 % [91,7 ; 100,0] | 100,0 % [100,0 ; 100,0] | 100,0 % [100,0 ; 100,0] | 0,911 [0,854 ; 0,963] |
+
+**Réponses de la démo** (`gemini-3.5-flash-lite`, 5 passages, comptées sans juge) : 60 réponses sur 60 citent le passage annoté, avec 0 refus à tort ; l'absence est signalée pour 20 questions sur 20 sans réponse dans le corpus.
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |
@@ -262,6 +274,10 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 **Contrôle négatif** : 30 réponses à une autre question, soumises au même juge ; 30 ont reçu 0 en complétude (moyenne 0,0 %).
 <!-- TABLEAUX:FIN -->
+
+Les réponses de la démo ont servi à régler son prompt : la première version refusait à tort de
+répondre à 7 des 60 questions, et la consigne a été reformulée une fois. Le 60 sur 60 est donc
+mesuré sur les questions qui ont servi au réglage ; sur d'autres, il peut être plus bas.
 
 - **Rappel@k** : part des questions dont le passage annoté est dans les k premiers résultats.
   **MRR** : moyenne de 1 / rang de ce passage.
@@ -309,17 +325,11 @@ réponse attendue, mots-clés dans la réponse et dans les documents, matière d
 au juge en échec ou une note illisible est une mesure manquante, comptée à part et exclue des
 moyennes.
 
-### Anciens résultats (9 février 2026)
+![Page Évaluation : intervalles à 95 % des variantes et tableaux du banc d'essai](docs/screenshots/evaluation.png)
 
-`eval_results/eval_latest.json`, affiché par la page Évaluation de la démo : score global de
-84,2 % sur les 13 questions, avec `gpt-4o-mini` comme générateur et comme juge. **Ce chiffre
-n'est ni reproductible ni comparable aux nouveaux** : le corpus des cours n'est pas publié, et
-l'ancienne notation coupait le contexte du juge à 10 000 caractères (dépassés pour 7 questions
-sur 13), comptait un appel en échec comme un 0 et donnait un demi-point sur les 4 premières
-lettres d'un mot-clé. Il récompensait aussi les réponses de mémoire : la question sur SOLID
-obtenait 0 % de fidélité et 100 % de complétude.
-
-![Page Évaluation de l'interface, affichant ces anciens résultats](docs/screenshots/evaluation.png)
+La page Évaluation lit ces mêmes résultats, exportés par script ; un test compare ses nombres à
+`evaluation/results/TABLEAUX.md`. Les scores antérieurs à décembre 2026 (`eval_results/`) ne sont pas
+comparables : le corpus n'était pas publié et la notation coupait le contexte du juge.
 
 ## Configuration avancee
 
@@ -369,33 +379,36 @@ connectors:
 
 ### Démo en ligne
 
-La démo publique (Vercel) est l'interface React sans l'API Flask, sur le corpus d'exemple. Ce
-qu'elle fait réellement :
+La démo publique (Vercel) est l'interface React sans l'API Flask. Elle cherche dans les 339 passages
+des 82 articles du banc d'essai.
 
-- **Recherche** : la composante BM25 de la recherche hybride, exécutée dans le navigateur.
-  `python -m scripts.export_demo` charge et découpe le corpus d'exemple avec le chargeur
-  de l'indexeur (passages de 600 caractères), construit l'index avec
-  `core.retrieval.BM25Index` et l'écrit dans `frontend/src/demo/data/` ; le navigateur
-  ne fait que tokeniser la question et calculer les scores (`frontend/src/demo/bm25.js`).
-  Les accents sont retirés des deux côtés, le corpus d'exemple étant écrit sans accents.
-  `npm test` vérifie que les classements sont identiques à ceux de Python.
-- **Réponse** : la fonction Vercel `frontend/api/answer.js` refait la même recherche sur le même
-  index et demande à Gemini 3.5 Flash-Lite (Vertex AI) de rédiger la réponse à partir de ces
-  passages, en citant les fiches. Limite : 20 questions par heure et par adresse IP. Les formules
-  LaTeX que le modèle écrirait malgré la consigne sont converties en texte
-  (`frontend/src/demo/latex.js`).
-- **Sans modèle** (pas de clé, quota atteint, panne) : l'interface affiche les trois passages les
-  mieux classés, mots de la question surlignés, avec leurs scores.
-- **Page Évaluation** : les anciens résultats du 9 février 2026, en lecture seule.
-- **Absent de la démo** : reformulation de la requête, recherche sémantique, re-ranking,
-  compression, outils Copilot, YouTube, Drive, Gmail, Notion. Ils demandent un serveur et
-  une clé : voir l'installation ci-dessus ou l'image
-  Docker ci-dessous.
+- **Recherche par le sens** : la fonction Vercel `frontend/api/answer.js` calcule l'embedding de la
+  question (`gemini-embedding-001`, 768 dimensions) et le compare aux vecteurs des passages,
+  précalculés et arrondis à 8 bits (260 Ko, gardés en mémoire).
+- **Recherche par les mots** : BM25, accents retirés, calculé dans le navigateur. `npm test` vérifie
+  que les deux classements sont identiques à ceux de Python.
+- **Réponse** : Gemini 3.5 Flash-Lite reçoit les 5 premiers passages par le sens, phrases numérotées,
+  et note après chaque affirmation la phrase qui la prouve. Le serveur retire les numéros qui
+  n'existent pas. Si le cours ne contient pas la réponse, le modèle le signale et la page l'affiche.
+- **Limites** : 20 questions par heure et par adresse IP, 400 par jour. Les compteurs sont en mémoire,
+  donc propres à chaque instance de la fonction : ce sont des ordres de grandeur.
+- **Sans modèle** (limite atteinte, panne) : la page affiche les trois passages les mieux classés,
+  avec la phrase la plus proche de la question surlignée. Si le serveur entier est injoignable, le
+  classement par les mots suffit.
+- **Absent de la démo** : historique de conversation envoyé au modèle, reformulation, fusion hybride,
+  re-ranking, outils Copilot et connecteurs. Ils demandent l'installation ci-dessus ou l'image Docker
+  ci-dessous.
+
+Les textes viennent de Wikipédia, sous licence CC BY-SA 4.0 ; chaque passage renvoie à son article.
 
 ```bash
-python -m scripts.export_demo           # après une modification du corpus d'exemple
-cd frontend && npm run build:demo       # interface de la démo (VITE_DEMO_OFFLINE=1)
-npx vercel deploy --prod --yes          # depuis frontend/, vercel.json lance build:demo
+python -m evaluation.demo_search vectors   # vecteurs des passages (clé Vertex)
+python -m evaluation.demo_search measure   # rappel des deux recherches (clé Vertex)
+node --env-file=.env evaluation/demo_answers.mjs   # les 80 questions, sans juge (clé Vertex)
+python -m evaluation.benchmark report      # tableaux de ce README
+python -m scripts.export_demo              # corpus, exemples et résultats lus par l'interface
+npm --prefix frontend run preview:demo     # essai local sur http://localhost:4173, après build:demo
+npx vercel deploy --prod --yes             # depuis frontend/, vercel.json lance build:demo
 ```
 
 ### Version complète en Docker (avec clé)

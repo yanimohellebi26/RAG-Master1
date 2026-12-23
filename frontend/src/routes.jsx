@@ -3,23 +3,25 @@
  *
  * To add a new page:
  *   1. Create a component in src/pages/
- *   2. Import it here
+ *   2. Load it here with lazy()
  *   3. Add a <Route> below
- *   4. Add a <NavLink> in Layout.jsx
+ *   4. Add it to LINKS in Layout.jsx
  */
 
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './app/components/layout/Layout'
 import ChatPage from './pages/ChatPage'
-import EvaluationPage from './pages/EvaluationPage'
-import YouTubePage from './pages/YouTubePage'
-import GoogleDrivePage from './pages/GoogleDrivePage'
-import GmailPage from './pages/GmailPage'
 import { DEMO_OFFLINE } from './demo/flags'
+
+const EvaluationPage = lazy(() => import('./pages/EvaluationPage'))
+const YouTubePage = lazy(() => import('./pages/YouTubePage'))
+const GoogleDrivePage = lazy(() => import('./pages/GoogleDrivePage'))
+const GmailPage = lazy(() => import('./pages/GmailPage'))
 
 export default function AppRoutes() {
   return (
+    <Suspense fallback={null}>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<ChatPage />} />
@@ -36,5 +38,6 @@ export default function AppRoutes() {
         )}
       </Route>
     </Routes>
+    </Suspense>
   )
 }

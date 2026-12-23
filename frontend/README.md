@@ -1,16 +1,18 @@
-# React + Vite
+# Interface de RAG Master 1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React et Vite. Deux versions sortent du même code :
 
-Currently, two official plugins are available:
+- `npm run dev` ou `npm run build` : l'application complète, qui appelle l'API Flask sur le port 5000.
+- `npm run build:demo` puis `npm run preview:demo` : la démo publique, sans Flask. Elle appelle
+  `api/answer.js`, que Vercel exécute en ligne et que Vite sert en local avec la clé du `.env` de la
+  racine, côté serveur.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Dossier | Contenu |
+|---|---|
+| `src/app/components/chat/` | page de cahier : question, réponse, notes de marge, classements |
+| `src/pages/` | Évaluation, YouTube, Google Drive, Gmail |
+| `src/demo/` | recherches, citations et données exportées par `scripts/export_demo.py` |
+| `api/` | fonction Vercel de la démo et ses limites |
+| `tests/` | `npm test` (node --test) |
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Le reste est dans le [README du dépôt](../README.md).

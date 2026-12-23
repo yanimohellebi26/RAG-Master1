@@ -24,7 +24,7 @@
 
 .notion-title-input:focus {
   outline: none;
-  border-color: var(--accent, #e8813a);
+  border-color: var(--accent);
 }
 
 .notion-save-actions {
