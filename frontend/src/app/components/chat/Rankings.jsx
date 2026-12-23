@@ -6,7 +6,7 @@ import { subject } from '../../subjects'
 const SHORT = 5
 
 function verdict({ state, semantic, bm25, notes }) {
-  if (!semantic) return 'La recherche par le sens n’a pas répondu.'
+  if (!semantic) return 'La recherche par le sens passe par le serveur : ici, seuls les mots ont servi.'
   if (state === 'absent') return 'Les passages les plus proches, dont aucun ne contient la réponse :'
   const first = notes[0]
   if (!first) return null

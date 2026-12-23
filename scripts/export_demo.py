@@ -52,8 +52,7 @@ REFERENCE_DEPTH = 20
 DEMO_SUGGESTIONS = [
     {
         "question": "Pourquoi Google ignore-t-il certains sites remplis par des scripts ?",
-        "note": "Chercher les mots de la question ne suffit pas : le bon passage n'est pas "
-                "dans les dix premiers.",
+        "note": "Par les mots, le bon passage n'est pas dans les dix premiers.",
     },
     {
         "question": "Comment valider un modèle quand une classe est rare ?",
