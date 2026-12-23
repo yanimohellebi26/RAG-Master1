@@ -1,0 +1,1708 @@
+{
+ "embedding_model": "gemini-embedding-001",
+ "chat_model": "gemini-3.5-flash",
+ "judge_model": "gemini-3.8-flash",
+ "top_k": 10,
+ "answerable": 60,
+ "unanswerable": 20,
+ "searches": [
+  {
+   "id": "bm25",
+   "label": "BM25 seul",
+   "recall_1": {
+    "mean": 48.3,
+    "low": 35.0,
+    "high": 61.7,
+    "n": 60
+   },
+   "recall_3": {
+    "mean": 66.7,
+    "low": 55.0,
+    "high": 78.3,
+    "n": 60
+   },
+   "recall_5": {
+    "mean": 75.0,
+    "low": 63.3,
+    "high": 85.0,
+    "n": 60
+   },
+   "recall_10": {
+    "mean": 85.0,
+    "low": 75.0,
+    "high": 93.3,
+    "n": 60
+   },
+   "mrr": {
+    "mean": 0.596,
+    "low": 0.491,
+    "high": 0.698,
+    "n": 60
+   }
+  },
+  {
+   "id": "semantique",
+   "label": "Sémantique seule (MMR)",
+   "recall_1": {
+    "mean": 83.3,
+    "low": 73.3,
+    "high": 91.7,
+    "n": 60
+   },
+   "recall_3": {
+    "mean": 98.3,
+    "low": 95.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "recall_5": {
+    "mean": 98.3,
+    "low": 95.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "recall_10": {
+    "mean": 98.3,
+    "low": 95.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "mrr": {
+    "mean": 0.906,
+    "low": 0.847,
+    "high": 0.958,
+    "n": 60
+   }
+  },
+  {
+   "id": "similarite",
+   "label": "Sémantique, similarité simple",
+   "recall_1": {
+    "mean": 83.3,
+    "low": 73.3,
+    "high": 91.7,
+    "n": 60
+   },
+   "recall_3": {
+    "mean": 95.0,
+    "low": 88.3,
+    "high": 100.0,
+    "n": 60
+   },
+   "recall_5": {
+    "mean": 100.0,
+    "low": 100.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "recall_10": {
+    "mean": 100.0,
+    "low": 100.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "mrr": {
+    "mean": 0.901,
+    "low": 0.843,
+    "high": 0.956,
+    "n": 60
+   }
+  },
+  {
+   "id": "hybride",
+   "label": "Hybride (BM25 + MMR)",
+   "recall_1": {
+    "mean": 66.7,
+    "low": 55.0,
+    "high": 78.3,
+    "n": 60
+   },
+   "recall_3": {
+    "mean": 91.7,
+    "low": 85.0,
+    "high": 98.3,
+    "n": 60
+   },
+   "recall_5": {
+    "mean": 96.7,
+    "low": 91.7,
+    "high": 100.0,
+    "n": 60
+   },
+   "recall_10": {
+    "mean": 98.3,
+    "low": 95.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "mrr": {
+    "mean": 0.792,
+    "low": 0.714,
+    "high": 0.867,
+    "n": 60
+   }
+  }
+ ],
+ "answers": [
+  {
+   "id": "sans_recherche",
+   "label": "LLM sans recherche",
+   "completeness": {
+    "mean": 88.7,
+    "low": 81.7,
+    "high": 94.8,
+    "n": 60
+   },
+   "faithfulness": null,
+   "flag": null
+  },
+  {
+   "id": "bm25",
+   "label": "BM25 seul",
+   "completeness": {
+    "mean": 97.3,
+    "low": 93.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "faithfulness": {
+    "mean": 95.2,
+    "low": 92.2,
+    "high": 97.8,
+    "n": 60
+   },
+   "flag": {
+    "mean": 85.0,
+    "low": 70.0,
+    "high": 100.0,
+    "n": 20
+   }
+  },
+  {
+   "id": "semantique",
+   "label": "Sémantique seule (MMR)",
+   "completeness": {
+    "mean": 100.0,
+    "low": 100.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "faithfulness": {
+    "mean": 97.8,
+    "low": 95.7,
+    "high": 99.5,
+    "n": 60
+   },
+   "flag": {
+    "mean": 80.0,
+    "low": 60.0,
+    "high": 95.0,
+    "n": 20
+   }
+  },
+  {
+   "id": "hybride",
+   "label": "Hybride (BM25 + MMR)",
+   "completeness": {
+    "mean": 100.0,
+    "low": 100.0,
+    "high": 100.0,
+    "n": 60
+   },
+   "faithfulness": {
+    "mean": 98.8,
+    "low": 97.3,
+    "high": 99.8,
+    "n": 60
+   },
+   "flag": {
+    "mean": 85.0,
+    "low": 70.0,
+    "high": 100.0,
+    "n": 20
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "algo-01",
+   "matiere": "Algorithmique",
+   "question": "Une variante du tri rapide laisse les petits morceaux en désordre, puis termine par une unique passe de tri par insertion. À partir de quelle taille d'entrée la perte de vitesse due au cache devient-elle notable ?",
+   "answerable": true,
+   "expected": "Au-delà de 4 millions d'éléments de 64 bits ; en dessous, la dégradation n'est pas significative.",
+   "passage": "à cause de la plus large dispersion des accès à la mémoire (lorsque l'on fait le tri par insertion à la fin sur tout le tableau et non au fur et à mesure), ce qui entraîne une dégradation des performances du tri. Toutefois l'effet n'est pas dramatique et ne devient significatif qu'avec des tableaux de plus de 4 millions d'éléments de 64 bits.",
+   "title": "Tri rapide",
+   "url": "https://fr.wikipedia.org/wiki/Tri%20rapide",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.5,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-02",
+   "matiere": "Algorithmique",
+   "question": "Un client malveillant envoie exprès des données qui tombent toutes dans la même case de ma table de hachage pour faire ramer le serveur. Quelle parade peut-on prévoir au démarrage de l'application ?",
+   "answerable": true,
+   "expected": "Choisir la fonction de hachage au hasard au lancement du programme.",
+   "passage": "Quand un attaquant essaye de pénaliser la recherche en soumettant des clés générant un grand nombre de collisions afin de la ralentir (voire de provoquer un déni de service), une solution possible est de choisir aléatoirement une fonction de hachage au début du programme.",
+   "title": "Table de hachage",
+   "url": "https://fr.wikipedia.org/wiki/Table%20de%20hachage",
+   "ranks": {
+    "bm25": 8,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-03",
+   "matiere": "Algorithmique",
+   "question": "Certaines liaisons de mon réseau ont un coût inférieur à zéro, mais aucune boucle n'a un total négatif. Par quel algorithme remplacer Dijkstra pour trouver les meilleurs trajets au départ d'un seul point ?",
+   "answerable": true,
+   "expected": "Par l'algorithme de Bellman-Ford, qui trouve les plus courts chemins depuis une source même avec des poids négatifs, tant qu'il n'y a pas de cycle négatif.",
+   "passage": "L'algorithme ne s'applique pas aux graphes avec des poids négatifs. Mais l'algorithme de Bellman-Ford permet de résoudre le problème des plus courts chemins depuis une source avec des poids négatifs (mais sans cycle négatif).",
+   "title": "Algorithme de Dijkstra",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20de%20Dijkstra",
+   "ranks": {
+    "bm25": 8,
+    "semantique": 1,
+    "hybride": 3
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-04",
+   "matiere": "Algorithmique",
+   "question": "Un distributeur ne dispose que de pièces de 1, 3 et 4 et doit rendre 6. Que donne la stratégie gloutonne, et quelle était la meilleure façon de faire ?",
+   "answerable": true,
+   "expected": "La stratégie gloutonne rend 4+1+1, alors que la solution optimale est 3+3.",
+   "passage": "Dans le système de pièces (1, 3, 4), l'algorithme glouton n'est pas optimal, comme le montre l'exemple simple suivant. Il donne pour 6 : 4+1+1, alors que 3+3 est optimal.",
+   "title": "Algorithme glouton",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20glouton",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-05",
+   "matiere": "Algorithmique",
+   "question": "Bellman a raconté lui-même d'où venait le nom « programmation dynamique ». Quel argument de dates fait douter de son récit ?",
+   "answerable": true,
+   "expected": "Son premier article employant ce terme est paru en 1952, avant que Wilson ne devienne secrétaire de la défense en 1953.",
+   "passage": "l'explication ci-dessus n'est pas tout à fait vraie car le premier article de 1952 où Bellman utilise le terme programmation dynamique a paru avant que Wilson devienne secrétaire de la défense en 1953.",
+   "title": "Programmation dynamique",
+   "url": "https://fr.wikipedia.org/wiki/Programmation%20dynamique",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-06",
+   "matiere": "Algorithmique",
+   "question": "Dans un tri fusion sur tableau, on peut ne mettre de côté qu'une seule des deux moitiés à réunir et laisser l'autre où elle est. Comment cette version se classe-t-elle en vitesse face au tri par tas et au tri rapide ?",
+   "answerable": true,
+   "expected": "Elle est plus rapide que le tri par tas, mais plus lente que le tri rapide.",
+   "passage": "Ainsi on n'a plus besoin de décaler les données, on copie simplement un élément de la première liste (depuis la mémoire temporaire) ou de la deuxième liste (qui est gardée sur place). Cette solution est plus rapide (plus rapide qu'un tri par tas mais plus lente qu'un tri rapide).",
+   "title": "Tri fusion",
+   "url": "https://fr.wikipedia.org/wiki/Tri%20fusion",
+   "ranks": {
+    "bm25": 3,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-07",
+   "matiere": "Algorithmique",
+   "question": "Quelle est la complexité en temps de l'algorithme de Prim lorsqu'on le programme avec un tas binaire et des listes d'adjacence ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "algo-08",
+   "matiere": "Algorithmique",
+   "question": "Qui a inventé le tri par tas (heapsort), et en quelle année ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-01",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Trouver le meilleur découpage en k-moyennes est trop coûteux en général. En géométrie euclidienne, quel facteur par rapport à l'optimum sait-on garantir en temps polynomial avec une recherche locale ?",
+   "answerable": true,
+   "expected": "Un facteur 9 : il existe dans le cas euclidien un algorithme d'approximation polynomial de ratio 9, par recherche locale.",
+   "passage": "Le problème des k-moyennes est NP-difficile dans le cas général. Dans le cas euclidien, il existe un algorithme d'approximation polynomial, de ratio 9, par recherche locale.",
+   "title": "K-moyennes",
+   "url": "https://fr.wikipedia.org/wiki/K-moyennes",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-02",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Sur mon boxplot, le trait du haut s'arrête bien avant 1,5 fois l'écart entre Q1 et Q3. Pourquoi ne va-t-il pas jusqu'à cette limite ?",
+   "answerable": true,
+   "expected": "Parce que 1,5 fois l'intervalle interquartile n'est qu'une longueur maximale : la moustache s'arrête toujours sur une valeur présente dans les données, à l'intérieur de cette limite.",
+   "passage": "Cette boîte à moustaches a été réalisée avec des moustaches d’une longueur pouvant atteindre 1,5 fois l’intervalle interquartile, soit un maximum de 3,75 unités de long. Cependant, les moustaches n'atteignent toujours qu'une valeur des données qui se trouvent toujours dans ces 3,75 unités.",
+   "title": "Boîte à moustaches",
+   "url": "https://fr.wikipedia.org/wiki/Bo%C3%AEte%20%C3%A0%20moustaches",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 2,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-03",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Comment s'appelle le traitement qui ramène les points extrêmes à la mesure crédible la plus voisine, au lieu de les jeter ?",
+   "answerable": true,
+   "expected": "Le Winsorising (winsorisation) : il remplace les données aberrantes par les valeurs « non suspectes » les plus proches, alors que la césure les élimine.",
+   "passage": "La césure élimine les données aberrantes alors que le Winsorising remplace les données aberrantes par les valeurs « non suspectes » les plus proches.",
+   "title": "Donnée aberrante",
+   "url": "https://fr.wikipedia.org/wiki/Donn%C3%A9e%20aberrante",
+   "ranks": {
+    "bm25": 7,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-04",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "En imagerie médicale dynamique, combien d'axes d'une ACP suffisent à décrire un cœur en bonne santé, et combien en faut-il pour certaines maladies ?",
+   "answerable": true,
+   "expected": "Deux axes (2 images) suffisent pour un cœur sain, contre trois images pour certaines pathologies.",
+   "passage": "On a ainsi pu montrer que le cœur sain peut être entièrement représenté avec 2 images (2 axes de l'ACP contiennent toute l'information utile), alors que pour certaines pathologies l'information utile s'étale sur 3 images.",
+   "title": "Analyse en composantes principales",
+   "url": "https://fr.wikipedia.org/wiki/Analyse%20en%20composantes%20principales",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-05",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Quel mathématicien a combattu l'emploi du coefficient de corrélation, qu'il trouvait trop délicat à interpréter ?",
+   "answerable": true,
+   "expected": "Maurice Fréchet, qui a montré les difficultés d'interprétation de ce paramètre.",
+   "passage": "L'usage du coefficient de corrélation a suscité de vives controverses. Par exemple, Maurice Fréchet s'y est vivement opposé en montrant les difficultés d'interprétation de ce paramètre.",
+   "title": "Corrélation (statistiques)",
+   "url": "https://fr.wikipedia.org/wiki/Corr%C3%A9lation%20%28statistiques%29",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-06",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Avant de lancer une AFC, quelles sont les deux exigences à vérifier dans les cellules de mon fichier ?",
+   "answerable": true,
+   "expected": "Aucune case ne doit être vide, et seules des valeurs positives sont admises.",
+   "passage": "Deux contraintes particulières sur les données sont à signaler : d'une part, les tableaux ne peuvent comporter de cases vides et d'autre part, seules des valeurs positives sont permises.",
+   "title": "Analyse factorielle des correspondances",
+   "url": "https://fr.wikipedia.org/wiki/Analyse%20factorielle%20des%20correspondances",
+   "ranks": {
+    "bm25": null,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 0.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-07",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Entre quelles bornes varie le coefficient de silhouette d'un partitionnement, et que signifie une valeur négative pour un point ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "analyseexplo-08",
+   "matiere": "Analyse Exploratoire de Donnees",
+   "question": "Combien de points contient chacun des quatre jeux de données du quartet d'Anscombe ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 0.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-01",
+   "matiere": "Cloud & Reseaux",
+   "question": "Sur une connexion TCP, l'aller-retour moyen est estimé à 100 ms et sa variance à 20 ms. Combien de temps l'émetteur attend-il avant de renvoyer un segment resté sans accusé de réception ?",
+   "answerable": true,
+   "expected": "180 ms : le délai vaut le RTT moyen plus quatre fois la variance du RTT, soit 100 + 4 × 20.",
+   "passage": "Le délai à utiliser est finalement donné par la formule suivante :\n\n Délai = RTT moyen + 4 * Variance RTT",
+   "title": "Transmission Control Protocol",
+   "url": "https://fr.wikipedia.org/wiki/Transmission%20Control%20Protocol",
+   "ranks": {
+    "bm25": 3,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-02",
+   "matiere": "Cloud & Reseaux",
+   "question": "Une machine envoie un datagramme UDP sans avoir calculé son contrôle d'intégrité : que contient alors ce champ, et avec quelle version d'IP est-ce permis ?",
+   "answerable": true,
+   "expected": "Le champ vaut zéro ; c'est permis en IPv4, où la somme de contrôle est facultative, mais pas en IPv6, où elle est obligatoire.",
+   "passage": "L'utilisation de cette somme est cependant facultative en IPv4 mais obligatoire avec IPv6. Si un hôte n'a pas calculé la somme de contrôle d'un datagramme émis, la valeur de celle-ci est fixée à zéro.",
+   "title": "User Datagram Protocol",
+   "url": "https://fr.wikipedia.org/wiki/User%20Datagram%20Protocol",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 2,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-03",
+   "matiere": "Cloud & Reseaux",
+   "question": "La semaine prochaine, mon site change d'hébergeur et donc d'adresse IP. Que régler à l'avance pour que les visiteurs arrivent au plus vite sur la nouvelle machine ?",
+   "answerable": true,
+   "expected": "Diminuer à l'avance le TTL des enregistrements DNS concernés, pour que les anciennes informations expirent vite dans les serveurs cache.",
+   "passage": "On peut minimiser le temps nécessaire en diminuant le TTL associé aux noms de domaines qui vont être modifiées préalablement à une opération de changement.",
+   "title": "Domain Name System",
+   "url": "https://fr.wikipedia.org/wiki/Domain%20Name%20System",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 2,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-04",
+   "matiere": "Cloud & Reseaux",
+   "question": "Comment appelle-t-on la technique où le système invité sait qu'il ne tourne pas sur du vrai matériel et a été adapté en conséquence ?",
+   "answerable": true,
+   "expected": "La para-virtualisation.",
+   "passage": "Si les OS invités fonctionnent en ayant conscience d'être virtualisés et sont optimisés pour ce fait, on parle alors de para-virtualisation",
+   "title": "Virtualisation",
+   "url": "https://fr.wikipedia.org/wiki/Virtualisation",
+   "ranks": {
+    "bm25": null,
+    "semantique": 1,
+    "hybride": 5
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-05",
+   "matiere": "Cloud & Reseaux",
+   "question": "Quel type de logiciel malveillant s'est servi en 2009 des serveurs loués par Amazon, et dans quel but ?",
+   "answerable": true,
+   "expected": "Un cheval de Troie, pour infecter des ordinateurs.",
+   "passage": "En 2009 par exemple, un cheval de Troie a utilisé illégalement un service du cloud public d'Amazon pour infecter des ordinateurs",
+   "title": "Cloud computing",
+   "url": "https://fr.wikipedia.org/wiki/Cloud%20computing",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-06",
+   "matiere": "Cloud & Reseaux",
+   "question": "D'après Vint Cerf, à qui doit-on la première mouture du modèle en sept couches, et quel expert des bases de données l'a aidé ?",
+   "answerable": true,
+   "expected": "À Hubert Zimmermann, avec l'aide de Charles Bachman.",
+   "passage": "il est le concepteur de la première version de l’architecture OSI, selon Vinton Cerf, avec le renfort du spécialiste des bases de données Charles Bachman.",
+   "title": "Modèle OSI",
+   "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le%20OSI",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.3,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-07",
+   "matiere": "Cloud & Reseaux",
+   "question": "Quel algorithme de contrôle de congestion TCP le noyau Linux utilise-t-il par défaut ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cloud-08",
+   "matiere": "Cloud & Reseaux",
+   "question": "Dans Kubernetes, quel composant conserve l'état du cluster ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-01",
+   "matiere": "Conception Web Avancee",
+   "question": "Pourquoi un site dont les textes sont fabriqués par des scripts exécutés chez le visiteur risque-t-il de ne pas ressortir sur Google ?",
+   "answerable": true,
+   "expected": "Parce que les robots d'indexation des moteurs de recherche n'exécutent pas tous les programmes JavaScript : le contenu créé par un tel programme n'est donc pas ajouté à l'index du moteur.",
+   "passage": "Les robots d'indexation, utilisés par les moteurs de recherche, exploitent les mécanismes intégrés du World wide web  et n'exécutent pas tous les programmes en JavaScript. Par conséquent, le contenu des pages créées par un programme JavaScript ne sera pas ajouté à l'index du moteur de recherche.",
+   "title": "Ajax (informatique)",
+   "url": "https://fr.wikipedia.org/wiki/Ajax%20%28informatique%29",
+   "ranks": {
+    "bm25": null,
+    "semantique": 1,
+    "hybride": 4
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-02",
+   "matiere": "Conception Web Avancee",
+   "question": "Un site n'accepte plus que des requêtes POST pour supprimer ou modifier des données. Est-il pour autant à l'abri du CSRF ?",
+   "answerable": true,
+   "expected": "Non. Renoncer à GET pour les actions élimine les attaques simples basées sur les images, mais pas celles fondées sur JavaScript, qui peuvent très simplement lancer des requêtes POST.",
+   "passage": "Éviter d'utiliser des requêtes HTTP GET pour effectuer des actions : cette technique va naturellement éliminer des attaques simples basées sur les images, mais laissera passer les attaques fondées sur JavaScript, lesquelles sont capables très simplement de lancer des requêtes HTTP POST.",
+   "title": "Cross-site request forgery",
+   "url": "https://fr.wikipedia.org/wiki/Cross-site%20request%20forgery",
+   "ranks": {
+    "bm25": 7,
+    "semantique": 2,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-03",
+   "matiere": "Conception Web Avancee",
+   "question": "À quoi a servi la faille XSS exploitée contre les forums de jeuxvideo.com pendant l'été 2015 ?",
+   "answerable": true,
+   "expected": "Elle a servi à remplacer certains contenus des forums par des images, le 23 août 2015, de deux heures du matin jusque vers midi.",
+   "passage": "Le 23 août 2015 à partir de deux heures du matin et jusque vers midi, une faille XSS est utilisée sur les forums jeuxvideo.com pour remplacer certains contenus par des images.",
+   "title": "Cross-site scripting",
+   "url": "https://fr.wikipedia.org/wiki/Cross-site%20scripting",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.5,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-04",
+   "matiere": "Conception Web Avancee",
+   "question": "Mon application suit le motif MVC et je veux abandonner ma base relationnelle pour des fichiers XML. Vais-je devoir réécrire les écrans ?",
+   "answerable": true,
+   "expected": "Non. Il suffit de changer les traitements d'interaction avec la base : les vues n'en sont pas affectées.",
+   "passage": "En effet, la modification des traitements ne change en rien la vue. Par exemple on peut passer d'une base de données de type SQL à XML en changeant simplement les traitements d'interaction avec la base, et les vues ne s'en trouvent pas affectées.",
+   "title": "Modèle-vue-contrôleur",
+   "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-05",
+   "matiere": "Conception Web Avancee",
+   "question": "Un serveur REST est censé ne rien retenir d'un appel à l'autre. Quelle entorse à ce principe est couramment admise ?",
+   "answerable": true,
+   "expected": "La gestion de l'authentification du client, afin qu'il n'ait pas à renvoyer ces informations à chacune de ses requêtes.",
+   "passage": "Cependant une exception usuelle à ce mode sans état est la gestion de l'authentification du client, afin que celui-ci n'ait pas à renvoyer ces informations à chacune de ses requêtes.",
+   "title": "Representational state transfer",
+   "url": "https://fr.wikipedia.org/wiki/Representational%20state%20transfer",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-06",
+   "matiere": "Conception Web Avancee",
+   "question": "Dans quelles versions de Firefox, d'Opera et d'Internet Explorer WebSocket a-t-il été coupé pour des raisons de sécurité ?",
+   "answerable": true,
+   "expected": "Dans Firefox 4 et 5, Opera 11 et Internet Explorer 9.",
+   "passage": "Dans certaines versions des navigateurs comme Firefox 4 et 5, Opera 11 et Internet Explorer 9, WebSocket a été désactivé à cause de cette faille.",
+   "title": "WebSocket",
+   "url": "https://fr.wikipedia.org/wiki/WebSocket",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.7,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "cwa-07",
+   "matiere": "Conception Web Avancee",
+   "question": "Quel code de statut HTTP le serveur renvoie-t-il quand il accepte d'ouvrir une connexion WebSocket ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 0.0
+   }
+  },
+  {
+   "id": "cwa-08",
+   "matiere": "Conception Web Avancee",
+   "question": "Quel en-tête HTTP un serveur doit-il ajouter à sa réponse pour qu'une page hébergée sur un autre domaine puisse lire le résultat d'une requête Ajax ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 0.0,
+    "semantique": 0.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-01",
+   "matiere": "Genie Logiciel",
+   "question": "Une entreprise développe le programme d'un appareil médical et doit se conformer à la norme IEC 62304. Est-elle obligée d'adopter le cycle en V ?",
+   "answerable": true,
+   "expected": "Non. Cette norme est souvent comprise comme imposant le cycle en V, mais elle ne fait qu'imposer des exigences de processus sans en fixer la chronologie.",
+   "passage": "les normes IEC 62304 relative aux logiciels de dispositifs médicaux et IEC 82304-1 relative aux exigences générales pour la sécurité des logiciels de santé: celles-ci sont souvent comprise comme imposant le cycle en V, alors qu'elles ne font qu'imposer des exigences de processus sans en fixer la chronologie.",
+   "title": "Cycle en V",
+   "url": "https://fr.wikipedia.org/wiki/Cycle%20en%20V",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-02",
+   "matiere": "Genie Logiciel",
+   "question": "Quel cabinet d'analystes a chiffré la dette technique au début des années 2010, et à combien ?",
+   "answerable": true,
+   "expected": "Le cabinet Gartner, qui l'estimait à 500 milliards de dollars en 2010.",
+   "passage": "La dette technique était estimée par le cabinet Gartner à 500 milliards de dollars en 2010.",
+   "title": "Dette technique",
+   "url": "https://fr.wikipedia.org/wiki/Dette%20technique",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-03",
+   "matiere": "Genie Logiciel",
+   "question": "Pour programmer le patron observateur en Java, depuis quelle version du langage la classe toute faite de la bibliothèque standard est-elle dépréciée ?",
+   "answerable": true,
+   "expected": "Depuis Java 9 : la classe java.util.Observable est obsolète depuis la sortie de cette version.",
+   "passage": "Néanmoins, il faut noter que la classe java.util.Observable est obsolète depuis la sortie de Java 9.",
+   "title": "Observateur (patron de conception)",
+   "url": "https://fr.wikipedia.org/wiki/Observateur%20%28patron%20de%20conception%29",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-04",
+   "matiere": "Genie Logiciel",
+   "question": "Ma méthode reçoit une Forme, puis enchaîne « si c'est un Cercle… sinon si c'est un Triangle… ». En plus de celui de Liskov, quel principe de la programmation objet est enfreint, et pourquoi ?",
+   "answerable": true,
+   "expected": "Le principe ouvert/fermé, car la fonction doit être modifiée chaque fois que l'on crée une nouvelle classe dérivée de la classe de base.",
+   "passage": "Une fonction utilisant la connaissance de la hiérarchie de classe viole le principe car elle utilise une référence à la classe de base, mais doit aussi avoir connaissance des sous-classes. Une telle fonction viole le principe ouvert/fermé car elle doit être modifiée quand on crée une classe dérivée de la classe de base.",
+   "title": "Principe de substitution de Liskov",
+   "url": "https://fr.wikipedia.org/wiki/Principe%20de%20substitution%20de%20Liskov",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-05",
+   "matiere": "Genie Logiciel",
+   "question": "Tout a été figé avec le client dès le départ et les phases s'enchaînent dans l'ordre, mais les développeurs, eux, travaillent en sprints : comment appelle-t-on ce mélange de méthodes ?",
+   "answerable": true,
+   "expected": "Le water scrum fall, ou Vrum (contraction de V, pour cycle en V, et de scrum).",
+   "passage": "Le water scrum fall ou Vrum (contraction de V, cycle en V, et de scrum, mêlée) consiste à conserver le cahier des charges initial avec un périmètre fixe décliné dans les étapes séquentielles d'un cycle en V. Les parties itératives du cycle en V sont introduites dans le développement sous forme de scrum",
+   "title": "Scrum (développement)",
+   "url": "https://fr.wikipedia.org/wiki/Scrum%20%28d%C3%A9veloppement%29",
+   "ranks": {
+    "bm25": null,
+    "semantique": 2,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 0.8,
+    "bm25": 0.7,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-06",
+   "matiere": "Genie Logiciel",
+   "question": "Quels ennuis risque-t-on à remplacer trop de dépendances par des objets factices dans ses tests unitaires ?",
+   "answerable": true,
+   "expected": "On peut obtenir l'effet inverse de celui recherché : des tests plus longs à exécuter, compliqués à comprendre et à maintenir.",
+   "passage": "Cependant, une utilisation abusive de mock peut avoir l'effet inverse, notamment allonger le temps d'exécution des tests, rendre les tests compliqués à comprendre et à maintenir.",
+   "title": "Test unitaire",
+   "url": "https://fr.wikipedia.org/wiki/Test%20unitaire",
+   "ranks": {
+    "bm25": 4,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.7,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-07",
+   "matiere": "Genie Logiciel",
+   "question": "Combien de personnes une équipe Scrum compte-t-elle au maximum, en règle générale, d'après le Guide Scrum de 2020 ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "genielog-08",
+   "matiere": "Genie Logiciel",
+   "question": "Qui a formulé le premier le principe ouvert/fermé, et dans quel livre ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-01",
+   "matiere": "Intelligence Artificielle",
+   "question": "Si je gonfle d'un facteur 3 l'estimation admissible utilisée par A* pour gagner du temps, quelle borne reste-t-il sur le coût du trajet obtenu ?",
+   "answerable": true,
+   "expected": "Le trajet trouvé coûte au plus 3 fois le coût minimal : avec une heuristique multipliée par w, le poids du chemin est au plus w fois le poids minimal.",
+   "passage": "WA* (weighted A*) est l'algorithme A* dans lequel l'heuristique h est multipliée par un poids w. L'algorithme est alors généralement plus rapide mais au prix de la garantie. Le poids du chemin trouvé est cependant au plus w multiplié par le poids minimal.",
+   "title": "Algorithme A*",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20A%2A",
+   "ranks": {
+    "bm25": null,
+    "semantique": null,
+    "hybride": null
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-02",
+   "matiere": "Intelligence Artificielle",
+   "question": "Quelle relation géométrique entre deux pas successifs explique que la descente de gradient avance souvent en dents de scie ?",
+   "answerable": true,
+   "expected": "Le gradient calculé à une itération est orthogonal à celui de l'itération précédente.",
+   "passage": "permet de constater le caractère zigzagant de la méthode du gradient, dû au fait que le gradient d'un itéré est orthogonal au gradient du précédent.",
+   "title": "Algorithme du gradient",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20du%20gradient",
+   "ranks": {
+    "bm25": 4,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-03",
+   "matiere": "Intelligence Artificielle",
+   "question": "Au jeu de Hex, celui qui commence a-t-il un avantage théorique, et sait-on comment l'exploiter ?",
+   "answerable": true,
+   "expected": "Oui, il est établi que le premier joueur peut toujours gagner, mais la stratégie qui le permet n'est pas connue.",
+   "passage": "Le jeu de hex est un exemple où l'existence d'un tel algorithme est établie et montre que le premier joueur peut toujours gagner, sans pour autant que cette stratégie soit connue.",
+   "title": "Algorithme minimax",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20minimax",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-04",
+   "matiere": "Intelligence Artificielle",
+   "question": "Quand et par qui les SVM ont-ils été adaptés à la prédiction d'une valeur continue ?",
+   "answerable": true,
+   "expected": "En 1996, par Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola.",
+   "passage": "Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola ont proposé en 1996 une méthode pour utiliser des SVM afin de résoudre des problèmes de régression.",
+   "title": "Machine à vecteurs de support",
+   "url": "https://fr.wikipedia.org/wiki/Machine%20%C3%A0%20vecteurs%20de%20support",
+   "ranks": {
+    "bm25": 5,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 0.7,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-05",
+   "matiere": "Intelligence Artificielle",
+   "question": "À qui Jürgen Schmidhuber attribue-t-il l'invention de la rétropropagation, et dans quel travail universitaire apparaît-elle ?",
+   "answerable": true,
+   "expected": "À Seppo Linnainmaa, dans son mémoire de maîtrise soutenu à l'université d'Helsinki en 1970.",
+   "passage": "Jürgen Schmidhuber, dans un état de l'art publié en 2015 établit que la méthode a été mise au point pour la première fois par Seppo Linnainmaa dans son mémoire de maîtrise soutenu à l'université d'Helsinki en 1970.",
+   "title": "Rétropropagation du gradient",
+   "url": "https://fr.wikipedia.org/wiki/R%C3%A9tropropagation%20du%20gradient",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-06",
+   "matiere": "Intelligence Artificielle",
+   "question": "Mes données comptent bien plus d'exemples d'une catégorie que de l'autre : quelle variante du k-fold choisir pour que les scores n'en soient pas faussés ?",
+   "answerable": true,
+   "expected": "La validation croisée stratifiée, qui évite que la performance soit biaisée par une répartition des classes qui change d'un ensemble à l'autre.",
+   "passage": "pour éviter que la performance de validation (et d'apprentissage) ne soit biaisée par une répartition changeante des classes d'un ensemble de validation (resp. d'apprentissage) à un autre, il est recommandé d'utiliser une validation croisée stratifiée (« stratified cross validation »).",
+   "title": "Validation croisée",
+   "url": "https://fr.wikipedia.org/wiki/Validation%20crois%C3%A9e",
+   "ranks": {
+    "bm25": null,
+    "semantique": 1,
+    "hybride": 3
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "ia-07",
+   "matiere": "Intelligence Artificielle",
+   "question": "Si les coups sont parfaitement ordonnés, combien de positions l'élagage alpha-bêta doit-il évaluer pour un facteur de branchement b et une profondeur d ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 0.0,
+    "semantique": 0.0,
+    "hybride": 0.0
+   }
+  },
+  {
+   "id": "ia-08",
+   "matiere": "Intelligence Artificielle",
+   "question": "Qui a proposé le dropout pour limiter le surapprentissage des réseaux de neurones, et en quelle année ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-01",
+   "matiere": "Logique & Prolog",
+   "question": "Dans un solveur de type DPLL, jusqu'où la manière de sélectionner la prochaine variable à fixer peut-elle faire varier la durée du calcul ?",
+   "answerable": true,
+   "expected": "Énormément : pour certaines classes d'instances de SAT, le temps d'exécution est constant avec certaines heuristiques de branchement et exponentiel avec d'autres.",
+   "passage": "Ce choix influe drastiquement sur l'efficacité de l'algorithme : il peut exister des classes d'instances de SAT pour lequel le temps d'exécution est constant pour certaines heuristiques de branchement et exponentiel pour d'autres.",
+   "title": "Algorithme DPLL",
+   "url": "https://fr.wikipedia.org/wiki/Algorithme%20DPLL",
+   "ranks": {
+    "bm25": null,
+    "semantique": 1,
+    "hybride": 3
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 0.7,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-02",
+   "matiere": "Logique & Prolog",
+   "question": "SAT est NP-complet en général : dans quelle classe de complexité tombe-t-on si l'on se limite aux clauses de Horn ?",
+   "answerable": true,
+   "expected": "Dans la classe P : ce problème, appelé HORN-SAT, est dans P et complet pour cette classe.",
+   "passage": "le problème de la satisfiabilité d’un ensemble de clauses de Horn — aussi appelé HORN–SAT — est dans la classe P et complet pour cette classe.",
+   "title": "Clause de Horn",
+   "url": "https://fr.wikipedia.org/wiki/Clause%20de%20Horn",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 2,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-03",
+   "matiere": "Logique & Prolog",
+   "question": "Quand on ajoute des symboles auxiliaires pour mettre une formule en FNC sans faire exploser sa taille, qu'est-ce que le résultat garde en commun avec la formule de départ, et que perd-il ?",
+   "answerable": true,
+   "expected": "Il garde la satisfiabilité de la formule originale, mais il ne lui est plus logiquement équivalent.",
+   "passage": "il est possible d'appliquer des transformations en introduisant des variables supplémentaires. De ce fait, ce type de transformation ne crée plus des formules logiquement équivalentes, comme la transformation précédente, mais des transformations qui préservent la satisfiabilité de la formule originale.",
+   "title": "Forme normale conjonctive",
+   "url": "https://fr.wikipedia.org/wiki/Forme%20normale%20conjonctive",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-04",
+   "matiere": "Logique & Prolog",
+   "question": "Qui a le premier donné un fondement logique à la négation par l'échec de Prolog, et par rapport à quelle transformation du programme ?",
+   "answerable": true,
+   "expected": "Keith Clark, en 1978 : il a montré qu'elle était correcte par rapport à la complétion du programme logique.",
+   "passage": "La sémantique de la négation par l'échec est restée un problème ouvert jusqu'à ce que Keith Clark montre en 1978 qu'elle était correcte par rapport à la complétion du programme logique",
+   "title": "Négation par l'échec",
+   "url": "https://fr.wikipedia.org/wiki/N%C3%A9gation%20par%20l%27%C3%A9chec",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-05",
+   "matiere": "Logique & Prolog",
+   "question": "Quelle extension de Prolog, conçue à l'IRIT, permet de raisonner sur le nécessaire et le possible ?",
+   "answerable": true,
+   "expected": "Le langage MOLOG, développé par l'équipe de Luis Fariñas Del Cerro, qui étend Prolog à la logique modale.",
+   "passage": "PROLOG est également le support d'extensions dans le domaine de la logique non classique, et en particulier de la logique modale, avec le langage MOLOG développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT.",
+   "title": "Prolog",
+   "url": "https://fr.wikipedia.org/wiki/Prolog",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.5,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-06",
+   "matiere": "Logique & Prolog",
+   "question": "Peut-on espérer accélérer nettement l'unification en la répartissant sur un grand nombre de processeurs ?",
+   "answerable": true,
+   "expected": "A priori non : Dwork et al. ont démontré en 1984 que l'unification est P-complète, ce qui signifie qu'elle est a priori difficile à paralléliser.",
+   "passage": "En 1984, Dwork et al. démontrent que l'unification est P-complet, ce qui signifie qu'a priori l'unification est difficile à paralléliser.",
+   "title": "Unification",
+   "url": "https://fr.wikipedia.org/wiki/Unification",
+   "ranks": {
+    "bm25": 5,
+    "semantique": 1,
+    "hybride": 2
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-07",
+   "matiere": "Logique & Prolog",
+   "question": "En quelle année la première norme ISO du langage Prolog a-t-elle été publiée ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "logique-08",
+   "matiere": "Logique & Prolog",
+   "question": "Qui a démontré que le problème SAT est NP-complet, et en quelle année ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-01",
+   "matiere": "SGBD Graphes",
+   "question": "Quelle différence y a-t-il entre la façon dont une base graphe relie deux enregistrements et une clé étrangère d'un SGBD relationnel ?",
+   "answerable": true,
+   "expected": "Une base orientée graphe parcourt les relations par des pointeurs physiques, alors qu'une clé étrangère n'offre qu'un pointeur logique.",
+   "passage": "les bases de données orientées graphes permettent de parcourir les relations grâce à des pointeurs physiques, ce qui n'est pas le cas des clefs étrangères (des bases relationnelles) qui offrent uniquement des pointeurs logiques.",
+   "title": "Base de données orientée graphe",
+   "url": "https://fr.wikipedia.org/wiki/Base%20de%20donn%C3%A9es%20orient%C3%A9e%20graphe",
+   "ranks": {
+    "bm25": null,
+    "semantique": 2,
+    "hybride": 4
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-02",
+   "matiere": "SGBD Graphes",
+   "question": "Neo4j refuse d'effacer un nœud parce qu'il est encore connecté à d'autres. Quelle instruction permet de l'enlever d'un seul coup avec tous ses liens ?",
+   "answerable": true,
+   "expected": "La commande detach delete n, qui supprime le nœud et toutes ses relations.",
+   "passage": "Il est impossible de supprimer un nœud tant qu'il existera des relations entre ce nœud et un autre. Pour supprimer un nœud et toutes ses relations automatiquement, il existe la commande detach delete n.",
+   "title": "Neo4j",
+   "url": "https://fr.wikipedia.org/wiki/Neo4j",
+   "ranks": {
+    "bm25": 3,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-03",
+   "matiere": "SGBD Graphes",
+   "question": "En 2010, quelle part des informaticiens interrogés dans une enquête ignorait jusqu'à l'existence du NoSQL ?",
+   "answerable": true,
+   "expected": "44 % des professionnels de l'informatique sondés n'avaient jamais entendu parler de NoSQL.",
+   "passage": "Lors d'un sondage réalisé en 2010 auprès de professionnels de l'informatique, 44 % des sondés répondaient encore qu'ils n'avaient jamais entendu parler de NoSQL.",
+   "title": "NoSQL",
+   "url": "https://fr.wikipedia.org/wiki/NoSQL",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-04",
+   "matiere": "SGBD Graphes",
+   "question": "Une base RDF ne stocke que les filiations d'une famille. Sans passer par une mise à jour, quelle forme de requête SPARQL produit de nouveaux triplets pour les liens entre oncles et neveux, absents au départ ?",
+   "answerable": true,
+   "expected": "Une requête CONSTRUCT, qui permet d'ajouter des relations comme oncle-neveu non déclarées explicitement dans le graphe initial.",
+   "passage": "Par exemple sur un graphe RDF contenant des informations généalogiques, on pourra par une requête SELECT trouver les parents ou grands-parents d'une personne donnée, et par des requêtes CONSTRUCT ajouter des relations frère-sœur, cousin-cousine, oncle-neveu, qui ne seraient pas explicitement déclarées dans le graphe initial.",
+   "title": "SPARQL",
+   "url": "https://fr.wikipedia.org/wiki/SPARQL",
+   "ranks": {
+    "bm25": 2,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-05",
+   "matiere": "SGBD Graphes",
+   "question": "Quel profil d'OWL 2 choisir pour un vocabulaire documentaire peu complexe mais peuplé d'énormément d'instances ?",
+   "answerable": true,
+   "expected": "Le profil OWL 2 QL (Query Language), prévu pour les ontologies simples comportant un grand nombre d'individus, comme un thésaurus.",
+   "passage": "OWL 2 QL (Query Language - pour les ontologies simples avec un grand nombre d'individus, comme un thésaurus par exemple)",
+   "title": "Web Ontology Language",
+   "url": "https://fr.wikipedia.org/wiki/Web%20Ontology%20Language",
+   "ranks": {
+    "bm25": 8,
+    "semantique": 1,
+    "hybride": 3
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-06",
+   "matiere": "SGBD Graphes",
+   "question": "Quel volume de triplets RDF a-t-on obtenu en publiant sous cette forme les Wikipédias anglophone, germanophone et francophone au printemps 2006 ?",
+   "answerable": true,
+   "expected": "47 millions de triplets.",
+   "passage": "Wikipédia : en avril 2006, le contenu des espaces de noms 0 et 14 (catégories) des versions anglaises, allemande et française a été rendu disponible sous la forme de 47 millions de triplets.",
+   "title": "Resource Description Framework",
+   "url": "https://fr.wikipedia.org/wiki/Resource%20Description%20Framework",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-07",
+   "matiere": "SGBD Graphes",
+   "question": "Sur quel port réseau un serveur Neo4j écoute-t-il par défaut les connexions du protocole Bolt ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgbdgraphes-08",
+   "matiere": "SGBD Graphes",
+   "question": "Quel langage le W3C a-t-il recommandé en 2017 pour décrire, sous forme de « shapes », les contraintes qu'un graphe RDF doit respecter ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-01",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "J'ai créé un index composite sur (pays, ville, rue, numéro). Quels index plus courts peut-il remplacer ?",
+   "answerable": true,
+   "expected": "Ceux formés de ses premières colonnes, dans l'ordre : (pays, ville, rue), (pays, ville) ou (pays).",
+   "passage": "Dans le cas d'un index multi-colonnes, le SGBD peut \"décider\" de l'utiliser partiellement, dans l'ordre des colonnes de l'index. En d'autres termes, un index sur des colonnes (c1,c2,c3,c4) peut être utilisé comme un index (c1,c2,c3), (c1,c2) ou (c1).",
+   "title": "Index (base de données)",
+   "url": "https://fr.wikipedia.org/wiki/Index%20%28base%20de%20donn%C3%A9es%29",
+   "ranks": {
+    "bm25": 4,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-02",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Pourquoi une colonne qui stocke tel quel le numéro de sécurité sociale français enfreint-elle la première forme normale ?",
+   "answerable": true,
+   "expected": "Parce que ce numéro n'est pas atomique : il se découpe en quatre parties distinctes (sexe, date de naissance partielle, commune de naissance et rang de naissance).",
+   "passage": "le numéro de sécurité sociale français qui est bien non atomique, car découpé en 4 parties distinctes : le sexe (un seul caractère), la date de naissance exprimée de façon partielle (année et mois, 4 caractères), la référence INSEE de la commune de naissance (5 caractères) et enfin, le rang de naissance dans cette commune",
+   "title": "Forme normale (bases de données relationnelles)",
+   "url": "https://fr.wikipedia.org/wiki/Forme%20normale%20%28bases%20de%20donn%C3%A9es%20relationnelles%29",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-03",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "En SQL, pourquoi une condition du type « telephone = NULL » ne retient-elle aucune ligne, même quand la case est vide ?",
+   "answerable": true,
+   "expected": "Parce qu'une comparaison avec NULL, même avec NULL lui-même, n'est ni vraie ni fausse : son résultat est inconnu et n'a pas de valeur booléenne.",
+   "passage": "Par conséquent, la comparaison avec NULL, même avec NULL lui-même, ne peut ni être VRAI ni être FAUX, elle est obligatoirement inconnue et ne possède aucune valeur booléenne.",
+   "title": "Structured Query Language",
+   "url": "https://fr.wikipedia.org/wiki/Structured%20Query%20Language",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-04",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Quand on ajoute une valeur dans un arbre B, on peut couper à l'avance les nœuds saturés pour ne pas avoir à revenir vers la racine. Quel est le prix à payer ?",
+   "answerable": true,
+   "expected": "La hauteur moyenne de l'arbre augmente légèrement.",
+   "passage": "De cette manière on évite une remontée dans l'arbre, puisque l'on assure que le père d'un nœud à scinder en deux peut accueillir une clé supplémentaire. La contrepartie en est une légère augmentation de la hauteur moyenne de l'arbre.",
+   "title": "Arbre B",
+   "url": "https://fr.wikipedia.org/wiki/Arbre%20B",
+   "ranks": {
+    "bm25": 9,
+    "semantique": 2,
+    "hybride": 3
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-05",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Dans une suite de pseudo-transactions, pour quelle catégorie d'objets, soit environ la moitié d'une base, est-il inutile de vérifier l'isolation ?",
+   "answerable": true,
+   "expected": "Les objets de type « table de code », mis à jour épisodiquement par un administrateur centralisé.",
+   "passage": "Dans une base de données, 50 % des objets sont de type « table de code » mis à jour épisodiquement par un administrateur centralisé. Il n'est pas utile de contrôler l'isolation de ces données.",
+   "title": "Transaction informatique",
+   "url": "https://fr.wikipedia.org/wiki/Transaction%20informatique",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.5,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-06",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Avant 1992, on croisait deux tables en SQL en les listant après FROM puis en filtrant avec WHERE. Quel type d'opération cette écriture gérait-elle mal, au point d'être délaissée ?",
+   "answerable": true,
+   "expected": "Les jointures externes, que cette ancienne syntaxe est incapable de réaliser pleinement.",
+   "passage": "Une ancienne syntaxe, remplacée par le JOIN en 1992, consistait à énumérer les tables dans la clause FROM effectuant ainsi un produit cartésien que l'on filtrait par restriction dans la clause WHERE. Cette ancienne syntaxe est aujourd'hui abandonnée du fait de son incapacité à réaliser pleinement les jointures externes.",
+   "title": "Jointure (informatique)",
+   "url": "https://fr.wikipedia.org/wiki/Jointure%20%28informatique%29",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-07",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Quel niveau d'isolation PostgreSQL applique-t-il par défaut à une transaction ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "sgd-08",
+   "matiere": "Systemes de Gestion de Donnees",
+   "question": "Quel nom porte l'ensemble des trois règles (réflexivité, augmentation, transitivité) qui permettent de déduire toutes les dépendances fonctionnelles d'une relation ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 0.0,
+    "semantique": 0.0,
+    "hybride": 0.0
+   }
+  },
+  {
+   "id": "systdistri-01",
+   "matiere": "Systemes Distribues",
+   "question": "Dans un système réparti où certaines machines peuvent mentir et où rien ne protège les échanges contre la falsification, quelle part de participants honnêtes faut-il pour qu'un accord reste possible ?",
+   "answerable": true,
+   "expected": "Il faut que plus des deux tiers des participants soient loyaux (problème des généraux byzantins avec messages oraux).",
+   "passage": "Il a été démontré qu'en utilisant uniquement des messages oraux, ce problème des généraux byzantins peut être résolu, si et seulement si plus des deux tiers des généraux sont loyaux.",
+   "title": "Problème des généraux byzantins",
+   "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me%20des%20g%C3%A9n%C3%A9raux%20byzantins",
+   "ranks": {
+    "bm25": 3,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-02",
+   "matiere": "Systemes Distribues",
+   "question": "Un processus dont l'horloge de Lamport vaut 4 reçoit un message daté de 7. Quelle valeur prend alors son horloge ?",
+   "answerable": true,
+   "expected": "8, car l'estampille devient 1 + max(estampille du message, estampille courante du récepteur), soit 1 + max(7, 4).",
+   "passage": "lors de la réception d'un message, l'estampille prend la valeur 1 + max(estampille du message, estampille courante du récepteur).",
+   "title": "Horloge de Lamport",
+   "url": "https://fr.wikipedia.org/wiki/Horloge%20de%20Lamport",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-03",
+   "matiere": "Systemes Distribues",
+   "question": "Qui a apporté la démonstration rigoureuse de ce qu'Eric Brewer n'avait fait que supposer sur les systèmes répartis, et en quelle année ?",
+   "answerable": true,
+   "expected": "Seth Gilbert et Nancy Lynch, du MIT, en 2002.",
+   "passage": "En 2002, Seth Gilbert et Nancy Lynch du MIT publient une preuve formelle de la vérifiabilité de la conjecture de Brewer, et en font un théorème établi.",
+   "title": "Théorème CAP",
+   "url": "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me%20CAP",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-04",
+   "matiere": "Systemes Distribues",
+   "question": "Combien de serveurs virtuels loués chez Amazon le New York Times a-t-il mobilisés pour convertir ses images TIFF en PDF avec Hadoop ?",
+   "answerable": true,
+   "expected": "100 instances Amazon EC2.",
+   "passage": "À titre d'exemple, le New York Times a utilisé 100 instances Amazon EC2 et une application d'Hadoop pour traiter 4 To d'images raw TIFF (stockées dans Amazon S3) dans 11 millions de fichiers PDF.",
+   "title": "Hadoop",
+   "url": "https://fr.wikipedia.org/wiki/Hadoop",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-05",
+   "matiere": "Systemes Distribues",
+   "question": "Phoenix applique MapReduce aux threads d'une seule machine. Quel gain de vitesse maximal a-t-on mesuré avec huit cœurs ?",
+   "answerable": true,
+   "expected": "Jusqu'à 50 % d'accélération des calculs.",
+   "passage": "Les résultats de Phoenix montrent qu'avec un processeur 4 cœurs, on peut accélérer les calculs de 40 % et avec 8 cœurs, on peut aller jusqu'à 50 %.",
+   "title": "MapReduce",
+   "url": "https://fr.wikipedia.org/wiki/MapReduce",
+   "ranks": {
+    "bm25": 1,
+    "semantique": 1,
+    "hybride": 1
+   },
+   "grades": {
+    "sans_recherche": 0.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-06",
+   "matiere": "Systemes Distribues",
+   "question": "Quel logiciel de téléchargement BitTorrent a adopté avant tous les autres une table de hachage distribuée ?",
+   "answerable": true,
+   "expected": "Azureus, suivi par le client officiel BitTorrent.",
+   "passage": "Le premier client BitTorrent à utiliser une DHT était Azureus, suivi du client officiel BitTorrent qui créa une version différente.",
+   "title": "Table de hachage distribuée",
+   "url": "https://fr.wikipedia.org/wiki/Table%20de%20hachage%20distribu%C3%A9e",
+   "ranks": {
+    "bm25": null,
+    "semantique": 3,
+    "hybride": 6
+   },
+   "grades": {
+    "sans_recherche": 1.0,
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-07",
+   "matiere": "Systemes Distribues",
+   "question": "Quelle est la taille par défaut d'un bloc HDFS depuis Hadoop 2 ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  },
+  {
+   "id": "systdistri-08",
+   "matiere": "Systemes Distribues",
+   "question": "Quels chercheurs ont prouvé en 1985 qu'aucun algorithme déterministe ne garantit le consensus dans un système asynchrone si un seul processus peut tomber en panne ?",
+   "answerable": false,
+   "grades": {
+    "bm25": 1.0,
+    "semantique": 1.0,
+    "hybride": 1.0
+   }
+  }
+ ]
+}

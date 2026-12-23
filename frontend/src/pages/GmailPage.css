@@ -276,7 +276,7 @@
 
 .gm-tab.active {
   background: var(--accent);
-  color: white;
+  color: var(--sur-accent);
 }
 
 .gm-tab-badge {
@@ -339,7 +339,7 @@
 
 .gm-filter-btn.active {
   background: var(--accent);
-  color: white;
+  color: var(--sur-accent);
 }
 
 /* ── Category filter chips ───────────────────────────────────────────── */

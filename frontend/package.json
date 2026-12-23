@@ -7,18 +7,18 @@
     "dev": "vite",
     "build": "vite build",
     "build:demo": "VITE_DEMO_OFFLINE=1 vite build",
+    "preview:demo": "VITE_DEMO_OFFLINE=1 vite preview --port 4173",
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
-    "chart.js": "^4.5.1",
+    "@fontsource/andika": "^5.3.1",
+    "@fontsource/fira-mono": "^5.3.1",
     "dompurify": "^3.3.1",
-    "highlight.js": "^11.11.1",
     "lucide-react": "^0.563.0",
     "marked": "^17.0.1",
     "react": "^19.2.0",
-    "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.0"
   },

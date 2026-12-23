@@ -135,5 +135,7 @@ def test_bm25_results_can_be_recomputed_without_a_key(chunks, questions):
 def test_the_readme_shows_the_tables_computed_from_the_raw_files():
     readme = README.read_text(encoding="utf-8")
     assert bench.all_tables() in readme
+    tables = bench.RESULTS_DIR / bench.TABLES_FILE
+    assert tables.read_text(encoding="utf-8") == bench.all_tables() + "\n"
     published = bench.RESULTS_DIR / bench.STABILITY_TABLE
     assert bench.stability_rows() == published.read_text(encoding="utf-8")

@@ -1,215 +1,272 @@
 /**
- * EvaluationPage -- Full-page evaluation dashboard.
+ * Page Évaluation : banc d'essai public (80 questions, 4 variantes).
  *
- * Route: /evaluation
- * Replaces the old in-page modal with a dedicated page.
+ * Les nombres viennent de src/demo/data/benchmark.json, écrit par
+ * scripts/export_demo.py depuis evaluation/results/. Hors démo, la page permet
+ * aussi d'évaluer ses propres cours (API Flask).
  */
 
-import React, { useState, useEffect } from 'react'
-import { fetchLatestEval, fetchEvalHistory, runEvaluation } from '../services/api'
+import React, { useEffect, useState } from 'react'
+import benchmark from '../demo/data/benchmark.json'
+import { subject } from '../app/subjects'
+import { ANSWER_COLUMNS, SEARCH_COLUMNS, decimal, percentCell } from '../demo/results'
 import { DEMO_OFFLINE, REPO_URL } from '../demo/flags'
-import '../app/components/ui/EvaluationModal.css'
+import { fetchLatestEval, runEvaluation } from '../services/api'
+import './EvaluationPage.css'
 
-export default function EvaluationPage() {
-  const [loading, setLoading] = useState(false)
-  const [results, setResults] = useState(null)
-  const [history, setHistory] = useState([])
+const NAMES = {
+  sans_recherche: 'Sans recherche',
+  bm25: 'Par les mots (BM25)',
+  semantique: 'Par le sens',
+  hybride: 'Hybride',
+}
+const COMPARED = ['semantique', 'hybride', 'bm25']
+const TICKS = [0, 25, 50, 75, 100]
 
-  useEffect(() => {
-    loadLatest()
-    loadHistory()
-  }, [])
-
-  const loadLatest = async () => {
-    try {
-      const data = await fetchLatestEval()
-      setResults(data)
-    } catch {
-      // No previous results — that's fine
-    }
-  }
-
-  const loadHistory = async () => {
-    try {
-      const data = await fetchEvalHistory()
-      setHistory(data)
-    } catch (err) {
-      console.error('Failed to load eval history:', err)
-    }
-  }
-
-  const handleRun = async () => {
-    setLoading(true)
-    try {
-      const data = await runEvaluation()
-      setResults(data)
-      await loadHistory()
-    } catch (err) {
-      console.error('Evaluation failed:', err)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  // null : mesure manquante (appel au juge en échec ou note illisible), pas un zéro.
-  const pct = (v) => (v == null ? '—' : `${(v * 100).toFixed(0)}%`)
-  const missing = Object.values(results?.missing || {}).reduce((sum, n) => sum + n, 0)
-
+/** Moyenne (point) et intervalle à 95 % (trait), une ligne par variante. */
+function Intervals({ title, note, rows }) {
   return (
-    <div className="eval-page" style={{ padding: '2rem', overflowY: 'auto', flex: 1 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <h2 className="gradient-text" style={{ fontSize: '1.5rem' }}>Evaluation du systeme RAG</h2>
-        {!DEMO_OFFLINE && (
-          <button className="btn btn-primary" onClick={handleRun} disabled={loading}>
-            {loading ? 'Evaluation en cours...' : 'Lancer l\'evaluation'}
-          </button>
+    <figure className="intervalles">
+      <figcaption>
+        <h3>{title}</h3>
+        <p>{note}</p>
+      </figcaption>
+      <div className="intervalles-corps">
+        {rows.map(({ id, summary, best }) => (
+          <div key={id} className={`intervalle${best ? ' meilleur' : ''}`} title={`${NAMES[id]} : ${percentCell(summary)}`}>
+            <span className="intervalle-nom">{NAMES[id]}</span>
+            <span className="intervalle-axe" aria-hidden="true">
+              <span
+                className="intervalle-trait"
+                style={{ left: `${summary.low}%`, width: `${summary.high - summary.low}%` }}
+              />
+              <span className="intervalle-point" style={{ left: `${summary.mean}%` }} />
+            </span>
+            <span className="intervalle-valeur">
+              <strong>{decimal(summary.mean)} %</strong>
+              <small>{decimal(summary.low)} à {decimal(summary.high)}</small>
+            </span>
+          </div>
+        ))}
+        <div className="intervalle graduations" aria-hidden="true">
+          <span className="intervalle-axe">
+            {TICKS.map(t => <span key={t} style={{ left: `${t}%` }}>{t}</span>)}
+          </span>
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+/** « 48,3 % [35,0 ; 61,7] » : l'intervalle passe à la ligne en bloc s'il manque de place. */
+function Cell({ text }) {
+  const [value, interval] = text.split(' [')
+  return (
+    <span className="cellule">
+      <span>{value}</span>{interval && <>{' '}<span>[{interval}</span></>}
+    </span>
+  )
+}
+
+function Table({ caption, first, columns, rows }) {
+  return (
+    <div className="tableau">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{first}</th>
+            {columns.map(([key, label]) => <th key={key} scope="col">{label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row.id}>
+              <th scope="row">{row.label}</th>
+              {columns.map(([key, label, format]) => <td key={key} data-colonne={label}><Cell text={format(row[key])} /></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const FILTERS = [
+  ['toutes', 'Toutes', () => true],
+  ['ecart', 'Où les mots ratent le bon passage', q => q.answerable && !q.ranks.bm25],
+  ['hybride', 'Où l’hybride recule', q => q.answerable && (q.ranks.hybride ?? 99) > (q.ranks.semantique ?? 99)],
+  ['absentes', 'Sans réponse dans le cours', q => !q.answerable],
+]
+
+const rankText = rank => (rank ? `${rank}${rank === 1 ? 'er' : 'e'}` : 'au-delà du 10e')
+const gradeText = grade => (grade == null ? 'non mesurée' : `${Math.round(100 * grade)} %`)
+
+function Question({ q }) {
+  return (
+    <details className="cas" style={{ '--matiere': subject(q.matiere).color }}>
+      <summary>
+        <span className="cas-question">{q.question.replace(/ ([?!:;»])/g, '\u00a0$1')}</span>
+        <span className="cas-rangs">
+          {q.answerable
+            ? COMPARED.map(id => (
+              <span key={id} className={q.ranks[id] === 1 ? 'premier' : undefined}>
+                <small>{{ semantique: 'sens', hybride: 'hybride', bm25: 'mots' }[id]}</small> {q.ranks[id] ?? '–'}
+              </span>
+            ))
+            : <span className="cas-absente">sans réponse</span>}
+        </span>
+      </summary>
+      <div className="cas-detail">
+        {q.answerable ? (
+          <>
+            <p><strong>Réponse attendue.</strong> {q.expected}</p>
+            <blockquote>
+              <mark>{q.passage}</mark>
+              <footer><a href={q.url} target="_blank" rel="noopener noreferrer">{q.title}</a>, {subject(q.matiere).label}</footer>
+            </blockquote>
+            <p>
+              <strong>Rang du passage.</strong>{' '}
+              {COMPARED.map(id => `${NAMES[id]} : ${rankText(q.ranks[id])}`).join('. ')}.
+            </p>
+            <p>
+              <strong>Complétude des réponses.</strong>{' '}
+              {Object.entries(q.grades).map(([id, g]) => `${NAMES[id]} : ${gradeText(g)}`).join('. ')}.
+            </p>
+          </>
+        ) : (
+          <p>
+            <strong>Le cours ne contient pas la réponse.</strong>{' '}
+            {Object.entries(q.grades)
+              .map(([id, g]) => `${NAMES[id]} : ${g == null ? 'non mesuré' : g ? 'l’assistant le dit' : 'l’assistant ne le dit pas'}`)
+              .join('. ')}.
+          </p>
         )}
       </div>
+    </details>
+  )
+}
 
-      {DEMO_OFFLINE && results && (
-        <p style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-          Résultats enregistrés le {results.timestamp?.slice(0, 10)} ({results.total_questions} questions ;
-          génération et jugement par gpt-4o-mini) sur les cours du Master 1, qui ne sont pas inclus
-          dans le dépôt. La démo affiche ce fichier tel quel et ne peut pas relancer l'évaluation
-          (<code>python -m scripts.evaluate</code>, clé API requise).
+/** Hors démo : la même notation, sur les documents indexés par l'utilisateur. */
+function OwnCourses() {
+  const [results, setResults] = useState(null)
+  const [state, setState] = useState('repos')
+
+  useEffect(() => {
+    // Les résultats d'avant la notation 2 ne sont pas comparables : ignorés.
+    fetchLatestEval()
+      .then(data => data.scoring_version >= 2 && setResults(data))
+      .catch(() => {})
+  }, [])
+
+  const run = async () => {
+    setState('en cours')
+    try {
+      setResults(await runEvaluation())
+      setState('repos')
+    } catch (err) {
+      setState(`L’évaluation a échoué : ${err.message}`)
+    }
+  }
+  const pct = v => (v == null ? 'non mesurée' : `${decimal(100 * v)} %`)
+
+  return (
+    <section>
+      <h2>Vos propres cours</h2>
+      <p>13 questions générales, posées à l’index de vos documents avec les réglages de l’application.</p>
+      <button type="button" className="btn btn-primary" onClick={run} disabled={state === 'en cours'}>
+        {state === 'en cours' ? 'Évaluation en cours, quelques minutes' : 'Lancer l’évaluation'}
+      </button>
+      {state !== 'repos' && state !== 'en cours' && <p role="alert">{state}</p>}
+      {results && (
+        <p>
+          Le {results.timestamp?.slice(0, 10)}, sur {results.total_questions} questions : complétude{' '}
+          {pct(results.avg_completeness)}, fidélité {pct(results.avg_faithfulness)}, pertinence {pct(results.avg_relevance)}.
         </p>
       )}
+    </section>
+  )
+}
 
-      {loading && (
-        <div className="loading-state" style={{ textAlign: 'center', padding: '3rem' }}>
-          <div className="spinner spinner-lg" />
-          <p style={{ marginTop: '1rem', color: 'var(--text-secondary)' }}>
-            Evaluation en cours... Cela peut prendre quelques minutes.
-          </p>
+export default function EvaluationPage() {
+  const [filter, setFilter] = useState('toutes')
+  const shown = benchmark.questions.filter(FILTERS.find(([id]) => id === filter)[2])
+  const search = id => benchmark.searches.find(s => s.id === id)
+  const answer = id => benchmark.answers.find(a => a.id === id)
+
+  return (
+    <main className="evaluation">
+      <div className="evaluation-page">
+        <h1>La recherche hybride ne gagne pas</h1>
+        <p className="evaluation-chapeau">
+          {benchmark.questions.length} questions posées à {benchmark.answers.length} variantes de l’assistant, sur un corpus public.
+          Combiner mots et sens fait mieux que les mots seuls, mais classe le bon passage moins haut
+          que le sens seul. Avec {benchmark.top_k} passages fournis au modèle, les deux donnent des réponses aussi complètes.
+        </p>
+
+        <div className="evaluation-figures">
+          <Intervals
+            title="Le bon passage arrive en tête"
+            note={`Part des ${benchmark.answerable} questions où il est classé premier`}
+            rows={COMPARED.map(id => ({ id, summary: search(id).recall_1, best: id === 'semantique' }))}
+          />
+          <Intervals
+            title="La réponse est complète"
+            note={`Complétude moyenne sur les mêmes ${benchmark.answerable} questions`}
+            rows={[...COMPARED, 'sans_recherche'].map(id => ({ id, summary: answer(id).completeness, best: false }))}
+          />
         </div>
-      )}
+        <p className="evaluation-legende">
+          Point : moyenne. Trait : intervalle de confiance à 95 %. Sans recherche, le modèle répond déjà bien :
+          il connaît sans doute Wikipédia.
+        </p>
 
-      {!loading && results && (
-        <>
-          {/* Primary metrics */}
-          <div className="metrics-grid">
-            <div className="metric-card metric-primary">
-              <div className="metric-label">Score Global</div>
-              <div className="metric-value">{pct(results.overall_score)}</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-label">Fidelite</div>
-              <div className="metric-value">{pct(results.avg_faithfulness)}</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-label">Pertinence</div>
-              <div className="metric-value">{pct(results.avg_relevance)}</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-label">Completude</div>
-              <div className="metric-value">{pct(results.avg_completeness)}</div>
-            </div>
-          </div>
+        <h2>Tous les résultats</h2>
+        <Table
+          caption={`Recherche, sur ${benchmark.answerable} questions avec passage annoté`}
+          first="Recherche"
+          columns={SEARCH_COLUMNS}
+          rows={benchmark.searches}
+        />
+        <Table
+          caption={`Réponses de ${benchmark.chat_model}, notées par ${benchmark.judge_model}`}
+          first="Variante"
+          columns={ANSWER_COLUMNS}
+          rows={benchmark.answers}
+        />
+        <p>
+          Rappel@k : part des questions dont le bon passage est dans les k premiers. MRR : moyenne de 1/rang. L’absence signalée porte sur les {benchmark.unanswerable} questions sans réponse dans le corpus.
+        </p>
 
-          {/* Secondary metrics */}
-          <div className="secondary-metrics" style={{ marginTop: '1rem' }}>
-            <div className="metric-item">
-              <span>Similarite semantique</span>
-              <span>{pct(results.avg_semantic_similarity)}</span>
-            </div>
-            <div className="metric-item">
-              <span>Mots-cles (reponse)</span>
-              <span>{pct(results.avg_keyword_coverage)}</span>
-            </div>
-            <div className="metric-item">
-              <span>Match matiere</span>
-              <span>{pct(results.avg_subject_match)}</span>
-            </div>
-            <div className="metric-item">
-              <span>Latence moyenne</span>
-              <span>{(results.avg_latency ?? 0).toFixed(1)}s</span>
-            </div>
-          </div>
+        <h2>Ce que ces chiffres ne disent pas</h2>
+        <p>
+          Le juge et le modèle évalué sont tous deux des Gemini : ils peuvent partager les mêmes erreurs. Les questions ont été
+          écrites par un agent IA et contrôlées par script, pas par un enseignant.{' '}
+          <a href={`${REPO_URL}#évaluation`} target="_blank" rel="noopener noreferrer">Méthode, données brutes et commandes</a>.
+        </p>
 
-          {(results.scoring_version ?? 1) < 2 && (
-            <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              Résultats de l'ancienne notation, sur un corpus de cours non publié : ni reproductibles
-              ni comparables aux nouveaux.{' '}
-              <a href={`${REPO_URL}#évaluation`} target="_blank" rel="noopener noreferrer">
-                Banc d'essai public (80 questions, 4 variantes)
-              </a>
-            </p>
-          )}
-
-          {missing > 0 && (
-            <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-              {missing} mesure(s) manquante(s) (appel en échec ou note illisible), exclue(s) des moyennes.
-            </p>
-          )}
-
-          {/* Per-question results */}
-          {results.results?.length > 0 && (
-            <div className="eval-results-section" style={{ marginTop: '2rem' }}>
-              <h3>Detail par question</h3>
-              <div className="results-list">
-                {results.results.map((r, i) => {
-                  const scores = [r.answer.faithfulness_score, r.answer.relevance_score, r.answer.completeness_score]
-                    .filter(v => v != null)
-                  const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null
-                  const iconColor = avg >= 0.7 ? '#22c55e' : avg >= 0.4 ? '#f59e0b' : '#ef4444'
-                  const iconPath = avg >= 0.7
-                    ? 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3'
-                    : avg >= 0.4
-                    ? 'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01'
-                    : 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM15 9l-6 6M9 9l6 6'
-                  const icon = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: '0.3rem' }}><path d={iconPath}/></svg>
-                  return (
-                    <details key={i} className="result-item">
-                      <summary>
-                        {icon} Q{i + 1}. {r.question.slice(0, 80)}... — {pct(avg)}
-                      </summary>
-                      <div className="result-details">
-                        <div className="result-metrics-row">
-                          <div className="metric-sm"><span>Fidelite</span><strong>{pct(r.answer.faithfulness_score)}</strong></div>
-                          <div className="metric-sm"><span>Pertinence</span><strong>{pct(r.answer.relevance_score)}</strong></div>
-                          <div className="metric-sm"><span>Completude</span><strong>{pct(r.answer.completeness_score)}</strong></div>
-                          <div className="metric-sm"><span>Latence</span><strong>{r.latency_seconds.toFixed(1)}s</strong></div>
-                        </div>
-                        <div className="result-text">
-                          <strong>Reponse attendue :</strong>
-                          <p className="expected-answer">{r.expected_answer}</p>
-                          <strong>Reponse generee :</strong>
-                          <p className="generated-answer">{r.generated_answer.slice(0, 500)}</p>
-                        </div>
-                      </div>
-                    </details>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* History */}
-          {history.length >= 2 && (
-            <div className="eval-history-section" style={{ marginTop: '2rem' }}>
-              <h3>Historique</h3>
-              <div className="history-list">
-                {history.slice(0, 10).map((h, i) => (
-                  <div key={i} className="history-item">
-                    <span className="history-date">{h.timestamp?.slice(0, 19).replace('T', ' ')}</span>
-                    <span className="history-score">{pct(h.overall_score)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </>
-      )}
-
-      {!loading && !results && (
-        <div className="empty-state">
-          <div className="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <div className="empty-state-title">Aucune evaluation disponible</div>
-          <p className="empty-state-text">
-            Lancez une evaluation pour mesurer la qualite du systeme RAG.
-          </p>
+        <h2>Question par question</h2>
+        <p>
+          À droite, le rang du bon passage dans chaque recherche ; un tiret s’il n’est pas dans les dix premiers.
+        </p>
+        <div className="filtres" role="group" aria-label="Filtrer les questions">
+          {FILTERS.map(([id, label, keep]) => (
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label} ({benchmark.questions.filter(keep).length})
+            </button>
+          ))}
         </div>
-      )}
-    </div>
+        <div className="liste-cas">
+          {shown.map(q => <Question key={q.id} q={q} />)}
+        </div>
+
+        {!DEMO_OFFLINE && <OwnCourses />}
+        <p className="evaluation-pied">
+          Passages :{' '}
+          <a href={`${REPO_URL}/blob/main/evaluation/corpus/README.md`} target="_blank" rel="noopener noreferrer">Wikipédia</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+        </p>
+      </div>
+    </main>
   )
 }

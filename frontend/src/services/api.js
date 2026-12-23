@@ -108,10 +108,6 @@ export function fetchLatestEval() {
   return get('/eval/latest')
 }
 
-export function fetchEvalHistory() {
-  return get('/eval/history')
-}
-
 // ---------------------------------------------------------------------------
 // YouTube
 // ---------------------------------------------------------------------------

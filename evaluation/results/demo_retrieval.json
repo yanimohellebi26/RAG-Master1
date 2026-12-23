@@ -1,0 +1,2450 @@
+{
+ "config": {
+  "embedding_model": "gemini-embedding-001",
+  "dimensions": 768,
+  "quantization": "int8",
+  "k": 10
+ },
+ "items": {
+  "algo-01": {
+   "relevant": [
+    "Algo/tri_rapide.txt#4"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_rapide.txt#3",
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_fusion.txt#3",
+     "Algo/tri_rapide.txt#5",
+     "Algo/tri_fusion.txt#0",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_rapide.txt#2",
+     "Algo/tri_rapide.txt#1",
+     "SGD/arbre_b.txt#2"
+    ],
+    "similarite": [
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_rapide.txt#3",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_rapide.txt#2",
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_rapide.txt#1",
+     "Algo/tri_fusion.txt#3",
+     "Algo/tri_fusion.txt#0",
+     "Algo/tri_fusion.txt#1",
+     "Algo/tri_rapide.txt#5"
+    ]
+   }
+  },
+  "algo-02": {
+   "relevant": [
+    "Algo/table_de_hachage.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/transmission_control_protocol.txt#1",
+     "Algo/table_de_hachage.txt#3",
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "CWA/cross_site_scripting.txt#2",
+     "Algo/table_de_hachage.txt#0",
+     "Algo/table_de_hachage.txt#1",
+     "SGD/transaction_informatique.txt#2",
+     "Algo/table_de_hachage.txt#2",
+     "Cloud/transmission_control_protocol.txt#2",
+     "SystDistri/pair_a_pair.txt#0"
+    ],
+    "similarite": [
+     "Algo/table_de_hachage.txt#1",
+     "Algo/table_de_hachage.txt#2",
+     "Algo/table_de_hachage.txt#4",
+     "Algo/table_de_hachage.txt#3",
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "SystDistri/table_de_hachage_distribuee.txt#1",
+     "Algo/table_de_hachage.txt#0",
+     "Cloud/domain_name_system.txt#11",
+     "SystDistri/mapreduce.txt#10",
+     "SystDistri/mapreduce.txt#11"
+    ]
+   }
+  },
+  "algo-03": {
+   "relevant": [
+    "Algo/algorithme_de_dijkstra.txt#4"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/algorithme_a_etoile.txt#2",
+     "IA/algorithme_a_etoile.txt#1",
+     "IA/algorithme_a_etoile.txt#0",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "IA/algorithme_a_etoile.txt#3",
+     "Algo/algorithme_de_dijkstra.txt#2",
+     "Algo/algorithme_de_dijkstra.txt#1",
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "Algo/algorithme_de_dijkstra.txt#4",
+     "Algo/algorithme_glouton.txt#0"
+    ],
+    "similarite": [
+     "Algo/algorithme_de_dijkstra.txt#4",
+     "Algo/algorithme_de_dijkstra.txt#2",
+     "Algo/algorithme_de_dijkstra.txt#1",
+     "Algo/algorithme_de_dijkstra.txt#3",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "IA/algorithme_a_etoile.txt#1",
+     "Algo/algorithme_glouton.txt#1",
+     "IA/algorithme_a_etoile.txt#0",
+     "IA/algorithme_a_etoile.txt#3",
+     "IA/algorithme_a_etoile.txt#2"
+    ]
+   }
+  },
+  "algo-04": {
+   "relevant": [
+    "Algo/algorithme_glouton.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Algo/algorithme_glouton.txt#0",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "IA/algorithme_a_etoile.txt#1",
+     "Algo/programmation_dynamique.txt#2",
+     "Logique/regle_de_resolution.txt#1",
+     "GenieLog/patron_de_conception.txt#7",
+     "IA/algorithme_a_etoile.txt#0",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "SystDistri/mapreduce.txt#12",
+     "Algo/table_de_hachage.txt#3"
+    ],
+    "similarite": [
+     "Algo/algorithme_glouton.txt#0",
+     "Algo/algorithme_glouton.txt#1",
+     "Algo/programmation_dynamique.txt#1",
+     "Algo/programmation_dynamique.txt#2",
+     "Algo/programmation_dynamique.txt#0",
+     "Algo/programmation_dynamique.txt#3",
+     "Logique/regle_de_resolution.txt#1",
+     "Algo/algorithme_de_dijkstra.txt#1",
+     "AnalyseExplo/k_moyennes.txt#2",
+     "Algo/tri_rapide.txt#3"
+    ]
+   }
+  },
+  "algo-05": {
+   "relevant": [
+    "Algo/programmation_dynamique.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Algo/programmation_dynamique.txt#3",
+     "Algo/programmation_dynamique.txt#2",
+     "Algo/programmation_dynamique.txt#0",
+     "Algo/programmation_dynamique.txt#1",
+     "GenieLog/cycle_en_v.txt#5",
+     "CWA/ajax_informatique.txt#1",
+     "CWA/representational_state_transfer.txt#2",
+     "Logique/prolog.txt#0",
+     "Logique/prolog.txt#2",
+     "GenieLog/patron_de_conception.txt#0"
+    ],
+    "similarite": [
+     "Algo/programmation_dynamique.txt#3",
+     "Algo/programmation_dynamique.txt#0",
+     "Algo/programmation_dynamique.txt#2",
+     "Algo/programmation_dynamique.txt#1",
+     "Logique/programmation_logique.txt#1",
+     "IA/algorithme_a_etoile.txt#0",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "Logique/programmation_logique.txt#2",
+     "Logique/programmation_logique.txt#0",
+     "AnalyseExplo/k_moyennes.txt#0"
+    ]
+   }
+  },
+  "algo-06": {
+   "relevant": [
+    "Algo/tri_fusion.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Algo/tri_fusion.txt#0",
+     "Algo/tri_fusion.txt#3",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_rapide.txt#1",
+     "Algo/tri_rapide.txt#3",
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_rapide.txt#5",
+     "Algo/tri_rapide.txt#2",
+     "Algo/tri_fusion.txt#1"
+    ],
+    "similarite": [
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_fusion.txt#0",
+     "Algo/tri_fusion.txt#3",
+     "Algo/tri_fusion.txt#1",
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_rapide.txt#3",
+     "Algo/tri_rapide.txt#1",
+     "Algo/tri_rapide.txt#2",
+     "Algo/tri_rapide.txt#5"
+    ]
+   }
+  },
+  "algo-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Algo/algorithme_de_dijkstra.txt#3",
+     "Algo/tas_binaire.txt#0",
+     "Algo/tas_binaire.txt#2",
+     "Algo/tas_binaire.txt#1",
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_fusion.txt#0",
+     "Algo/tri_rapide.txt#2",
+     "Algo/tri_rapide.txt#3",
+     "Algo/algorithme_de_kruskal.txt#1"
+    ],
+    "similarite": [
+     "Algo/tas_binaire.txt#2",
+     "Algo/algorithme_de_dijkstra.txt#3",
+     "Algo/tas_binaire.txt#0",
+     "Algo/tas_binaire.txt#1",
+     "Algo/algorithme_de_kruskal.txt#1",
+     "Algo/algorithme_de_kruskal.txt#0",
+     "Algo/algorithme_de_dijkstra.txt#2",
+     "Algo/algorithme_de_dijkstra.txt#1",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "Algo/tri_fusion.txt#2"
+    ]
+   }
+  },
+  "algo-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_rapide.txt#4",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_rapide.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "Algo/tas_binaire.txt#0",
+     "Algo/tas_binaire.txt#1",
+     "Algo/tas_binaire.txt#2",
+     "Algo/tri_fusion.txt#3",
+     "Algo/tri_fusion.txt#0"
+    ],
+    "similarite": [
+     "Algo/tas_binaire.txt#0",
+     "Algo/tas_binaire.txt#1",
+     "Algo/tas_binaire.txt#2",
+     "Algo/tri_rapide.txt#0",
+     "Algo/algorithme_de_kruskal.txt#0",
+     "IA/algorithme_a_etoile.txt#0",
+     "Algo/tri_rapide.txt#4",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "Algo/tri_fusion.txt#2",
+     "Algo/tri_fusion.txt#1"
+    ]
+   }
+  },
+  "analyseexplo-01": {
+   "relevant": [
+    "AnalyseExplo/k_moyennes.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/k_moyennes.txt#1",
+     "AnalyseExplo/k_moyennes.txt#0",
+     "Algo/table_de_hachage.txt#3",
+     "IA/algorithme_a_etoile.txt#0",
+     "Cloud/cloud_computing.txt#9",
+     "IA/algorithme_a_etoile.txt#1",
+     "IA/algorithme_minimax.txt#1",
+     "AnalyseExplo/k_moyennes.txt#2",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Cloud/transmission_control_protocol.txt#3"
+    ],
+    "similarite": [
+     "AnalyseExplo/k_moyennes.txt#1",
+     "AnalyseExplo/k_moyennes.txt#0",
+     "AnalyseExplo/k_moyennes.txt#3",
+     "AnalyseExplo/k_moyennes.txt#2",
+     "Algo/algorithme_glouton.txt#1",
+     "Algo/algorithme_glouton.txt#0",
+     "Algo/tri_rapide.txt#3",
+     "IA/algorithme_du_gradient.txt#2",
+     "Algo/tri_rapide.txt#5",
+     "IA/algorithme_a_etoile.txt#1"
+    ]
+   }
+  },
+  "analyseexplo-02": {
+   "relevant": [
+    "AnalyseExplo/boite_a_moustaches.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/boite_a_moustaches.txt#0",
+     "SGD/arbre_b.txt#3",
+     "AnalyseExplo/donnee_aberrante.txt#3",
+     "AnalyseExplo/donnee_aberrante.txt#1",
+     "Algo/table_de_hachage.txt#3",
+     "SystDistri/mapreduce.txt#12",
+     "SystDistri/mapreduce.txt#14",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#2",
+     "SystDistri/table_de_hachage_distribuee.txt#0"
+    ],
+    "similarite": [
+     "AnalyseExplo/boite_a_moustaches.txt#1",
+     "AnalyseExplo/boite_a_moustaches.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#2",
+     "AnalyseExplo/donnee_aberrante.txt#1",
+     "AnalyseExplo/donnee_aberrante.txt#5",
+     "AnalyseExplo/donnee_aberrante.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#3",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "AnalyseExplo/regroupement_hierarchique.txt#1"
+    ]
+   }
+  },
+  "analyseexplo-03": {
+   "relevant": [
+    "AnalyseExplo/donnee_aberrante.txt#4"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/donnee_aberrante.txt#5",
+     "SGD/transaction_informatique.txt#2",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#3",
+     "AnalyseExplo/donnee_aberrante.txt#0",
+     "Logique/unification.txt#6",
+     "SystDistri/mapreduce.txt#17",
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "SGBDGraphes/nosql.txt#4",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1"
+    ],
+    "similarite": [
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "AnalyseExplo/donnee_aberrante.txt#5",
+     "AnalyseExplo/donnee_aberrante.txt#3",
+     "AnalyseExplo/donnee_aberrante.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#1",
+     "AnalyseExplo/donnee_aberrante.txt#2",
+     "AnalyseExplo/boite_a_moustaches.txt#1",
+     "AnalyseExplo/regroupement_hierarchique.txt#0",
+     "AnalyseExplo/regroupement_hierarchique.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#1"
+    ]
+   }
+  },
+  "analyseexplo-04": {
+   "relevant": [
+    "AnalyseExplo/analyse_en_composantes_principales.txt#6"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/analyse_en_composantes_principales.txt#6",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#1",
+     "Cloud/domain_name_system.txt#8",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#8",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#7"
+    ],
+    "similarite": [
+     "AnalyseExplo/analyse_en_composantes_principales.txt#6",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#7",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#3",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#2",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#4",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#8"
+    ]
+   }
+  },
+  "analyseexplo-05": {
+   "relevant": [
+    "AnalyseExplo/correlation_statistiques.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "AnalyseExplo/correlation_statistiques.txt#0",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "AnalyseExplo/correlation_statistiques.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "Cloud/transmission_control_protocol.txt#3",
+     "Logique/prolog.txt#6",
+     "Cloud/modele_osi.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#3",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2"
+    ],
+    "similarite": [
+     "AnalyseExplo/correlation_statistiques.txt#0",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "AnalyseExplo/correlation_statistiques.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#0",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3"
+    ]
+   }
+  },
+  "analyseexplo-06": {
+   "relevant": [
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3",
+     "GenieLog/cycle_en_v.txt#2",
+     "CWA/cross_site_request_forgery.txt#1",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "GenieLog/scrum_developpement.txt#2",
+     "GenieLog/cycle_en_v.txt#5",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#7",
+     "Cloud/virtualisation.txt#3",
+     "AnalyseExplo/correlation_statistiques.txt#4"
+    ],
+    "similarite": [
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#4",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#7",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#2",
+     "SGD/transaction_informatique.txt#3"
+    ]
+   }
+  },
+  "analyseexplo-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "AnalyseExplo/k_moyennes.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "GenieLog/scrum_developpement.txt#2",
+     "AnalyseExplo/correlation_statistiques.txt#0",
+     "IA/algorithme_du_gradient.txt#0",
+     "AnalyseExplo/k_moyennes.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#8",
+     "AnalyseExplo/correlation_statistiques.txt#1"
+    ],
+    "similarite": [
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "AnalyseExplo/k_moyennes.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "AnalyseExplo/k_moyennes.txt#0",
+     "AnalyseExplo/k_moyennes.txt#2",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "AnalyseExplo/regroupement_hierarchique.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#1",
+     "AnalyseExplo/boite_a_moustaches.txt#1",
+     "AnalyseExplo/regroupement_hierarchique.txt#1"
+    ]
+   }
+  },
+  "analyseexplo-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "Cloud/user_datagram_protocol.txt#1",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1",
+     "IA/algorithme_minimax.txt#0",
+     "Cloud/user_datagram_protocol.txt#2",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "IA/surapprentissage.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "AnalyseExplo/boite_a_moustaches.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#4"
+    ],
+    "similarite": [
+     "AnalyseExplo/boite_a_moustaches.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#4",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#8",
+     "AnalyseExplo/donnee_aberrante.txt#5",
+     "AnalyseExplo/donnee_aberrante.txt#1",
+     "AnalyseExplo/donnee_aberrante.txt#3"
+    ]
+   }
+  },
+  "cloud-01": {
+   "relevant": [
+    "Cloud/transmission_control_protocol.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/transmission_control_protocol.txt#4",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Cloud/transmission_control_protocol.txt#3",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/transmission_control_protocol.txt#5",
+     "Cloud/transmission_control_protocol.txt#1",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#6",
+     "Algo/algorithme_glouton.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#1"
+    ],
+    "similarite": [
+     "Cloud/transmission_control_protocol.txt#3",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Cloud/transmission_control_protocol.txt#4",
+     "Cloud/transmission_control_protocol.txt#5",
+     "Cloud/transmission_control_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/modele_osi.txt#4",
+     "Cloud/user_datagram_protocol.txt#2",
+     "Cloud/transmission_control_protocol.txt#6",
+     "Cloud/user_datagram_protocol.txt#1"
+    ]
+   }
+  },
+  "cloud-02": {
+   "relevant": [
+    "Cloud/user_datagram_protocol.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/user_datagram_protocol.txt#0",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/domain_name_system.txt#11",
+     "Cloud/domain_name_system.txt#9",
+     "Cloud/transmission_control_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Cloud/modele_osi.txt#0",
+     "SystDistri/pair_a_pair.txt#3",
+     "Cloud/modele_osi.txt#4"
+    ],
+    "similarite": [
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/user_datagram_protocol.txt#0",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/domain_name_system.txt#11",
+     "Cloud/user_datagram_protocol.txt#2",
+     "Cloud/transmission_control_protocol.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Cloud/transmission_control_protocol.txt#5",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/transmission_control_protocol.txt#1"
+    ]
+   }
+  },
+  "cloud-03": {
+   "relevant": [
+    "Cloud/domain_name_system.txt#9"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/domain_name_system.txt#9",
+     "SystDistri/mapreduce.txt#16",
+     "Cloud/sous_reseau.txt#1",
+     "Cloud/domain_name_system.txt#2",
+     "CWA/cross_site_scripting.txt#0",
+     "GenieLog/dette_technique.txt#1",
+     "Cloud/sous_reseau.txt#2",
+     "Cloud/domain_name_system.txt#0"
+    ],
+    "similarite": [
+     "Cloud/domain_name_system.txt#12",
+     "Cloud/domain_name_system.txt#9",
+     "Cloud/domain_name_system.txt#2",
+     "Cloud/domain_name_system.txt#4",
+     "Cloud/domain_name_system.txt#3",
+     "Cloud/domain_name_system.txt#10",
+     "Cloud/domain_name_system.txt#6",
+     "Cloud/domain_name_system.txt#8",
+     "Cloud/sous_reseau.txt#2",
+     "Cloud/domain_name_system.txt#5"
+    ]
+   }
+  },
+  "cloud-04": {
+   "relevant": [
+    "Cloud/virtualisation.txt#4"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/virtualisation.txt#3",
+     "SGD/transaction_informatique.txt#2",
+     "Cloud/virtualisation.txt#0",
+     "SystDistri/mapreduce.txt#14",
+     "AnalyseExplo/correlation_statistiques.txt#1",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "Cloud/cloud_computing.txt#1",
+     "SGD/structured_query_language.txt#1",
+     "Logique/unification.txt#6",
+     "AnalyseExplo/donnee_aberrante.txt#4"
+    ],
+    "similarite": [
+     "Cloud/virtualisation.txt#4",
+     "Cloud/virtualisation.txt#3",
+     "Cloud/virtualisation.txt#0",
+     "Cloud/virtualisation.txt#1",
+     "Cloud/virtualisation.txt#2",
+     "Cloud/infrastructure_as_a_service.txt#0",
+     "SystDistri/mapreduce.txt#7",
+     "Cloud/cloud_computing.txt#1",
+     "Cloud/cloud_computing.txt#3",
+     "Cloud/cloud_computing.txt#4"
+    ]
+   }
+  },
+  "cloud-05": {
+   "relevant": [
+    "Cloud/cloud_computing.txt#10"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/cloud_computing.txt#10",
+     "Cloud/cloud_computing.txt#9",
+     "Cloud/virtualisation.txt#1",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "Cloud/domain_name_system.txt#5",
+     "SGBDGraphes/nosql.txt#5",
+     "SGBDGraphes/nosql.txt#1",
+     "Cloud/cloud_computing.txt#5",
+     "CWA/cross_site_scripting.txt#0",
+     "Cloud/cloud_computing.txt#4"
+    ],
+    "similarite": [
+     "Cloud/cloud_computing.txt#10",
+     "Cloud/infrastructure_as_a_service.txt#0",
+     "Cloud/cloud_computing.txt#5",
+     "CWA/cross_site_scripting.txt#3",
+     "SystDistri/hadoop.txt#3",
+     "SGBDGraphes/nosql.txt#1",
+     "Cloud/cloud_computing.txt#4",
+     "Cloud/virtualisation.txt#0",
+     "SystDistri/pair_a_pair.txt#3",
+     "SystDistri/mapreduce.txt#0"
+    ]
+   }
+  },
+  "cloud-06": {
+   "relevant": [
+    "Cloud/modele_osi.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/modele_osi.txt#0",
+     "Cloud/modele_osi.txt#2",
+     "SGD/structured_query_language.txt#0",
+     "SystDistri/mapreduce.txt#3",
+     "CWA/modele_vue_controleur.txt#2",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/user_datagram_protocol.txt#1",
+     "IA/surapprentissage.txt#0",
+     "CWA/representational_state_transfer.txt#2",
+     "Cloud/modele_osi.txt#1"
+    ],
+    "similarite": [
+     "Cloud/modele_osi.txt#0",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/modele_osi.txt#2",
+     "Cloud/modele_osi.txt#7",
+     "Cloud/modele_osi.txt#1",
+     "Cloud/modele_osi.txt#3",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/modele_osi.txt#4",
+     "Cloud/modele_osi.txt#5"
+    ]
+   }
+  },
+  "cloud-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Cloud/transmission_control_protocol.txt#3",
+     "Cloud/virtualisation.txt#3",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/transmission_control_protocol.txt#4",
+     "Cloud/transmission_control_protocol.txt#5",
+     "Cloud/transmission_control_protocol.txt#6",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/user_datagram_protocol.txt#0",
+     "SystDistri/mapreduce.txt#4"
+    ],
+    "similarite": [
+     "Cloud/transmission_control_protocol.txt#3",
+     "Cloud/transmission_control_protocol.txt#4",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/transmission_control_protocol.txt#6",
+     "Cloud/transmission_control_protocol.txt#5",
+     "Cloud/transmission_control_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Cloud/user_datagram_protocol.txt#0",
+     "Cloud/modele_osi.txt#6",
+     "SystDistri/pair_a_pair.txt#4"
+    ]
+   }
+  },
+  "cloud-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/nosql.txt#3",
+     "SGD/index_base_de_donnees.txt#1",
+     "CWA/representational_state_transfer.txt#2",
+     "GenieLog/cycle_en_v.txt#1",
+     "CWA/representational_state_transfer.txt#1",
+     "SGD/transaction_informatique.txt#0",
+     "SystDistri/hadoop.txt#1",
+     "SystDistri/mapreduce.txt#8",
+     "Cloud/domain_name_system.txt#5",
+     "Cloud/user_datagram_protocol.txt#1"
+    ],
+    "similarite": [
+     "GenieLog/patron_de_conception.txt#5",
+     "SystDistri/mapreduce.txt#11",
+     "Cloud/cloud_computing.txt#2",
+     "SystDistri/theoreme_cap.txt#0",
+     "SystDistri/hadoop.txt#1",
+     "SystDistri/hadoop.txt#2",
+     "Cloud/domain_name_system.txt#4",
+     "SystDistri/hadoop.txt#0",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/modele_vue_controleur.txt#2"
+    ]
+   }
+  },
+  "cwa-01": {
+   "relevant": [
+    "CWA/ajax_informatique.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Cloud/cloud_computing.txt#10",
+     "CWA/cross_site_scripting.txt#2",
+     "SystDistri/mapreduce.txt#5",
+     "CWA/cross_site_scripting.txt#0",
+     "CWA/representational_state_transfer.txt#2",
+     "CWA/cross_site_scripting.txt#1",
+     "SGD/transaction_informatique.txt#3",
+     "SGD/structured_query_language.txt#0",
+     "GenieLog/test_unitaire.txt#1",
+     "CWA/ajax_informatique.txt#1"
+    ],
+    "similarite": [
+     "CWA/ajax_informatique.txt#3",
+     "CWA/cross_site_scripting.txt#1",
+     "CWA/cross_site_scripting.txt#2",
+     "CWA/cross_site_scripting.txt#0",
+     "CWA/ajax_informatique.txt#0",
+     "CWA/cross_site_scripting.txt#3",
+     "CWA/ajax_informatique.txt#1",
+     "SystDistri/mapreduce.txt#5",
+     "CWA/ajax_informatique.txt#2",
+     "Cloud/cloud_computing.txt#10"
+    ]
+   }
+  },
+  "cwa-02": {
+   "relevant": [
+    "CWA/cross_site_request_forgery.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "CWA/cross_site_request_forgery.txt#0",
+     "CWA/representational_state_transfer.txt#2",
+     "SGD/structured_query_language.txt#0",
+     "SGBDGraphes/neo4j.txt#1",
+     "SGD/structured_query_language.txt#2",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/cross_site_request_forgery.txt#1",
+     "SGBDGraphes/sparql.txt#0",
+     "CWA/representational_state_transfer.txt#0",
+     "Cloud/domain_name_system.txt#10"
+    ],
+    "similarite": [
+     "CWA/cross_site_request_forgery.txt#0",
+     "CWA/cross_site_request_forgery.txt#1",
+     "CWA/cross_site_scripting.txt#0",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/cross_site_scripting.txt#3",
+     "CWA/cross_site_scripting.txt#2",
+     "CWA/cross_site_scripting.txt#1",
+     "CWA/representational_state_transfer.txt#0",
+     "SGD/transaction_informatique.txt#4",
+     "CWA/modele_vue_controleur.txt#2"
+    ]
+   }
+  },
+  "cwa-03": {
+   "relevant": [
+    "CWA/cross_site_scripting.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "CWA/cross_site_scripting.txt#3",
+     "CWA/cross_site_scripting.txt#1",
+     "CWA/cross_site_scripting.txt#2",
+     "CWA/cross_site_scripting.txt#0",
+     "Cloud/domain_name_system.txt#11",
+     "CWA/websocket.txt#1",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "Cloud/domain_name_system.txt#12",
+     "CWA/representational_state_transfer.txt#0",
+     "IA/validation_croisee.txt#0"
+    ],
+    "similarite": [
+     "CWA/cross_site_scripting.txt#3",
+     "CWA/cross_site_scripting.txt#0",
+     "CWA/cross_site_scripting.txt#1",
+     "CWA/cross_site_scripting.txt#2",
+     "CWA/cross_site_request_forgery.txt#0",
+     "CWA/cross_site_request_forgery.txt#1",
+     "CWA/websocket.txt#1",
+     "Cloud/domain_name_system.txt#11",
+     "CWA/ajax_informatique.txt#2",
+     "CWA/modele_vue_controleur.txt#3"
+    ]
+   }
+  },
+  "cwa-04": {
+   "relevant": [
+    "CWA/modele_vue_controleur.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "CWA/modele_vue_controleur.txt#0",
+     "CWA/modele_vue_controleur.txt#2",
+     "CWA/modele_vue_controleur.txt#3",
+     "CWA/modele_vue_controleur.txt#1",
+     "SystDistri/table_de_hachage_distribuee.txt#1",
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "CWA/application_web_monopage.txt#0",
+     "CWA/representational_state_transfer.txt#3",
+     "SGD/transaction_informatique.txt#2",
+     "SGBDGraphes/triplestore.txt#0"
+    ],
+    "similarite": [
+     "CWA/modele_vue_controleur.txt#2",
+     "CWA/modele_vue_controleur.txt#1",
+     "CWA/modele_vue_controleur.txt#0",
+     "CWA/modele_vue_controleur.txt#3",
+     "CWA/ajax_informatique.txt#2",
+     "CWA/modele_vue_controleur.txt#4",
+     "SystDistri/mapreduce.txt#3",
+     "SGBDGraphes/nosql.txt#5",
+     "SGD/transaction_informatique.txt#2",
+     "SGBDGraphes/nosql.txt#3"
+    ]
+   }
+  },
+  "cwa-05": {
+   "relevant": [
+    "CWA/representational_state_transfer.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "CWA/representational_state_transfer.txt#0",
+     "CWA/representational_state_transfer.txt#1",
+     "CWA/representational_state_transfer.txt#2",
+     "CWA/websocket.txt#1",
+     "CWA/websocket.txt#0",
+     "Cloud/domain_name_system.txt#9",
+     "Cloud/domain_name_system.txt#2",
+     "CWA/representational_state_transfer.txt#3",
+     "GenieLog/test_driven_development.txt#2",
+     "IA/elagage_alpha_beta.txt#0"
+    ],
+    "similarite": [
+     "CWA/representational_state_transfer.txt#1",
+     "CWA/representational_state_transfer.txt#2",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/representational_state_transfer.txt#0",
+     "SGD/transaction_informatique.txt#4",
+     "SGD/transaction_informatique.txt#2",
+     "CWA/ajax_informatique.txt#3",
+     "CWA/cross_site_request_forgery.txt#1",
+     "CWA/ajax_informatique.txt#2",
+     "CWA/cross_site_request_forgery.txt#0"
+    ]
+   }
+  },
+  "cwa-06": {
+   "relevant": [
+    "CWA/websocket.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "CWA/websocket.txt#1",
+     "CWA/ajax_informatique.txt#0",
+     "CWA/websocket.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/nosql.txt#5",
+     "Cloud/domain_name_system.txt#8",
+     "CWA/cross_site_scripting.txt#0",
+     "SystDistri/mapreduce.txt#11",
+     "Cloud/domain_name_system.txt#11",
+     "SystDistri/pair_a_pair.txt#4"
+    ],
+    "similarite": [
+     "CWA/websocket.txt#1",
+     "CWA/websocket.txt#0",
+     "Cloud/modele_osi.txt#7",
+     "CWA/ajax_informatique.txt#0",
+     "CWA/cross_site_scripting.txt#0",
+     "Cloud/domain_name_system.txt#11",
+     "CWA/ajax_informatique.txt#3",
+     "CWA/ajax_informatique.txt#1",
+     "Cloud/domain_name_system.txt#10",
+     "Cloud/modele_osi.txt#5"
+    ]
+   }
+  },
+  "cwa-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "CWA/websocket.txt#0",
+     "CWA/websocket.txt#1",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Logique/prolog.txt#6",
+     "Cloud/transmission_control_protocol.txt#5",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SystDistri/mapreduce.txt#2",
+     "SGBDGraphes/sparql.txt#3",
+     "SGD/transaction_informatique.txt#2",
+     "Cloud/transmission_control_protocol.txt#1"
+    ],
+    "similarite": [
+     "CWA/websocket.txt#0",
+     "CWA/websocket.txt#1",
+     "Cloud/transmission_control_protocol.txt#5",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/representational_state_transfer.txt#0",
+     "Cloud/transmission_control_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/modele_osi.txt#7",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#6"
+    ]
+   }
+  },
+  "cwa-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "CWA/ajax_informatique.txt#0",
+     "CWA/ajax_informatique.txt#2",
+     "CWA/websocket.txt#0",
+     "CWA/ajax_informatique.txt#3",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "CWA/cross_site_request_forgery.txt#1",
+     "CWA/ajax_informatique.txt#1",
+     "Cloud/domain_name_system.txt#9",
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/domain_name_system.txt#1"
+    ],
+    "similarite": [
+     "CWA/ajax_informatique.txt#0",
+     "CWA/ajax_informatique.txt#1",
+     "CWA/ajax_informatique.txt#2",
+     "CWA/ajax_informatique.txt#3",
+     "CWA/cross_site_scripting.txt#0",
+     "CWA/cross_site_request_forgery.txt#1",
+     "CWA/representational_state_transfer.txt#3",
+     "CWA/cross_site_scripting.txt#2",
+     "CWA/representational_state_transfer.txt#2",
+     "CWA/ajax_informatique.txt#4"
+    ]
+   }
+  },
+  "genielog-01": {
+   "relevant": [
+    "GenieLog/cycle_en_v.txt#5"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/cycle_en_v.txt#5",
+     "GenieLog/cycle_en_v.txt#0",
+     "Cloud/modele_osi.txt#0",
+     "Logique/prolog.txt#3",
+     "GenieLog/test_unitaire.txt#2",
+     "Logique/prolog.txt#9",
+     "Cloud/modele_osi.txt#1",
+     "SGD/structured_query_language.txt#1",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "GenieLog/patron_de_conception.txt#6"
+    ],
+    "similarite": [
+     "GenieLog/cycle_en_v.txt#5",
+     "GenieLog/cycle_en_v.txt#1",
+     "GenieLog/cycle_en_v.txt#4",
+     "GenieLog/cycle_en_v.txt#0",
+     "GenieLog/cycle_en_v.txt#2",
+     "GenieLog/cycle_en_v.txt#3",
+     "GenieLog/scrum_developpement.txt#3",
+     "GenieLog/test_driven_development.txt#0",
+     "GenieLog/test_unitaire.txt#1",
+     "GenieLog/test_driven_development.txt#1"
+    ]
+   }
+  },
+  "genielog-02": {
+   "relevant": [
+    "GenieLog/dette_technique.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/dette_technique.txt#1",
+     "GenieLog/dette_technique.txt#0",
+     "SGBDGraphes/nosql.txt#0",
+     "GenieLog/scrum_developpement.txt#2",
+     "SGBDGraphes/nosql.txt#1",
+     "Cloud/virtualisation.txt#2",
+     "Cloud/cloud_computing.txt#10",
+     "GenieLog/scrum_developpement.txt#1",
+     "Cloud/cloud_computing.txt#5",
+     "SGBDGraphes/nosql.txt#5"
+    ],
+    "similarite": [
+     "GenieLog/dette_technique.txt#1",
+     "GenieLog/dette_technique.txt#0",
+     "SGBDGraphes/nosql.txt#5",
+     "SGBDGraphes/nosql.txt#1",
+     "Cloud/cloud_computing.txt#10",
+     "Cloud/cloud_computing.txt#6",
+     "Cloud/cloud_computing.txt#11",
+     "SGBDGraphes/neo4j.txt#0",
+     "Cloud/cloud_computing.txt#5",
+     "Cloud/domain_name_system.txt#4"
+    ]
+   }
+  },
+  "genielog-03": {
+   "relevant": [
+    "GenieLog/observateur_patron_de_conception.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/observateur_patron_de_conception.txt#0",
+     "GenieLog/patron_de_conception.txt#2",
+     "GenieLog/patron_de_conception.txt#0",
+     "GenieLog/patron_de_conception.txt#4",
+     "GenieLog/patron_de_conception.txt#5",
+     "SGBDGraphes/web_ontology_language.txt#0",
+     "GenieLog/patron_de_conception.txt#3",
+     "GenieLog/patron_de_conception.txt#6",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SystDistri/hadoop.txt#0"
+    ],
+    "similarite": [
+     "GenieLog/observateur_patron_de_conception.txt#0",
+     "GenieLog/observateur_patron_de_conception.txt#2",
+     "GenieLog/observateur_patron_de_conception.txt#1",
+     "GenieLog/patron_de_conception.txt#5",
+     "GenieLog/observateur_patron_de_conception.txt#3",
+     "GenieLog/patron_de_conception.txt#1",
+     "GenieLog/patron_de_conception.txt#6",
+     "GenieLog/patron_de_conception.txt#3",
+     "GenieLog/patron_de_conception.txt#4",
+     "GenieLog/patron_de_conception.txt#2"
+    ]
+   }
+  },
+  "genielog-04": {
+   "relevant": [
+    "GenieLog/principe_de_substitution_de_liskov.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/principe_de_substitution_de_liskov.txt#0",
+     "Algo/programmation_dynamique.txt#0",
+     "SystDistri/mapreduce.txt#14",
+     "CWA/ajax_informatique.txt#0",
+     "Algo/algorithme_de_kruskal.txt#1",
+     "Logique/skolemisation.txt#1",
+     "Algo/programmation_dynamique.txt#1",
+     "CWA/ajax_informatique.txt#1",
+     "Logique/regle_de_resolution.txt#1",
+     "GenieLog/patron_de_conception.txt#5"
+    ],
+    "similarite": [
+     "GenieLog/principe_de_substitution_de_liskov.txt#0",
+     "GenieLog/principe_de_substitution_de_liskov.txt#1",
+     "GenieLog/patron_de_conception.txt#6",
+     "GenieLog/patron_de_conception.txt#7",
+     "GenieLog/patron_de_conception.txt#3",
+     "GenieLog/patron_de_conception.txt#2",
+     "GenieLog/observateur_patron_de_conception.txt#2",
+     "GenieLog/observateur_patron_de_conception.txt#1",
+     "GenieLog/observateur_patron_de_conception.txt#0",
+     "GenieLog/patron_de_conception.txt#4"
+    ]
+   }
+  },
+  "genielog-05": {
+   "relevant": [
+    "GenieLog/scrum_developpement.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/scrum_developpement.txt#0",
+     "SystDistri/mapreduce.txt#15",
+     "GenieLog/test_unitaire.txt#0",
+     "GenieLog/cycle_en_v.txt#0",
+     "GenieLog/scrum_developpement.txt#2",
+     "SystDistri/pair_a_pair.txt#0",
+     "GenieLog/patron_de_conception.txt#4",
+     "SGD/transaction_informatique.txt#2",
+     "GenieLog/cycle_en_v.txt#3",
+     "Algo/table_de_hachage.txt#2"
+    ],
+    "similarite": [
+     "GenieLog/scrum_developpement.txt#0",
+     "GenieLog/scrum_developpement.txt#2",
+     "GenieLog/scrum_developpement.txt#1",
+     "GenieLog/scrum_developpement.txt#3",
+     "GenieLog/cycle_en_v.txt#5",
+     "GenieLog/cycle_en_v.txt#1",
+     "GenieLog/cycle_en_v.txt#4",
+     "GenieLog/cycle_en_v.txt#3",
+     "GenieLog/cycle_en_v.txt#0",
+     "GenieLog/cycle_en_v.txt#2"
+    ]
+   }
+  },
+  "genielog-06": {
+   "relevant": [
+    "GenieLog/test_unitaire.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/test_unitaire.txt#1",
+     "GenieLog/test_unitaire.txt#3",
+     "GenieLog/test_unitaire.txt#0",
+     "GenieLog/test_unitaire.txt#2",
+     "GenieLog/cycle_en_v.txt#1",
+     "GenieLog/patron_de_conception.txt#7",
+     "GenieLog/scrum_developpement.txt#3",
+     "GenieLog/integration_continue.txt#0",
+     "GenieLog/cycle_en_v.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2"
+    ],
+    "similarite": [
+     "GenieLog/test_unitaire.txt#2",
+     "GenieLog/test_unitaire.txt#1",
+     "GenieLog/test_unitaire.txt#0",
+     "GenieLog/test_driven_development.txt#2",
+     "GenieLog/test_unitaire.txt#3",
+     "GenieLog/test_driven_development.txt#1",
+     "GenieLog/test_driven_development.txt#0",
+     "GenieLog/patron_de_conception.txt#7",
+     "GenieLog/patron_de_conception.txt#3",
+     "GenieLog/integration_continue.txt#0"
+    ]
+   }
+  },
+  "genielog-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/scrum_developpement.txt#0",
+     "GenieLog/scrum_developpement.txt#1",
+     "GenieLog/scrum_developpement.txt#2",
+     "GenieLog/scrum_developpement.txt#3",
+     "Logique/unification.txt#4",
+     "Logique/prolog.txt#5",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2",
+     "GenieLog/cycle_en_v.txt#3",
+     "SGD/arbre_b.txt#0",
+     "SystDistri/mapreduce.txt#10"
+    ],
+    "similarite": [
+     "GenieLog/scrum_developpement.txt#1",
+     "GenieLog/scrum_developpement.txt#0",
+     "GenieLog/scrum_developpement.txt#2",
+     "GenieLog/scrum_developpement.txt#3",
+     "GenieLog/test_unitaire.txt#2",
+     "GenieLog/cycle_en_v.txt#3",
+     "GenieLog/test_driven_development.txt#2",
+     "GenieLog/cycle_en_v.txt#4",
+     "GenieLog/cycle_en_v.txt#2",
+     "GenieLog/test_unitaire.txt#0"
+    ]
+   }
+  },
+  "genielog-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "GenieLog/principe_de_substitution_de_liskov.txt#0",
+     "Logique/regle_de_resolution.txt#1",
+     "Cloud/cloud_computing.txt#11",
+     "Algo/table_de_hachage.txt#3",
+     "Logique/skolemisation.txt#1",
+     "SGD/index_base_de_donnees.txt#0",
+     "Logique/regle_de_resolution.txt#0",
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/algorithme_dpll.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#3"
+    ],
+    "similarite": [
+     "GenieLog/patron_de_conception.txt#2",
+     "GenieLog/principe_de_substitution_de_liskov.txt#0",
+     "GenieLog/patron_de_conception.txt#1",
+     "GenieLog/scrum_developpement.txt#1",
+     "Cloud/modele_osi.txt#0",
+     "Cloud/modele_osi.txt#1",
+     "GenieLog/patron_de_conception.txt#6",
+     "GenieLog/observateur_patron_de_conception.txt#2",
+     "CWA/representational_state_transfer.txt#0",
+     "SGD/structured_query_language.txt#5"
+    ]
+   }
+  },
+  "ia-01": {
+   "relevant": [
+    "IA/algorithme_a_etoile.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/algorithme_a_etoile.txt#1",
+     "GenieLog/test_driven_development.txt#2",
+     "Algo/table_de_hachage.txt#3",
+     "Algo/table_de_hachage.txt#2",
+     "Algo/algorithme_de_dijkstra.txt#4",
+     "IA/algorithme_a_etoile.txt#2",
+     "Algo/table_de_hachage.txt#1",
+     "IA/retropropagation_du_gradient.txt#0",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Algo/programmation_dynamique.txt#3"
+    ],
+    "similarite": [
+     "IA/algorithme_a_etoile.txt#1",
+     "IA/algorithme_a_etoile.txt#0",
+     "IA/algorithme_a_etoile.txt#2",
+     "IA/algorithme_a_etoile.txt#3",
+     "Algo/algorithme_de_dijkstra.txt#4",
+     "Algo/algorithme_de_dijkstra.txt#3",
+     "IA/algorithme_minimax.txt#1",
+     "Algo/algorithme_de_dijkstra.txt#1",
+     "Algo/algorithme_glouton.txt#1",
+     "IA/elagage_alpha_beta.txt#2"
+    ]
+   }
+  },
+  "ia-02": {
+   "relevant": [
+    "IA/algorithme_du_gradient.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/algorithme_du_gradient.txt#0",
+     "IA/algorithme_du_gradient.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "IA/algorithme_du_gradient.txt#3",
+     "IA/retropropagation_du_gradient.txt#0",
+     "IA/algorithme_du_gradient.txt#2",
+     "GenieLog/test_driven_development.txt#2",
+     "AnalyseExplo/correlation_statistiques.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Cloud/domain_name_system.txt#1"
+    ],
+    "similarite": [
+     "IA/algorithme_du_gradient.txt#3",
+     "IA/algorithme_du_gradient.txt#1",
+     "IA/algorithme_du_gradient.txt#0",
+     "IA/algorithme_du_gradient.txt#2",
+     "IA/retropropagation_du_gradient.txt#2",
+     "IA/retropropagation_du_gradient.txt#0",
+     "AnalyseExplo/regroupement_hierarchique.txt#1",
+     "Algo/programmation_dynamique.txt#2",
+     "IA/retropropagation_du_gradient.txt#1",
+     "Algo/programmation_dynamique.txt#1"
+    ]
+   }
+  },
+  "ia-03": {
+   "relevant": [
+    "IA/algorithme_minimax.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/algorithme_minimax.txt#0",
+     "GenieLog/patron_de_conception.txt#2",
+     "SystDistri/mapreduce.txt#2",
+     "Algo/table_de_hachage.txt#3",
+     "CWA/cross_site_request_forgery.txt#0",
+     "Algo/tri_rapide.txt#0",
+     "SGD/jointure_informatique.txt#0",
+     "SGD/structured_query_language.txt#0",
+     "GenieLog/patron_de_conception.txt#4",
+     "SystDistri/mapreduce.txt#7"
+    ],
+    "similarite": [
+     "IA/algorithme_minimax.txt#0",
+     "IA/algorithme_minimax.txt#1",
+     "IA/elagage_alpha_beta.txt#2",
+     "IA/algorithme_a_etoile.txt#1",
+     "IA/elagage_alpha_beta.txt#0",
+     "IA/algorithme_a_etoile.txt#2",
+     "IA/elagage_alpha_beta.txt#1",
+     "Cloud/transmission_control_protocol.txt#4",
+     "Logique/prolog.txt#6",
+     "Algo/table_de_hachage.txt#1"
+    ]
+   }
+  },
+  "ia-04": {
+   "relevant": [
+    "IA/machine_a_vecteurs_de_support.txt#6"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/machine_a_vecteurs_de_support.txt#5",
+     "IA/surapprentissage.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#0",
+     "IA/apprentissage_supervise.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "IA/machine_a_vecteurs_de_support.txt#1",
+     "IA/apprentissage_supervise.txt#0",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "GenieLog/integration_continue.txt#0",
+     "Algo/table_de_hachage.txt#2"
+    ],
+    "similarite": [
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "IA/machine_a_vecteurs_de_support.txt#0",
+     "IA/machine_a_vecteurs_de_support.txt#5",
+     "IA/machine_a_vecteurs_de_support.txt#1",
+     "IA/apprentissage_supervise.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#4",
+     "IA/machine_a_vecteurs_de_support.txt#3",
+     "IA/machine_a_vecteurs_de_support.txt#2",
+     "IA/apprentissage_supervise.txt#0",
+     "IA/retropropagation_du_gradient.txt#0"
+    ]
+   }
+  },
+  "ia-05": {
+   "relevant": [
+    "IA/retropropagation_du_gradient.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "IA/retropropagation_du_gradient.txt#0",
+     "IA/retropropagation_du_gradient.txt#2",
+     "Logique/unification.txt#0",
+     "Cloud/virtualisation.txt#2",
+     "GenieLog/scrum_developpement.txt#0",
+     "IA/machine_a_vecteurs_de_support.txt#5",
+     "IA/retropropagation_du_gradient.txt#1",
+     "Logique/unification.txt#5",
+     "Logique/unification.txt#6",
+     "Logique/unification.txt#7"
+    ],
+    "similarite": [
+     "IA/retropropagation_du_gradient.txt#0",
+     "IA/retropropagation_du_gradient.txt#2",
+     "IA/retropropagation_du_gradient.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "Logique/programmation_logique.txt#1",
+     "IA/algorithme_du_gradient.txt#2",
+     "IA/apprentissage_supervise.txt#1",
+     "IA/algorithme_du_gradient.txt#0",
+     "IA/machine_a_vecteurs_de_support.txt#0",
+     "IA/algorithme_a_etoile.txt#0"
+    ]
+   }
+  },
+  "ia-06": {
+   "relevant": [
+    "IA/validation_croisee.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/neo4j.txt#0",
+     "Algo/tri_rapide.txt#2",
+     "GenieLog/cycle_en_v.txt#3",
+     "IA/validation_croisee.txt#0",
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "Algo/tri_rapide.txt#0",
+     "Algo/tri_rapide.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "Algo/tri_rapide.txt#4",
+     "Algo/programmation_dynamique.txt#1"
+    ],
+    "similarite": [
+     "IA/validation_croisee.txt#1",
+     "IA/validation_croisee.txt#0",
+     "IA/machine_a_vecteurs_de_support.txt#5",
+     "IA/surapprentissage.txt#0",
+     "IA/surapprentissage.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "AnalyseExplo/donnee_aberrante.txt#4",
+     "AnalyseExplo/k_moyennes.txt#1",
+     "IA/apprentissage_supervise.txt#1",
+     "AnalyseExplo/analyse_en_composantes_principales.txt#7"
+    ]
+   }
+  },
+  "ia-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "IA/algorithme_minimax.txt#1",
+     "IA/elagage_alpha_beta.txt#2",
+     "IA/elagage_alpha_beta.txt#0",
+     "IA/algorithme_minimax.txt#0",
+     "IA/elagage_alpha_beta.txt#1",
+     "Algo/table_de_hachage.txt#2",
+     "Algo/tas_binaire.txt#1",
+     "Logique/algorithme_dpll.txt#2",
+     "Algo/tas_binaire.txt#2",
+     "Algo/table_de_hachage.txt#4"
+    ],
+    "similarite": [
+     "IA/elagage_alpha_beta.txt#0",
+     "IA/elagage_alpha_beta.txt#2",
+     "IA/algorithme_minimax.txt#1",
+     "IA/elagage_alpha_beta.txt#1",
+     "SGD/arbre_b.txt#4",
+     "SGD/arbre_b.txt#1",
+     "IA/algorithme_minimax.txt#0",
+     "SGD/arbre_b.txt#0",
+     "SGD/arbre_b.txt#3",
+     "SGD/arbre_b.txt#2"
+    ]
+   }
+  },
+  "ia-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "IA/surapprentissage.txt#0",
+     "IA/retropropagation_du_gradient.txt#2",
+     "IA/surapprentissage.txt#1",
+     "IA/retropropagation_du_gradient.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "IA/retropropagation_du_gradient.txt#1",
+     "Cloud/cloud_computing.txt#8",
+     "IA/apprentissage_supervise.txt#1",
+     "Cloud/sous_reseau.txt#0",
+     "GenieLog/test_unitaire.txt#1"
+    ],
+    "similarite": [
+     "IA/surapprentissage.txt#1",
+     "IA/retropropagation_du_gradient.txt#0",
+     "IA/surapprentissage.txt#0",
+     "IA/retropropagation_du_gradient.txt#2",
+     "IA/retropropagation_du_gradient.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#6",
+     "IA/machine_a_vecteurs_de_support.txt#0",
+     "IA/validation_croisee.txt#0",
+     "IA/apprentissage_supervise.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#2"
+    ]
+   }
+  },
+  "logique-01": {
+   "relevant": [
+    "Logique/algorithme_dpll.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/algorithme_dpll.txt#1",
+     "Cloud/cloud_computing.txt#8",
+     "SGBDGraphes/sparql.txt#3",
+     "IA/retropropagation_du_gradient.txt#1",
+     "Logique/prolog.txt#1",
+     "AnalyseExplo/k_moyennes.txt#2",
+     "Algo/tas_binaire.txt#0",
+     "AnalyseExplo/k_moyennes.txt#1"
+    ],
+    "similarite": [
+     "Logique/algorithme_dpll.txt#2",
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/algorithme_dpll.txt#1",
+     "Logique/unification.txt#1",
+     "Logique/unification.txt#6",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/regle_de_resolution.txt#1",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/unification.txt#3",
+     "Logique/prolog.txt#5"
+    ]
+   }
+  },
+  "logique-02": {
+   "relevant": [
+    "Logique/clause_de_horn.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Logique/clause_de_horn.txt#0",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/algorithme_dpll.txt#0",
+     "Algo/algorithme_glouton.txt#1",
+     "IA/machine_a_vecteurs_de_support.txt#1",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/regle_de_resolution.txt#1",
+     "AnalyseExplo/k_moyennes.txt#1",
+     "Algo/table_de_hachage.txt#3",
+     "Logique/algorithme_dpll.txt#2"
+    ],
+    "similarite": [
+     "Logique/clause_de_horn.txt#0",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/algorithme_dpll.txt#1",
+     "Logique/algorithme_dpll.txt#2",
+     "Logique/unification.txt#6",
+     "Logique/regle_de_resolution.txt#1",
+     "Logique/unification.txt#1",
+     "Logique/regle_de_resolution.txt#0"
+    ]
+   }
+  },
+  "logique-03": {
+   "relevant": [
+    "Logique/forme_normale_conjonctive.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/skolemisation.txt#0",
+     "Logique/algorithme_dpll.txt#1",
+     "SGD/algebre_relationnelle.txt#1",
+     "Logique/unification.txt#8",
+     "Logique/regle_de_resolution.txt#0",
+     "Logique/regle_de_resolution.txt#1",
+     "Cloud/sous_reseau.txt#2",
+     "IA/retropropagation_du_gradient.txt#1"
+    ],
+    "similarite": [
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/skolemisation.txt#0",
+     "Logique/skolemisation.txt#1",
+     "Logique/unification.txt#4",
+     "Logique/unification.txt#6",
+     "Logique/regle_de_resolution.txt#1",
+     "Logique/algorithme_dpll.txt#1",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5"
+    ]
+   }
+  },
+  "logique-04": {
+   "relevant": [
+    "Logique/negation_par_l_echec.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Logique/negation_par_l_echec.txt#0",
+     "Logique/negation_par_l_echec.txt#1",
+     "Logique/prolog.txt#0",
+     "Logique/prolog.txt#5",
+     "Logique/prolog.txt#4",
+     "Logique/skolemisation.txt#1",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/prolog.txt#3",
+     "Logique/prolog.txt#8",
+     "Logique/regle_de_resolution.txt#0"
+    ],
+    "similarite": [
+     "Logique/negation_par_l_echec.txt#0",
+     "Logique/prolog.txt#0",
+     "Logique/programmation_logique.txt#1",
+     "Logique/programmation_logique.txt#0",
+     "Logique/negation_par_l_echec.txt#1",
+     "Logique/prolog.txt#4",
+     "Logique/prolog.txt#5",
+     "Logique/programmation_logique.txt#2",
+     "Logique/prolog.txt#6",
+     "Logique/prolog.txt#9"
+    ]
+   }
+  },
+  "logique-05": {
+   "relevant": [
+    "Logique/prolog.txt#9"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/web_ontology_language.txt#3",
+     "Logique/prolog.txt#9",
+     "Cloud/domain_name_system.txt#9",
+     "Logique/negation_par_l_echec.txt#1",
+     "Logique/prolog.txt#8",
+     "Logique/prolog.txt#0",
+     "Logique/prolog.txt#6",
+     "Logique/prolog.txt#10",
+     "Algo/table_de_hachage.txt#1",
+     "GenieLog/test_driven_development.txt#2"
+    ],
+    "similarite": [
+     "Logique/prolog.txt#9",
+     "Logique/programmation_logique.txt#2",
+     "Logique/negation_par_l_echec.txt#1",
+     "Logique/prolog.txt#0",
+     "Logique/programmation_logique.txt#1",
+     "Logique/prolog.txt#8",
+     "Logique/programmation_logique.txt#0",
+     "Logique/prolog.txt#6",
+     "Logique/prolog.txt#7",
+     "Logique/negation_par_l_echec.txt#0"
+    ]
+   }
+  },
+  "logique-06": {
+   "relevant": [
+    "Logique/unification.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/mapreduce.txt#13",
+     "Algo/table_de_hachage.txt#1",
+     "Logique/unification.txt#0",
+     "Logique/unification.txt#8",
+     "Logique/unification.txt#1",
+     "Logique/unification.txt#2",
+     "SGD/index_base_de_donnees.txt#0",
+     "SystDistri/mapreduce.txt#4",
+     "SystDistri/mapreduce.txt#9",
+     "SystDistri/mapreduce.txt#8"
+    ],
+    "similarite": [
+     "Logique/unification.txt#1",
+     "Logique/unification.txt#4",
+     "Logique/unification.txt#7",
+     "Logique/unification.txt#5",
+     "Logique/unification.txt#0",
+     "Logique/unification.txt#8",
+     "Logique/unification.txt#6",
+     "Logique/unification.txt#3",
+     "SystDistri/mapreduce.txt#14",
+     "SystDistri/mapreduce.txt#13"
+    ]
+   }
+  },
+  "logique-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SGD/structured_query_language.txt#0",
+     "SGD/structured_query_language.txt#1",
+     "Cloud/modele_osi.txt#0",
+     "Logique/prolog.txt#9",
+     "Logique/prolog.txt#3",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "SGD/structured_query_language.txt#2",
+     "Cloud/modele_osi.txt#1",
+     "Logique/prolog.txt#0",
+     "CWA/ajax_informatique.txt#1"
+    ],
+    "similarite": [
+     "Logique/programmation_logique.txt#2",
+     "Logique/prolog.txt#9",
+     "Logique/prolog.txt#0",
+     "Logique/programmation_logique.txt#1",
+     "Logique/prolog.txt#10",
+     "Logique/prolog.txt#8",
+     "Logique/prolog.txt#3",
+     "Logique/prolog.txt#6",
+     "Logique/prolog.txt#7",
+     "Logique/programmation_logique.txt#0"
+    ]
+   }
+  },
+  "logique-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/algorithme_dpll.txt#0",
+     "Algo/algorithme_glouton.txt#1",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "Logique/regle_de_resolution.txt#1",
+     "GenieLog/test_driven_development.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "Logique/clause_de_horn.txt#0",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Algo/programmation_dynamique.txt#3"
+    ],
+    "similarite": [
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/forme_normale_conjonctive.txt#1",
+     "Logique/forme_normale_conjonctive.txt#0",
+     "Logique/algorithme_dpll.txt#2",
+     "Logique/algorithme_dpll.txt#1",
+     "Logique/clause_de_horn.txt#0",
+     "Logique/unification.txt#1",
+     "Logique/unification.txt#6",
+     "IA/algorithme_a_etoile.txt#0",
+     "SystDistri/theoreme_cap.txt#0"
+    ]
+   }
+  },
+  "sgbdgraphes-01": {
+   "relevant": [
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/algebre_relationnelle.txt#0",
+     "SGD/index_base_de_donnees.txt#1",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGBDGraphes/nosql.txt#3",
+     "SGD/proprietes_acid.txt#0",
+     "SGBDGraphes/nosql.txt#2",
+     "SGD/index_base_de_donnees.txt#0",
+     "SGBDGraphes/nosql.txt#0",
+     "SGD/index_base_de_donnees.txt#2",
+     "Cloud/domain_name_system.txt#7"
+    ],
+    "similarite": [
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#0",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#1",
+     "SGBDGraphes/nosql.txt#3",
+     "SGBDGraphes/neo4j.txt#1",
+     "SGBDGraphes/neo4j.txt#0",
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/nosql.txt#2",
+     "SGBDGraphes/nosql.txt#4",
+     "SGBDGraphes/nosql.txt#5"
+    ]
+   }
+  },
+  "sgbdgraphes-02": {
+   "relevant": [
+    "SGBDGraphes/neo4j.txt#1"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/neo4j.txt#0",
+     "SGD/arbre_b.txt#4",
+     "SGBDGraphes/neo4j.txt#1",
+     "IA/elagage_alpha_beta.txt#2",
+     "SystDistri/pair_a_pair.txt#1",
+     "IA/algorithme_minimax.txt#0",
+     "SGD/proprietes_acid.txt#2",
+     "SGD/arbre_b.txt#2",
+     "Cloud/modele_osi.txt#5",
+     "SGD/arbre_b.txt#3"
+    ],
+    "similarite": [
+     "SGBDGraphes/neo4j.txt#1",
+     "SGBDGraphes/neo4j.txt#0",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#0",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#1",
+     "SGD/structured_query_language.txt#2",
+     "SGD/arbre_b.txt#3",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2",
+     "Logique/prolog.txt#5",
+     "SGBDGraphes/nosql.txt#3",
+     "SGBDGraphes/nosql.txt#6"
+    ]
+   }
+  },
+  "sgbdgraphes-03": {
+   "relevant": [
+    "SGBDGraphes/nosql.txt#5"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/nosql.txt#0",
+     "SGBDGraphes/nosql.txt#5",
+     "SGBDGraphes/nosql.txt#1",
+     "SGBDGraphes/nosql.txt#6",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "SGBDGraphes/nosql.txt#2",
+     "SGBDGraphes/nosql.txt#3",
+     "Algo/table_de_hachage.txt#3",
+     "GenieLog/test_driven_development.txt#1",
+     "Algo/algorithme_glouton.txt#0"
+    ],
+    "similarite": [
+     "SGBDGraphes/nosql.txt#5",
+     "SGBDGraphes/nosql.txt#1",
+     "SGBDGraphes/nosql.txt#0",
+     "SGBDGraphes/nosql.txt#2",
+     "SGBDGraphes/nosql.txt#3",
+     "SGBDGraphes/nosql.txt#6",
+     "SGBDGraphes/nosql.txt#4",
+     "SGD/index_base_de_donnees.txt#1",
+     "SGD/structured_query_language.txt#0",
+     "SGBDGraphes/neo4j.txt#0"
+    ]
+   }
+  },
+  "sgbdgraphes-04": {
+   "relevant": [
+    "SGBDGraphes/sparql.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/triplestore.txt#0",
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/sparql.txt#3",
+     "SGBDGraphes/nosql.txt#3",
+     "SGBDGraphes/resource_description_framework.txt#0"
+    ],
+    "similarite": [
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/sparql.txt#3",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/triplestore.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#0",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/sparql.txt#0",
+     "SGBDGraphes/web_ontology_language.txt#1",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2"
+    ]
+   }
+  },
+  "sgbdgraphes-05": {
+   "relevant": [
+    "SGBDGraphes/web_ontology_language.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/web_ontology_language.txt#3",
+     "SGBDGraphes/web_ontology_language.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/web_ontology_language.txt#1",
+     "Logique/algorithme_dpll.txt#2",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3",
+     "SGBDGraphes/web_ontology_language.txt#2",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2",
+     "SGBDGraphes/sparql.txt#1"
+    ],
+    "similarite": [
+     "SGBDGraphes/web_ontology_language.txt#2",
+     "SGBDGraphes/web_ontology_language.txt#1",
+     "SGBDGraphes/web_ontology_language.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/web_ontology_language.txt#3",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/sparql.txt#3",
+     "SGBDGraphes/resource_description_framework.txt#0"
+    ]
+   }
+  },
+  "sgbdgraphes-06": {
+   "relevant": [
+    "SGBDGraphes/resource_description_framework.txt#4"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/resource_description_framework.txt#0",
+     "SGBDGraphes/triplestore.txt#0",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/sparql.txt#2",
+     "GenieLog/test_driven_development.txt#0",
+     "SGBDGraphes/nosql.txt#3",
+     "SGBDGraphes/resource_description_framework.txt#2"
+    ],
+    "similarite": [
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/triplestore.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#0",
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/resource_description_framework.txt#2",
+     "SGBDGraphes/resource_description_framework.txt#3",
+     "SGBDGraphes/sparql.txt#3",
+     "SGBDGraphes/sparql.txt#1",
+     "SGBDGraphes/rdf_schema.txt#0"
+    ]
+   }
+  },
+  "sgbdgraphes-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Cloud/user_datagram_protocol.txt#1",
+     "Cloud/transmission_control_protocol.txt#5",
+     "SystDistri/pair_a_pair.txt#0",
+     "SGBDGraphes/neo4j.txt#0",
+     "Cloud/domain_name_system.txt#11",
+     "CWA/websocket.txt#1",
+     "Cloud/user_datagram_protocol.txt#0",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/modele_osi.txt#6",
+     "CWA/websocket.txt#0"
+    ],
+    "similarite": [
+     "SGBDGraphes/neo4j.txt#0",
+     "SGBDGraphes/nosql.txt#6",
+     "SGBDGraphes/neo4j.txt#1",
+     "Cloud/transmission_control_protocol.txt#5",
+     "CWA/websocket.txt#0",
+     "Cloud/modele_osi.txt#7",
+     "Cloud/transmission_control_protocol.txt#0",
+     "Cloud/domain_name_system.txt#11",
+     "Cloud/user_datagram_protocol.txt#0",
+     "Cloud/user_datagram_protocol.txt#2"
+    ]
+   }
+  },
+  "sgbdgraphes-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SGBDGraphes/resource_description_framework.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/resource_description_framework.txt#3",
+     "SGBDGraphes/web_ontology_language.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/sparql.txt#0"
+    ],
+    "similarite": [
+     "SGBDGraphes/rdf_schema.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "SGBDGraphes/web_ontology_language.txt#0",
+     "SGBDGraphes/resource_description_framework.txt#4",
+     "SGBDGraphes/sparql.txt#0",
+     "SGBDGraphes/rdf_schema.txt#1",
+     "SGBDGraphes/sparql.txt#2",
+     "SGBDGraphes/web_ontology_language.txt#2",
+     "SGBDGraphes/sparql.txt#3"
+    ]
+   }
+  },
+  "sgd-01": {
+   "relevant": [
+    "SGD/index_base_de_donnees.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/index_base_de_donnees.txt#0",
+     "SGD/index_base_de_donnees.txt#1",
+     "SystDistri/mapreduce.txt#4",
+     "SGD/index_base_de_donnees.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "SystDistri/mapreduce.txt#5",
+     "Algo/algorithme_de_dijkstra.txt#0",
+     "Algo/tas_binaire.txt#0",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7"
+    ],
+    "similarite": [
+     "SGD/index_base_de_donnees.txt#2",
+     "SGD/index_base_de_donnees.txt#1",
+     "SGD/index_base_de_donnees.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGD/arbre_b.txt#4",
+     "SGD/arbre_b.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5"
+    ]
+   }
+  },
+  "sgd-02": {
+   "relevant": [
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "CWA/cross_site_scripting.txt#1",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Logique/skolemisation.txt#1",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#1"
+    ],
+    "similarite": [
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#1",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2",
+     "SGD/index_base_de_donnees.txt#2",
+     "SGBDGraphes/nosql.txt#3"
+    ]
+   }
+  },
+  "sgd-03": {
+   "relevant": [
+    "SGD/structured_query_language.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/structured_query_language.txt#3",
+     "SGD/algebre_relationnelle.txt#1",
+     "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3",
+     "Cloud/user_datagram_protocol.txt#0",
+     "SystDistri/mapreduce.txt#15",
+     "SGD/structured_query_language.txt#2",
+     "Algo/tri_fusion.txt#2",
+     "Algo/algorithme_de_kruskal.txt#1",
+     "IA/algorithme_a_etoile.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2"
+    ],
+    "similarite": [
+     "SGD/structured_query_language.txt#3",
+     "SGD/structured_query_language.txt#2",
+     "SGD/structured_query_language.txt#1",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGD/structured_query_language.txt#0",
+     "SGD/structured_query_language.txt#5",
+     "SGD/jointure_informatique.txt#0",
+     "SGD/index_base_de_donnees.txt#1",
+     "SGD/structured_query_language.txt#4",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6"
+    ]
+   }
+  },
+  "sgd-04": {
+   "relevant": [
+    "SGD/arbre_b.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "Algo/tas_binaire.txt#2",
+     "SGD/arbre_b.txt#3",
+     "Algo/algorithme_de_kruskal.txt#1",
+     "Algo/tas_binaire.txt#1",
+     "IA/elagage_alpha_beta.txt#0",
+     "IA/algorithme_minimax.txt#0",
+     "Algo/tas_binaire.txt#0",
+     "SGD/arbre_b.txt#0",
+     "SGD/arbre_b.txt#2",
+     "IA/algorithme_a_etoile.txt#1"
+    ],
+    "similarite": [
+     "SGD/arbre_b.txt#4",
+     "SGD/arbre_b.txt#3",
+     "SGD/arbre_b.txt#2",
+     "SGD/arbre_b.txt#1",
+     "SGD/arbre_b.txt#0",
+     "IA/elagage_alpha_beta.txt#2",
+     "IA/elagage_alpha_beta.txt#1",
+     "Algo/tas_binaire.txt#1",
+     "IA/elagage_alpha_beta.txt#0",
+     "Algo/tas_binaire.txt#2"
+    ]
+   }
+  },
+  "sgd-05": {
+   "relevant": [
+    "SGD/transaction_informatique.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/transaction_informatique.txt#3",
+     "SGD/transaction_informatique.txt#2",
+     "SGD/transaction_informatique.txt#4",
+     "SGD/proprietes_acid.txt#2",
+     "SGD/transaction_informatique.txt#1",
+     "SGD/proprietes_acid.txt#1",
+     "SGD/transaction_informatique.txt#0",
+     "SGD/proprietes_acid.txt#0",
+     "AnalyseExplo/correlation_statistiques.txt#4",
+     "GenieLog/test_driven_development.txt#1"
+    ],
+    "similarite": [
+     "SGD/transaction_informatique.txt#3",
+     "SGD/transaction_informatique.txt#4",
+     "SGD/transaction_informatique.txt#2",
+     "SGD/transaction_informatique.txt#1",
+     "SGD/proprietes_acid.txt#1",
+     "SGD/proprietes_acid.txt#2",
+     "SGD/transaction_informatique.txt#0",
+     "SGBDGraphes/nosql.txt#4",
+     "SGD/proprietes_acid.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0"
+    ]
+   }
+  },
+  "sgd-06": {
+   "relevant": [
+    "SGD/jointure_informatique.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SGD/jointure_informatique.txt#0",
+     "SGD/structured_query_language.txt#3",
+     "SGD/structured_query_language.txt#2",
+     "GenieLog/dette_technique.txt#0",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGBDGraphes/nosql.txt#3",
+     "SGD/structured_query_language.txt#4",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#1",
+     "SGBDGraphes/nosql.txt#2",
+     "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2"
+    ],
+    "similarite": [
+     "SGD/jointure_informatique.txt#0",
+     "SGD/structured_query_language.txt#4",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGD/structured_query_language.txt#0",
+     "SGD/structured_query_language.txt#2",
+     "SGD/algebre_relationnelle.txt#0",
+     "SGD/structured_query_language.txt#3",
+     "SGBDGraphes/nosql.txt#2",
+     "SGBDGraphes/nosql.txt#5",
+     "SGD/index_base_de_donnees.txt#1"
+    ]
+   }
+  },
+  "sgd-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SGD/proprietes_acid.txt#1",
+     "SGD/proprietes_acid.txt#2",
+     "SGD/transaction_informatique.txt#1",
+     "SGD/proprietes_acid.txt#0",
+     "SGD/transaction_informatique.txt#3",
+     "SGD/transaction_informatique.txt#2",
+     "SGD/transaction_informatique.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0",
+     "Cloud/virtualisation.txt#3",
+     "Cloud/virtualisation.txt#1"
+    ],
+    "similarite": [
+     "SGD/proprietes_acid.txt#1",
+     "SGD/transaction_informatique.txt#3",
+     "SGD/transaction_informatique.txt#1",
+     "SGD/transaction_informatique.txt#4",
+     "SGD/proprietes_acid.txt#2",
+     "SGD/transaction_informatique.txt#0",
+     "SGD/transaction_informatique.txt#2",
+     "SGD/structured_query_language.txt#1",
+     "SGD/structured_query_language.txt#2",
+     "SGD/proprietes_acid.txt#0"
+    ]
+   }
+  },
+  "sgd-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SGD/transaction_informatique.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2",
+     "Logique/clause_de_horn.txt#0",
+     "SGBDGraphes/web_ontology_language.txt#3",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "CWA/modele_vue_controleur.txt#2",
+     "SystDistri/mapreduce.txt#13",
+     "Cloud/cloud_computing.txt#10",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5",
+     "SGD/algebre_relationnelle.txt#0"
+    ],
+    "similarite": [
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#1",
+     "SGD/algebre_relationnelle.txt#1",
+     "SGD/algebre_relationnelle.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+     "Logique/forme_normale_conjonctive.txt#1"
+    ]
+   }
+  },
+  "systdistri-01": {
+   "relevant": [
+    "SystDistri/probleme_des_generaux_byzantins.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/pair_a_pair.txt#0",
+     "SystDistri/pair_a_pair.txt#1",
+     "SGBDGraphes/web_ontology_language.txt#3",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "Cloud/cloud_computing.txt#2",
+     "SGD/transaction_informatique.txt#2",
+     "Algo/table_de_hachage.txt#1",
+     "Cloud/virtualisation.txt#3",
+     "GenieLog/test_driven_development.txt#2",
+     "AnalyseExplo/donnee_aberrante.txt#0"
+    ],
+    "similarite": [
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "SystDistri/theoreme_cap.txt#0",
+     "SystDistri/pair_a_pair.txt#3",
+     "SystDistri/pair_a_pair.txt#1",
+     "SystDistri/mapreduce.txt#11",
+     "SystDistri/horloge_vectorielle.txt#1",
+     "SystDistri/mapreduce.txt#2",
+     "SystDistri/mapreduce.txt#10",
+     "SGBDGraphes/nosql.txt#4",
+     "SystDistri/horloge_vectorielle.txt#0"
+    ]
+   }
+  },
+  "systdistri-02": {
+   "relevant": [
+    "SystDistri/horloge_de_lamport.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/horloge_vectorielle.txt#0",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "SystDistri/horloge_vectorielle.txt#1",
+     "AnalyseExplo/correlation_statistiques.txt#3",
+     "Algo/tri_rapide.txt#2",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "Cloud/modele_osi.txt#6",
+     "SGD/algebre_relationnelle.txt#1",
+     "IA/elagage_alpha_beta.txt#0",
+     "IA/algorithme_minimax.txt#0"
+    ],
+    "similarite": [
+     "SystDistri/horloge_vectorielle.txt#1",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "SystDistri/horloge_vectorielle.txt#0",
+     "Cloud/modele_osi.txt#0",
+     "Cloud/transmission_control_protocol.txt#3",
+     "Cloud/modele_osi.txt#7",
+     "Cloud/modele_osi.txt#6",
+     "Cloud/transmission_control_protocol.txt#2",
+     "Algo/tri_fusion.txt#3",
+     "Algo/algorithme_de_dijkstra.txt#1"
+    ]
+   }
+  },
+  "systdistri-03": {
+   "relevant": [
+    "SystDistri/theoreme_cap.txt#0"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/theoreme_cap.txt#0",
+     "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+     "Logique/programmation_logique.txt#0",
+     "GenieLog/cycle_en_v.txt#4",
+     "Cloud/cloud_computing.txt#8",
+     "SGBDGraphes/resource_description_framework.txt#1",
+     "GenieLog/cycle_en_v.txt#1",
+     "SystDistri/pair_a_pair.txt#3",
+     "SGBDGraphes/nosql.txt#0",
+     "SystDistri/pair_a_pair.txt#2"
+    ],
+    "similarite": [
+     "SystDistri/theoreme_cap.txt#0",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "SystDistri/mapreduce.txt#11",
+     "SystDistri/mapreduce.txt#18",
+     "SGBDGraphes/nosql.txt#4",
+     "SGD/proprietes_acid.txt#0",
+     "SystDistri/horloge_vectorielle.txt#0",
+     "SGBDGraphes/nosql.txt#0",
+     "SystDistri/mapreduce.txt#14"
+    ]
+   }
+  },
+  "systdistri-04": {
+   "relevant": [
+    "SystDistri/hadoop.txt#3"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/hadoop.txt#3",
+     "SGBDGraphes/resource_description_framework.txt#2",
+     "Cloud/infrastructure_as_a_service.txt#0",
+     "Cloud/virtualisation.txt#0",
+     "Cloud/cloud_computing.txt#10",
+     "Cloud/virtualisation.txt#1",
+     "SystDistri/hadoop.txt#0",
+     "SGBDGraphes/nosql.txt#5",
+     "SystDistri/mapreduce.txt#12",
+     "Cloud/domain_name_system.txt#8"
+    ],
+    "similarite": [
+     "SystDistri/hadoop.txt#3",
+     "SystDistri/mapreduce.txt#7",
+     "SystDistri/mapreduce.txt#8",
+     "SystDistri/hadoop.txt#2",
+     "SystDistri/mapreduce.txt#5",
+     "SystDistri/mapreduce.txt#0",
+     "SystDistri/hadoop.txt#0",
+     "SystDistri/hadoop.txt#1",
+     "SystDistri/mapreduce.txt#6",
+     "SystDistri/mapreduce.txt#12"
+    ]
+   }
+  },
+  "systdistri-05": {
+   "relevant": [
+    "SystDistri/mapreduce.txt#13"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/mapreduce.txt#13",
+     "SystDistri/mapreduce.txt#12",
+     "SystDistri/mapreduce.txt#16",
+     "SystDistri/mapreduce.txt#9",
+     "SystDistri/hadoop.txt#0",
+     "SystDistri/mapreduce.txt#8",
+     "Cloud/user_datagram_protocol.txt#1",
+     "IA/algorithme_minimax.txt#0",
+     "SystDistri/mapreduce.txt#5",
+     "SystDistri/mapreduce.txt#1"
+    ],
+    "similarite": [
+     "SystDistri/mapreduce.txt#13",
+     "SystDistri/mapreduce.txt#12",
+     "SystDistri/mapreduce.txt#14",
+     "SystDistri/mapreduce.txt#9",
+     "SystDistri/mapreduce.txt#16",
+     "SystDistri/mapreduce.txt#18",
+     "SystDistri/mapreduce.txt#8",
+     "SystDistri/mapreduce.txt#17",
+     "SystDistri/mapreduce.txt#5",
+     "SystDistri/mapreduce.txt#7"
+    ]
+   }
+  },
+  "systdistri-06": {
+   "relevant": [
+    "SystDistri/table_de_hachage_distribuee.txt#2"
+   ],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "SystDistri/table_de_hachage_distribuee.txt#1",
+     "Algo/table_de_hachage.txt#0",
+     "Algo/table_de_hachage.txt#2",
+     "Algo/table_de_hachage.txt#3",
+     "Algo/table_de_hachage.txt#1",
+     "SGD/index_base_de_donnees.txt#1",
+     "Algo/table_de_hachage.txt#4",
+     "SystDistri/pair_a_pair.txt#5",
+     "SGD/index_base_de_donnees.txt#0"
+    ],
+    "similarite": [
+     "SystDistri/table_de_hachage_distribuee.txt#0",
+     "SystDistri/table_de_hachage_distribuee.txt#1",
+     "SystDistri/table_de_hachage_distribuee.txt#2",
+     "SystDistri/pair_a_pair.txt#3",
+     "SystDistri/pair_a_pair.txt#2",
+     "SystDistri/pair_a_pair.txt#5",
+     "Algo/table_de_hachage.txt#1",
+     "SystDistri/pair_a_pair.txt#4",
+     "Algo/table_de_hachage.txt#2",
+     "SystDistri/pair_a_pair.txt#1"
+    ]
+   }
+  },
+  "systdistri-07": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "SystDistri/hadoop.txt#1",
+     "SystDistri/mapreduce.txt#11",
+     "SystDistri/hadoop.txt#2",
+     "SystDistri/mapreduce.txt#8",
+     "SystDistri/hadoop.txt#0",
+     "SystDistri/hadoop.txt#3",
+     "SystDistri/mapreduce.txt#6",
+     "SystDistri/mapreduce.txt#5",
+     "SystDistri/mapreduce.txt#9",
+     "SystDistri/mapreduce.txt#7"
+    ],
+    "similarite": [
+     "SystDistri/hadoop.txt#1",
+     "SystDistri/hadoop.txt#2",
+     "SystDistri/mapreduce.txt#11",
+     "SystDistri/mapreduce.txt#12",
+     "SystDistri/hadoop.txt#0",
+     "SystDistri/mapreduce.txt#9",
+     "SystDistri/mapreduce.txt#8",
+     "SystDistri/mapreduce.txt#6",
+     "SystDistri/mapreduce.txt#5",
+     "SystDistri/hadoop.txt#3"
+    ]
+   }
+  },
+  "systdistri-08": {
+   "relevant": [],
+   "retrieved": {
+    "bm25": [
+     "Cloud/domain_name_system.txt#2",
+     "Logique/unification.txt#0",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "Logique/unification.txt#3",
+     "SystDistri/mapreduce.txt#12",
+     "SGD/proprietes_acid.txt#1",
+     "SGD/arbre_b.txt#3",
+     "SystDistri/horloge_vectorielle.txt#0",
+     "Algo/algorithme_de_kruskal.txt#0"
+    ],
+    "similarite": [
+     "SystDistri/theoreme_cap.txt#0",
+     "SystDistri/probleme_des_generaux_byzantins.txt#0",
+     "SystDistri/horloge_de_lamport.txt#0",
+     "SystDistri/horloge_vectorielle.txt#0",
+     "Logique/unification.txt#3",
+     "Logique/algorithme_dpll.txt#0",
+     "Logique/unification.txt#1",
+     "Logique/negation_par_l_echec.txt#0",
+     "SGD/proprietes_acid.txt#2",
+     "Logique/regle_de_resolution.txt#1"
+    ]
+   }
+  }
+ }
+}

@@ -198,8 +198,11 @@ class VertexEmbeddings(Embeddings):
         batch_size: int = 20,
         max_retries: int = MAX_RETRIES,
         client: httpx.Client | None = None,
+        dimensions: int | None = None,
     ) -> None:
         self.model = model
+        # None: full size (3072). A shorter vector is not normalized by the API.
+        self.dimensions = dimensions
         self.batch_size = batch_size
         self.max_retries = max_retries
         self._url = vertex_predict_url(project, location, model)
@@ -224,9 +227,12 @@ class VertexEmbeddings(Embeddings):
         vectors: list[list[float]] = []
         for start in range(0, len(texts), self.batch_size):
             batch = texts[start : start + self.batch_size]
-            data = self._post({
+            payload: dict = {
                 "instances": [{"content": t, "task_type": task_type} for t in batch],
-            })
+            }
+            if self.dimensions:
+                payload["parameters"] = {"outputDimensionality": self.dimensions}
+            data = self._post(payload)
             vectors.extend(p["embeddings"]["values"] for p in data["predictions"])
         return vectors
 
@@ -237,7 +243,7 @@ class VertexEmbeddings(Embeddings):
         return self._embed([text], "RETRIEVAL_QUERY")[0]
 
 
-def get_embeddings() -> Embeddings:
+def get_embeddings(dimensions: int | None = None) -> Embeddings:
     """Embedding model of the configured provider (raises if none is configured)."""
     name = provider()
     if name == PROVIDER_VERTEX:
@@ -245,7 +251,10 @@ def get_embeddings() -> Embeddings:
             api_key=_env("VERTEX_API_KEY"),
             project=_env("VERTEX_PROJECT"),
             location=_env("VERTEX_LOCATION", "global"),
+            dimensions=dimensions,
         )
     if name == PROVIDER_OPENAI:
-        return OpenAIEmbeddings(model=EMBEDDING_MODEL, api_key=_env("OPENAI_API_KEY"))
+        return OpenAIEmbeddings(
+            model=EMBEDDING_MODEL, api_key=_env("OPENAI_API_KEY"), dimensions=dimensions,
+        )
     raise RuntimeError(NO_PROVIDER_MESSAGE)

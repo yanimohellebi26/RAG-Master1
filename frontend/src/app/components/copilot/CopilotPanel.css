@@ -297,7 +297,7 @@
 .mindmap-central {
   padding: 1.5rem;
   background: var(--primary-gradient);
-  color: white;
+  color: var(--sur-accent);
   border-radius: var(--radius);
   text-align: center;
   font-size: 1.25rem;
@@ -568,7 +568,7 @@
 
 .channel-tag:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--sur-accent);
   border-color: var(--accent);
 }
 

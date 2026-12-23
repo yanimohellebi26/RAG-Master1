@@ -1,15 +1,39 @@
 /**
- * Fonction Vercel api/answer.js : recherche refaite côté serveur, appel à Gemini
- * (Vertex AI) avec la bonne configuration, et refus propres (méthode, clé, quota).
+ * Fonction Vercel api/answer.js : les deux recherches refaites côté serveur,
+ * appels à Gemini (Vertex AI) avec la bonne configuration, replis et limites.
  * Le réseau est remplacé par un faux fetch.
  */
 
-import { test } from 'node:test'
+import { beforeEach, test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 
-import handler, { buildContext, reasoningOff, vertexURL } from '../api/answer.js'
+import handler, { PASSAGES, chatURL, embeddingURL, reasoningOff } from '../api/answer.js'
+import { createLimiter } from '../api/_limits.js'
 
-function call(body, { method = 'POST', ip = '1.2.3.4' } = {}) {
+const [check] = JSON.parse(readFileSync(new URL('semantic_checks.json', import.meta.url), 'utf-8'))
+const bytes = Buffer.from(check.query_float32, 'base64')
+const VECTOR = Array.from({ length: bytes.length / 4 }, (_, i) => bytes.readFloatLE(4 * i))
+
+let sent
+let visitor = 0
+
+function fakeVertex({ content = 'En O(n log n) [1.1].', embedding = true, chat = true } = {}) {
+  sent = []
+  globalThis.fetch = async (url, init) => {
+    sent.push({ url, init, body: JSON.parse(init.body) })
+    if (url.endsWith(':predict')) {
+      return embedding
+        ? { ok: true, json: async () => ({ predictions: [{ embeddings: { values: VECTOR } }] }) }
+        : { ok: false, status: 500 }
+    }
+    return chat
+      ? { ok: true, json: async () => ({ choices: [{ message: { content } }] }) }
+      : { ok: false, status: 503 }
+  }
+}
+
+function call(body, { method = 'POST', ip = `10.0.0.${visitor++}` } = {}) {
   return new Promise(resolve => {
     const res = {
       statusCode: 200,
@@ -20,53 +44,93 @@ function call(body, { method = 'POST', ip = '1.2.3.4' } = {}) {
   })
 }
 
-test('le contexte vient du corpus de la démo, pas du client', () => {
-  const context = buildContext('Quelle est la complexité du tri fusion ?')
-  assert.match(context, /\[cours_[a-z_]+\.txt\]/)
-  assert.equal(buildContext('xyzzy plugh'), '')
+beforeEach(() => {
+  process.env.VERTEX_API_KEY = 'cle-de-test'
+  process.env.VERTEX_PROJECT = 'projet'
+  delete process.env.GEMINI_MODEL
+  console.error = () => {}
+  fakeVertex()
 })
 
-test('Flash-Lite coupe la réflexion avec none, Flash avec minimal', () => {
+test('adresses Vertex, et réflexion coupée selon le modèle', () => {
   assert.equal(reasoningOff('gemini-3.5-flash-lite'), 'none')
   assert.equal(reasoningOff('gemini-3.5-flash'), 'minimal')
+  const base = 'https://aiplatform.googleapis.com/v1/projects/p/locations/global'
+  assert.equal(chatURL({ VERTEX_PROJECT: 'p' }), `${base}/endpoints/openapi/chat/completions`)
   assert.equal(
-    vertexURL({ VERTEX_PROJECT: 'p' }),
-    'https://aiplatform.googleapis.com/v1/projects/p/locations/global/endpoints/openapi/chat/completions',
+    embeddingURL({ VERTEX_PROJECT: 'p' }),
+    `${base}/publishers/google/models/gemini-embedding-001:predict`,
   )
 })
 
-test('sans clé : 503, la démo garde sa réponse extractive', async () => {
-  delete process.env.VERTEX_API_KEY
-  const { status } = await call({ question: 'tri fusion' })
-  assert.equal(status, 503)
+test('réponse citée, avec les deux classements', async () => {
+  fakeVertex({ content: 'Le tri est en $O(n \\log n)$ [1.1], stable [1.2, 77.1].' })
+  const { status, payload } = await call({ question: 'Quelle est la complexité du tri fusion ?' })
+  assert.equal(status, 200)
+  assert.equal(payload.answer, 'Le tri est en O(n log n) [1.1], stable [1.2].')
+  assert.equal(payload.in_corpus, true)
+  assert.equal(payload.search, 'semantic')
+  assert.deepEqual(payload.semantic.map(r => r.index), check.ranking)
+  assert.deepEqual(payload.passages, check.ranking.slice(0, PASSAGES))
+  assert.equal(payload.bm25.length, 10)
+
+  const [embedding, chat] = sent
+  assert.equal(embedding.body.parameters.outputDimensionality, 768)
+  assert.equal(chat.init.headers['x-goog-api-key'], 'cle-de-test')
+  assert.equal(chat.body.model, 'google/gemini-3.5-flash-lite')
+  assert.equal(chat.body.reasoning_effort, 'none')
+  assert.match(chat.body.messages[1].content, /Extrait 1, article « [^»]+ » \([^)]+\)\n\[1\.1\] /)
 })
 
-test('avec clé : appel à Vertex, réponse et modèle renvoyés', async () => {
-  process.env.VERTEX_API_KEY = 'cle-de-test'
-  process.env.VERTEX_PROJECT = 'projet'
-  const sent = []
-  globalThis.fetch = async (url, init) => {
-    sent.push({ url, init, body: JSON.parse(init.body) })
-    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Le tri fusion est en $O(n \\log n)$ [cours_tri.txt].' } }] }) }
-  }
-  const { status, payload } = await call({ question: 'Quelle est la complexité du tri fusion ?' }, { ip: '5.6.7.8' })
+test('hors corpus : l’aveu du modèle devient un état, pas du texte', async () => {
+  fakeVertex({ content: 'HORS_CORPUS\nLes extraits parlent de tri.' })
+  const { payload } = await call({ question: 'Qui a inventé le tri par tas ?' })
+  assert.equal(payload.in_corpus, false)
+  assert.equal(payload.answer, 'Les extraits parlent de tri.')
+})
+
+test('embeddings en panne : la réponse part des passages de BM25', async () => {
+  fakeVertex({ embedding: false })
+  const { payload } = await call({ question: 'complexité du tri fusion' })
+  assert.equal(payload.search, 'bm25')
+  assert.deepEqual(payload.passages, payload.bm25.slice(0, PASSAGES).map(r => r.index))
+  assert.ok(payload.answer)
+})
+
+test('modèle en panne : pas de réponse, mais les classements', async () => {
+  fakeVertex({ chat: false })
+  const { status, payload } = await call({ question: 'complexité du tri fusion' })
   assert.equal(status, 200)
-  assert.equal(payload.model, 'gemini-3.5-flash-lite')
-  assert.equal(payload.answer, 'Le tri fusion est en O(n log n) [cours_tri.txt].')
-  assert.match(sent[0].body.messages[0].content, /Jamais de LaTeX/)
-  assert.equal(sent[0].init.headers['x-goog-api-key'], 'cle-de-test')
-  assert.equal(sent[0].body.model, 'google/gemini-3.5-flash-lite')
-  assert.equal(sent[0].body.reasoning_effort, 'none')
-  assert.match(sent[0].body.messages[1].content, /Extraits de cours/)
+  assert.equal(payload.answer, null)
+  assert.equal(payload.reason, 'modele')
+  assert.equal(payload.semantic.length, 10)
+})
+
+test('le filtre par matière vaut pour les deux recherches', async () => {
+  const { payload } = await call({ question: 'tri fusion logique', subjects: ['Logique & Prolog'] })
+  const { articles, chunks } = JSON.parse(
+    readFileSync(new URL('../src/demo/data/corpus.json', import.meta.url), 'utf-8'),
+  )
+  for (const { index } of [...payload.semantic, ...payload.bm25]) {
+    assert.equal(articles[chunks[index].article].matiere, 'Logique & Prolog')
+  }
+})
+
+test('sans clé 503, GET 405, question vide 400', async () => {
+  assert.equal((await call({}, { method: 'GET' })).status, 405)
+  assert.equal((await call({ question: '  ' })).status, 400)
+  delete process.env.VERTEX_API_KEY
+  assert.equal((await call({ question: 'tri fusion' })).status, 503)
 })
 
 test('au-delà de 20 questions par heure et par adresse : 429', async () => {
   let last
   for (let i = 0; i < 21; i++) last = await call({ question: 'tri fusion' }, { ip: '9.9.9.9' })
-  assert.equal(last.status, 429)
+  assert.deepEqual([last.status, last.payload.reason], [429, 'heure'])
 })
 
-test('GET refusé, question vide refusée', async () => {
-  assert.equal((await call({}, { method: 'GET' })).status, 405)
-  assert.equal((await call({ question: '  ' }, { ip: '8.8.8.8' })).status, 400)
+test('plafond quotidien commun, rouvert le lendemain', () => {
+  const hit = createLimiter({ perHour: 2, perDay: 3 })
+  assert.deepEqual(['a', 'a', 'a', 'b', 'c'].map(v => hit(v, 1000)), [null, null, 'heure', null, 'jour'])
+  assert.equal(hit('c', 1000 + 24 * 3_600_000), null)
 })
