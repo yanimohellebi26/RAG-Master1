@@ -108,6 +108,20 @@ def test_vertex_embeddings_batches_and_task_types():
     assert calls[-1]["instances"] == [{"content": "dddd", "task_type": "RETRIEVAL_QUERY"}]
 
 
+def test_vertex_embeddings_ask_for_a_shorter_vector_only_when_told():
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"predictions": [{"embeddings": {"values": [1.0]}}]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    llm.VertexEmbeddings(api_key="k", project="p", client=client).embed_query("a")
+    llm.VertexEmbeddings(api_key="k", project="p", client=client, dimensions=768).embed_query("a")
+    assert "parameters" not in sent[0]
+    assert sent[1]["parameters"] == {"outputDimensionality": 768}
+
+
 def test_vertex_embeddings_retry_on_429(monkeypatch):
     monkeypatch.setattr(llm.time, "sleep", lambda _s: None)
     calls = []

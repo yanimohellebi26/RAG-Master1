@@ -30,9 +30,20 @@
 
 Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 10000 tirages).
 
+**Recherches de la démo en ligne** (mêmes 60 questions, mêmes passages)
+
+| Recherche | Rappel@1 | Rappel@3 | Rappel@5 | Rappel@10 | MRR@10 |
+|---|---|---|---|---|---|
+| BM25, accents retirés | 46,7 % [33,3 ; 60,0] | 65,0 % [53,3 ; 76,7] | 75,0 % [63,3 ; 85,0] | 85,0 % [75,0 ; 93,3] | 0,584 [0,480 ; 0,687] |
+| Sémantique, 768 dimensions sur 8 bits | 85,0 % [75,0 ; 93,3] | 96,7 % [91,7 ; 100,0] | 100,0 % [100,0 ; 100,0] | 100,0 % [100,0 ; 100,0] | 0,911 [0,854 ; 0,963] |
+
+**Réponses de la démo** (`gemini-3.5-flash-lite`, 5 passages, comptées sans juge) : 60 réponses sur 60 citent le passage annoté, avec 0 refus à tort ; l'absence est signalée pour 20 questions sur 20 sans réponse dans le corpus.
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |
 |---|---|---|---|---|---|---|
 | Complétude | 40 | 1 | 0,003 | 0,110 | 0,20 | 98,0 % à 98,5 % |
 | Fidélité | 20 | 2 | 0,008 | 0,110 | 0,20 | 97,2 % à 98,2 % |
+
+**Contrôle négatif** : 30 réponses à une autre question, soumises au même juge ; 30 ont reçu 0 en complétude (moyenne 0,0 %).

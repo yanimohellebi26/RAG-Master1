@@ -1,11 +1,9 @@
 /**
- * Recherche BM25 et reponse extractive pour la demo hors ligne.
+ * Recherche BM25 de la demo, dans le navigateur et dans api/answer.js.
  *
- * Portage de core.retrieval (tokenisation et score BM25) : les statistiques
- * de l'index (idf, frequences, longueurs) sont calculees en Python par
- * scripts/export_demo.py ; ici on ne fait que tokeniser la question et
- * sommer les scores. tests/bm25.test.js verifie que les classements sont
- * identiques a ceux de core.retrieval.BM25Index.
+ * Portage de core.retrieval.BM25Index (tokenisation, statistiques et score).
+ * scripts/export_demo.py ecrit les passages et des classements de reference
+ * calcules en Python ; tests/bm25.test.js verifie qu'ils sont identiques.
  *
  * Module sans dependance a Vite : il est importe tel quel par les tests Node.
  */
@@ -23,9 +21,30 @@ export function tokenize(text, stopWords) {
   return tokens.filter(t => !stopWords.has(t) && t.length > 1)
 }
 
-/** Prepare l'index JSON (ensemble de mots vides). */
+/**
+ * Prepare le corpus exporte : frequences par passage, idf et longueur moyenne.
+ * Chaque passage recoit aussi son article (titre, adresse, matiere).
+ */
 export function prepareIndex(raw) {
-  return { ...raw, stopWordSet: new Set(raw.stop_words) }
+  const stopWordSet = new Set(raw.stop_words)
+  const documentFrequency = new Map()
+  const partsSeen = new Map()
+  let total = 0
+  const chunks = raw.chunks.map(({ article, text }) => {
+    const tokens = tokenize(text, stopWordSet)
+    const tf = new Map()
+    for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1)
+    for (const t of tf.keys()) documentFrequency.set(t, (documentFrequency.get(t) || 0) + 1)
+    total += tokens.length
+    // Un article long est découpé : « partie 2 » distingue ses passages.
+    const part = (partsSeen.get(article) || 0) + 1
+    partsSeen.set(article, part)
+    return { ...raw.articles[article], part, text, tf, length: tokens.length }
+  })
+  const n = chunks.length
+  const idf = new Map()
+  for (const [t, df] of documentFrequency) idf.set(t, Math.log((n - df + 0.5) / (df + 0.5) + 1))
+  return { k1: raw.k1, b: raw.b, stopWordSet, chunks, idf, avgdl: n ? total / n : 1 }
 }
 
 /**
@@ -41,11 +60,11 @@ export function bm25Search(index, query, { k = 10, subjects = [] } = {}) {
   const scored = index.chunks.map((chunk, i) => {
     let score = 0
     for (const qt of queryTokens) {
-      const tf = chunk.tf[qt]
+      const tf = chunk.tf.get(qt)
       if (!tf) continue
       const numerator = tf * (k1 + 1)
       const denominator = tf + k1 * (1 - b + b * chunk.length / avgdl)
-      score += (idf[qt] ?? 0) * numerator / denominator
+      score += (idf.get(qt) ?? 0) * numerator / denominator
     }
     return { index: i, score }
   })
@@ -57,89 +76,4 @@ export function bm25Search(index, query, { k = 10, subjects = [] } = {}) {
     .filter(r => r.score > 0)
     .filter(r => !allowed || allowed.has(index.chunks[r.index].matiere))
     .slice(0, k)
-}
-
-// Titre de section dans les fiches : ligne courte, majuscule initiale, sans
-// ponctuation finale, apres une ligne qui termine une phrase.
-const HEADING_RE = /^[A-ZÀ-Ý][^.!?]{0,78}[^.!?:,;]$/
-const SENTENCE_END_RE = /[.!?)]$/
-const WORD_RE = /[\p{L}\p{N}]+/gu
-
-/** Decoupe *text* en segments { text, match } : match = mot de la question. */
-function highlight(text, queryTokens, stopWords) {
-  const parts = []
-  let last = 0
-  for (const m of text.matchAll(WORD_RE)) {
-    const tokens = tokenize(m[0], stopWords)
-    if (tokens.length === 1 && queryTokens.has(tokens[0])) {
-      if (m.index > last) parts.push({ text: text.slice(last, m.index), match: false })
-      parts.push({ text: m[0], match: true })
-      last = m.index + m[0].length
-    }
-  }
-  if (last < text.length) parts.push({ text: text.slice(last), match: false })
-  return parts
-}
-
-/**
- * Met en forme un passage : les lignes coupees a ~95 caracteres sont
- * recollees en paragraphes, les titres de section isoles.
- * Renvoie [{ heading: bool, text }].
- */
-function passageBlocks(text) {
-  const blocks = []
-  let buffer = []
-  let previousEnded = true
-  const flush = () => {
-    if (buffer.length) blocks.push({ heading: false, text: buffer.join(' ') })
-    buffer = []
-  }
-  for (const raw of text.split('\n')) {
-    const line = raw.trim()
-    if (!line) {
-      flush()
-      previousEnded = true
-      continue
-    }
-    if (previousEnded && HEADING_RE.test(line)) {
-      flush()
-      blocks.push({ heading: true, text: line })
-    } else {
-      buffer.push(line)
-    }
-    previousEnded = SENTENCE_END_RE.test(line) || HEADING_RE.test(line)
-  }
-  flush()
-  return blocks
-}
-
-/**
- * Reponse extractive : les *maxPassages* passages les mieux classes, mis en
- * forme, avec les mots de la question reperes. truncatedStart / truncatedEnd
- * signalent un passage qui commence ou finit au milieu d'une phrase
- * (decoupage en passages de taille fixe).
- */
-export function extractAnswer(index, query, results, { maxPassages = 3 } = {}) {
-  const queryTokens = new Set(tokenize(query, index.stopWordSet))
-  return results.slice(0, maxPassages).map(({ index: i, score }) => {
-    const chunk = index.chunks[i]
-    const text = chunk.text.trim()
-    const blocks = passageBlocks(text)
-    // Un titre en fin de passage annonce une section coupee : on l'omet.
-    while (blocks.length > 1 && blocks[blocks.length - 1].heading) {
-      blocks.pop()
-    }
-    return {
-      matiere: chunk.matiere,
-      doc_type: chunk.doc_type,
-      filename: chunk.filename,
-      score,
-      truncatedStart: /^[a-zà-ÿ]/.test(text),
-      truncatedEnd: !SENTENCE_END_RE.test(blocks[blocks.length - 1].text),
-      blocks: blocks.map(block => ({
-        heading: block.heading,
-        parts: highlight(block.text, queryTokens, index.stopWordSet),
-      })),
-    }
-  })
 }

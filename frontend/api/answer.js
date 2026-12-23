@@ -1,35 +1,58 @@
 /**
- * Fonction Vercel de la démo : rédige la réponse à partir des passages que BM25
- * retrouve dans le corpus d'exemple.
+ * Fonction Vercel de la démo : cherche dans les 339 passages du corpus public,
+ * par le sens (embeddings) et par les mots (BM25), puis fait rédiger la réponse
+ * à partir des passages trouvés par le sens.
  *
- * La recherche est refaite ici, sur le même index que le navigateur
- * (src/demo/data/index.json) : le client n'envoie que sa question, il ne peut
- * pas faire écrire le modèle sur un texte de son choix.
+ * Le client n'envoie que sa question : il ne peut pas faire écrire le modèle
+ * sur un texte de son choix.
  *
- * Modèle : Gemini sur Vertex AI, par l'endpoint compatible OpenAI (clé dans
- * l'en-tête x-goog-api-key). Variables : VERTEX_API_KEY, VERTEX_PROJECT,
- * VERTEX_LOCATION (global par défaut), GEMINI_MODEL (gemini-3.5-flash-lite
- * par défaut, le moins cher). Sans clé, la fonction répond 503 et la démo
- * garde sa réponse extractive.
+ * Réponse : { answer, in_corpus, model, search, passages, semantic, bm25 }.
+ * - passages : positions (dans corpus.json) des extraits donnés au modèle ; le
+ *   repère [2.5] de la réponse désigne la 5e phrase du 2e ;
+ * - answer vaut null si le modèle n'a pas répondu : les classements restent.
+ *
+ * Gemini sur Vertex AI : la rédaction passe par l'endpoint compatible OpenAI,
+ * les embeddings par :predict (clé dans x-goog-api-key). Variables :
+ * VERTEX_API_KEY, VERTEX_PROJECT, VERTEX_LOCATION (global par défaut),
+ * GEMINI_MODEL (gemini-3.5-flash-lite par défaut, le moins cher).
  */
 
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { bm25Search, prepareIndex } from '../src/demo/bm25.js'
+import { cleanCitations, numberSentences, splitSentences } from '../src/demo/citations.js'
 import { latexToText } from '../src/demo/latex.js'
+import { prepareVectors, semanticSearch } from '../src/demo/semantic.js'
+import { createLimiter } from './_limits.js'
 
 const require = createRequire(import.meta.url)
-const index = prepareIndex(require('../src/demo/data/index.json'))
+const index = prepareIndex(require('../src/demo/data/corpus.json'))
+const meta = require('../src/demo/data/embeddings.json')
+const vectors = prepareVectors(
+  readFileSync(new URL('../src/demo/data/embeddings.bin', import.meta.url)),
+  meta.dimensions,
+)
 
-const LIMIT_PER_HOUR = 20
+export const LIMIT_PER_HOUR = 20
+export const LIMIT_PER_DAY = 400
 const MAX_QUESTION = 500
-const hits = new Map()
+const RANKING = 10
+// Le passage annoté est dans les 5 premiers pour les 60 questions du banc d'essai.
+export const PASSAGES = 5
+const EMBED_TIMEOUT = 6_000
+const ANSWER_TIMEOUT = 18_000
+const NOT_IN_CORPUS = 'HORS_CORPUS'
+
+const hit = createLimiter({ perHour: LIMIT_PER_HOUR, perDay: LIMIT_PER_DAY })
 
 const SYSTEM = [
   "Tu es l'assistant de révision d'un étudiant de Master 1 d'informatique.",
-  'Réponds en français, uniquement à partir des extraits de cours fournis.',
-  'Après chaque affirmation, cite la fiche entre crochets, par exemple [cours_tri.txt].',
-  'Si les extraits ne permettent pas de répondre, dis-le en une phrase.',
-  'Réponse de 80 à 220 mots, en Markdown simple (listes, gras, pas de titres).',
+  'Réponds en français, à partir des extraits fournis et jamais de mémoire.',
+  'Chaque phrase des extraits commence par un repère, par exemple [2.5].',
+  'Termine chaque phrase de ta réponse par le ou les repères des phrases qui la prouvent, recopiés tels quels, par exemple [2.5] ou [2.5][3.1].',
+  "La question reprend rarement les mots des extraits : cherche d'abord, dans tous les extraits, la phrase qui y répond, même dite autrement. Tu peux appliquer au cas posé une règle ou une formule des extraits.",
+  'Réponds en premier à ce qui est demandé, puis explique, sans introduction : 40 à 160 mots, en Markdown simple (paragraphes, listes, gras ; pas de titres). Ne dis pas deux fois la même chose, et ne récapitule pas les repères à la fin.',
+  `Seulement si aucune phrase des extraits ne donne l'information demandée, écris ${NOT_IN_CORPUS} sur la première ligne, puis une seule phrase, sans repère, qui dit ce que les extraits abordent. Ne donne pas la réponse, même si tu la connais.`,
   'Jamais de LaTeX ni de dollars : écris les formules en texte, par exemple O(n log n) ou n².',
 ].join(' ')
 
@@ -42,76 +65,122 @@ export function reasoningOff(name) {
   return /lite/.test(name) ? 'none' : 'minimal'
 }
 
-export function vertexURL(env = process.env) {
+function vertexBase(env) {
   const location = env.VERTEX_LOCATION || 'global'
   const host = location === 'global' ? 'aiplatform.googleapis.com' : `${location}-aiplatform.googleapis.com`
-  return `https://${host}/v1/projects/${env.VERTEX_PROJECT}/locations/${location}/endpoints/openapi/chat/completions`
+  return `https://${host}/v1/projects/${env.VERTEX_PROJECT}/locations/${location}`
 }
 
-function limited(ip, now = Date.now()) {
-  const recent = (hits.get(ip) || []).filter(t => now - t < 3_600_000)
-  if (recent.length >= LIMIT_PER_HOUR) return true
-  recent.push(now)
-  hits.set(ip, recent)
-  return false
+export function chatURL(env = process.env) {
+  return `${vertexBase(env)}/endpoints/openapi/chat/completions`
 }
 
-export function buildContext(question, { subjects = [], k = 6 } = {}) {
-  const results = bm25Search(index, question, { k, subjects })
-  return results
-    .map(r => index.chunks[r.index])
-    .map(p => `[${p.filename}] (${p.matiere}, ${p.doc_type})\n${p.text}`)
+export function embeddingURL(env = process.env) {
+  return `${vertexBase(env)}/publishers/google/models/${meta.model}:predict`
+}
+
+async function post(url, body, timeout, env) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.VERTEX_API_KEY },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeout),
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response.json()
+}
+
+async function embed(question, env) {
+  const data = await post(embeddingURL(env), {
+    instances: [{ content: question, task_type: 'RETRIEVAL_QUERY' }],
+    parameters: { outputDimensionality: meta.dimensions },
+  }, EMBED_TIMEOUT, env)
+  return data.predictions[0].embeddings.values
+}
+
+export function buildContext(positions) {
+  return positions
+    .map((position, i) => {
+      const { title, matiere, text } = index.chunks[position]
+      return `Extrait ${i + 1}, article « ${title} » (${matiere})\n${numberSentences(text, i + 1)}`
+    })
     .join('\n\n---\n\n')
-    .slice(0, 12_000)
 }
+
+/** Sépare l'aveu « hors corpus » du texte, et ne garde que les repères valides. */
+export function readAnswer(content, positions) {
+  const absent = content.includes(NOT_IN_CORPUS)
+  const counts = positions.map(p => splitSentences(index.chunks[p].text).length)
+  const { text, cited } = cleanCitations(
+    latexToText(content.replace(NOT_IN_CORPUS, '')), counts,
+  )
+  return { answer: text, in_corpus: !absent, cited }
+}
+
+async function write(question, positions, env) {
+  const name = model(env)
+  const data = await post(chatURL(env), {
+    model: `google/${name}`,
+    reasoning_effort: reasoningOff(name),
+    temperature: 0,
+    max_tokens: 700,
+    messages: [
+      { role: 'system', content: SYSTEM },
+      { role: 'user', content: `${buildContext(positions)}\n\nQuestion : ${question}` },
+    ],
+  }, ANSWER_TIMEOUT, env)
+  const content = data.choices?.[0]?.message?.content?.trim()
+  if (!content) throw new Error('réponse vide')
+  return readAnswer(content, positions)
+}
+
+const rounded = results => results.map(r => ({ index: r.index, score: Number(r.score.toFixed(4)) }))
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST attendu' })
   const env = process.env
   if (!env.VERTEX_API_KEY || !env.VERTEX_PROJECT) {
-    return res.status(503).json({ error: 'Modèle non configuré' })
+    return res.status(503).json({ error: 'Modèle non configuré', reason: 'cle' })
   }
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu'
-  if (limited(ip)) {
-    return res.status(429).json({ error: `Limite de ${LIMIT_PER_HOUR} questions par heure atteinte` })
-  }
-
   const body = req.body && typeof req.body === 'object' ? req.body : {}
   const question = String(body.question || '').trim().slice(0, MAX_QUESTION)
   if (!question) return res.status(400).json({ error: 'Question vide' })
   const subjects = Array.isArray(body.subjects)
     ? body.subjects.filter(s => typeof s === 'string').slice(0, 10)
     : []
-  const k = Number.isInteger(body.nb_sources) ? Math.min(Math.max(body.nb_sources, 1), 10) : 6
 
-  const context = buildContext(question, { subjects, k })
-  const name = model(env)
-  if (!context) return res.status(200).json({ answer: null, model: name })
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu'
+  const reached = hit(ip)
+  if (reached) {
+    const error = reached === 'heure'
+      ? `Limite de ${LIMIT_PER_HOUR} questions par heure atteinte`
+      : 'Limite quotidienne de la démo atteinte'
+    return res.status(429).json({ error, reason: reached })
+  }
+
+  const bm25 = bm25Search(index, question, { k: RANKING, subjects })
+  let semantic = []
+  try {
+    const keep = i => !subjects.length || subjects.includes(index.chunks[i].matiere)
+    semantic = semanticSearch(vectors, await embed(question, env), { k: RANKING, keep })
+  } catch (error) {
+    console.error('embedding :', error.message)
+  }
+  const best = semantic.length ? semantic : bm25
+  const passages = best.slice(0, PASSAGES).map(r => r.index)
+  const found = {
+    model: model(env),
+    search: semantic.length ? 'semantic' : 'bm25',
+    passages,
+    semantic: rounded(semantic),
+    bm25: rounded(bm25),
+  }
+  if (!passages.length) return res.status(200).json({ answer: null, in_corpus: false, ...found })
 
   try {
-    const response = await fetch(vertexURL(env), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.VERTEX_API_KEY },
-      body: JSON.stringify({
-        model: `google/${name}`,
-        reasoning_effort: reasoningOff(name),
-        temperature: 0.2,
-        max_tokens: 700,
-        messages: [
-          { role: 'system', content: SYSTEM },
-          { role: 'user', content: `Extraits de cours :\n\n${context}\n\nQuestion : ${question}` },
-        ],
-      }),
-      signal: AbortSignal.timeout(20_000),
-    })
-    if (!response.ok) {
-      return res.status(502).json({ error: `Modèle indisponible (HTTP ${response.status})` })
-    }
-    const data = await response.json()
-    const answer = data.choices?.[0]?.message?.content?.trim()
-    if (!answer) return res.status(502).json({ error: 'Réponse vide du modèle' })
-    return res.status(200).json({ answer: latexToText(answer), model: name })
-  } catch {
-    return res.status(504).json({ error: "Le modèle n'a pas répondu à temps" })
+    return res.status(200).json({ ...(await write(question, passages, env)), ...found })
+  } catch (error) {
+    console.error('rédaction :', error.message)
+    return res.status(200).json({ answer: null, in_corpus: null, reason: 'modele', ...found })
   }
 }

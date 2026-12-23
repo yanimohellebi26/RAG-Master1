@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-Export de la demo statique hors ligne (frontend seul, sans backend ni cle d'API).
+Donnees de la demo en ligne (frontend/ sans l'API Flask), sans cle ni reseau.
 
-Charge le corpus d'exemple (examples/corpus) avec le chargeur de l'indexeur,
-le decoupe en passages, construit l'index BM25 de core.retrieval et ecrit dans
-frontend/src/demo/data/ :
+Ecrit dans frontend/src/demo/data/ :
 
-- index.json        : passages, statistiques BM25 (idf, frequences, longueurs)
-                      et classements de reference pour verifier le portage JS ;
-- config.json       : equivalent de GET /api/config pour la demo ;
-- eval_latest.json  : equivalent de GET /api/eval/latest ;
-- eval_history.json : equivalent de GET /api/eval/history.
+- corpus.json    : les 339 passages du corpus public (evaluation/corpus), leurs
+                   articles, et des classements BM25 de reference calcules par
+                   core.retrieval.BM25Index pour verifier le portage JS ;
+- config.json    : equivalent de GET /api/config pour la demo ;
+- benchmark.json : resultats du banc d'essai public (evaluation/results), que
+                   la page Evaluation affiche tels quels.
 
-Le navigateur ne fait que tokeniser la question et calculer le score BM25
-(frontend/src/demo/bm25.js). Aucun modele de langage n'est appele.
+Les vecteurs de la recherche semantique (embeddings.bin) demandent une cle :
+``python -m evaluation.demo_search vectors``.
 
 Usage :
     python -m scripts.export_demo            # ecrit les fichiers
@@ -25,147 +24,197 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import unicodedata
-from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from langchain_core.documents import Document  # noqa: E402
-from langchain_text_splitters import RecursiveCharacterTextSplitter  # noqa: E402
 
-import core.indexer as indexer  # noqa: E402
 from core.config import PROJECT_ROOT  # noqa: E402
-from core.constants import (  # noqa: E402
-    META_DOC_TYPE,
-    META_FILENAME,
-    META_MATIERE,
-    STOP_WORDS_FR,
-    TOOL_LABELS,
-)
-from core.retrieval import BM25Index  # noqa: E402
-from evaluation.evaluator import list_eval_history, load_results  # noqa: E402
-
-EXAMPLE_CORPUS = PROJECT_ROOT / "examples" / "corpus"
-OUTPUT_DIR = PROJECT_ROOT / "frontend" / "src" / "demo" / "data"
-
-# Le corpus d'exemple tient en trois fiches courtes : des passages de 600
-# caracteres (comme les tests hors ligne) plutot que les 3000 de config.yaml,
-# prevus pour des supports de cours complets.
-DEMO_CHUNK_SIZE = 600
-DEMO_CHUNK_OVERLAP = 100
+from core.constants import META_FILEPATH, META_MATIERE, STOP_WORDS_FR, TOOL_LABELS  # noqa: E402
+from evaluation import benchmark as bench  # noqa: E402
+from evaluation.dataset import CORPUS_DIR, load_chunks, load_questions  # noqa: E402
+from evaluation.demo_search import DATA_DIR, bm25_index, fold_accents  # noqa: E402
 
 # Questions dont le classement BM25 calcule ici sert de reference au test du
 # portage JavaScript (frontend/tests/bm25.test.js).
 REFERENCE_QUERIES = [
     "Quelle est la complexité du tri fusion ?",
-    "Pourquoi le tri rapide n'est-il pas stable ?",
+    "complexite du tri rapide dans le pire des cas",
     "Expliquer l'unification en Prolog",
-    "Que fait la coupure (cut) en Prolog ?",
-    "Différence entre apprentissage supervisé et non supervisé",
-    "Comment limiter le surapprentissage ?",
-    "precision rappel score F1",
-    "question sans rapport avec le corpus : recette de cuisine",
+    "Mes classes sont très déséquilibrées : comment découper mes données ?",
+    "xyzzy plugh",
+]
+REFERENCE_DEPTH = 20
+
+# Questions proposees a l'ouverture de la demo, une par cas a montrer. Les rangs
+# cites en note viennent de l'index BM25 (tests/test_demo_export.py).
+DEMO_SUGGESTIONS = [
+    {
+        "question": "Pourquoi Google ignore-t-il certains sites remplis par des scripts ?",
+        "note": "Chercher les mots de la question ne suffit pas : le bon passage n'est pas "
+                "dans les dix premiers.",
+    },
+    {
+        "question": "Comment valider un modèle quand une classe est rare ?",
+        "note": "8e résultat par les mots, 1er par le sens.",
+    },
+    {
+        "question": "Pourquoi le tri fusion est-il en n log n ?",
+        "note": "La question reprend les mots du cours : les deux recherches s'accordent.",
+    },
+    {
+        "question": "Quel port Neo4j ouvre-t-il par défaut pour Bolt ?",
+        "note": "Absent du cours. L'assistant doit le dire, pas l'inventer.",
+    },
 ]
 
-# Questions proposees sur l'ecran d'accueil de la demo.
-DEMO_SUGGESTIONS = REFERENCE_QUERIES[:6]
 
+def build_corpus(chunks: list[Document]) -> dict:
+    sources = json.loads((CORPUS_DIR / "SOURCES.json").read_text(encoding="utf-8"))
+    articles = {a["file"]: a for a in sources["articles"]}
+    files = sorted({c.metadata[META_FILEPATH] for c in chunks})
+    position = {file: i for i, file in enumerate(files)}
+    subjects = {c.metadata[META_FILEPATH]: c.metadata[META_MATIERE] for c in chunks}
 
-def fold_accents(text: str) -> str:
-    """Retire les diacritiques (e accent aigu -> e) ; meme regle que bm25.js.
-
-    Le corpus d'exemple est ecrit sans accents : sans ce pliage, une question
-    tapee avec accents (complexite accentue) ne retrouverait pas le mot.
-    """
-    decomposed = unicodedata.normalize("NFD", text)
-    return "".join(c for c in decomposed if not unicodedata.combining(c))
-
-
-def load_chunks() -> list[Document]:
-    """Charge et decoupe le corpus d'exemple, dans un ordre deterministe."""
-    previous = indexer.COURSES_DIR
-    indexer.COURSES_DIR = EXAMPLE_CORPUS
-    try:
-        docs, _, _ = indexer.load_all_documents()
-    finally:
-        indexer.COURSES_DIR = previous
-
-    docs.sort(key=lambda d: d.metadata.get(META_FILENAME, ""))
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=DEMO_CHUNK_SIZE,
-        chunk_overlap=DEMO_CHUNK_OVERLAP,
-    )
-    return splitter.split_documents(docs)
-
-
-def build_index(chunks: list[Document]) -> dict:
-    """Index BM25 (core.retrieval.BM25Index) serialise pour le navigateur."""
-    folded = [
-        Document(page_content=fold_accents(c.page_content), metadata=c.metadata)
-        for c in chunks
-    ]
-    bm25 = BM25Index(folded)
-    position = {id(doc): i for i, doc in enumerate(folded)}
-
-    checks = []
-    for query in REFERENCE_QUERIES:
-        ranked = bm25.query(fold_accents(query), k=len(folded))
-        checks.append({
-            "query": query,
-            "ranking": [[position[id(doc)], score] for doc, score in ranked],
-        })
-
+    bm25 = bm25_index(chunks)
+    order = {id(doc): i for i, doc in enumerate(bm25.documents)}
     return {
         "description": (
-            "Index BM25 du corpus d'exemple, genere par scripts/export_demo.py "
-            "avec core.retrieval.BM25Index (texte sans accents)."
+            "Passages d'articles de Wikipedia en francais (CC BY-SA 4.0), "
+            "generes par scripts/export_demo.py depuis evaluation/corpus."
         ),
-        "chunk_size": DEMO_CHUNK_SIZE,
-        "chunk_overlap": DEMO_CHUNK_OVERLAP,
         "k1": bm25.k1,
         "b": bm25.b,
-        "avgdl": bm25._avgdl,
         "stop_words": sorted(STOP_WORDS_FR),
-        "idf": dict(sorted(bm25._idf.items())),
-        "chunks": [
+        "articles": [
             {
-                "text": chunk.page_content,
-                META_MATIERE: chunk.metadata.get(META_MATIERE, ""),
-                META_DOC_TYPE: chunk.metadata.get(META_DOC_TYPE, ""),
-                META_FILENAME: chunk.metadata.get(META_FILENAME, ""),
-                "length": len(tokens),
-                "tf": dict(freq),
+                "file": file,
+                "title": articles[file]["title"],
+                "url": articles[file]["url"],
+                "matiere": subjects[file],
             }
-            for chunk, tokens, freq in zip(chunks, bm25._doc_tokens, bm25._doc_freqs)
+            for file in files
         ],
-        "checks": checks,
+        "chunks": [
+            {"article": position[c.metadata[META_FILEPATH]], "text": c.page_content}
+            for c in chunks
+        ],
+        "checks": [
+            {
+                "query": query,
+                "ranking": [
+                    [order[id(doc)], score]
+                    for doc, score in bm25.query(fold_accents(query), k=REFERENCE_DEPTH)
+                ],
+            }
+            for query in REFERENCE_QUERIES
+        ],
+    }
+
+
+def _summary(values: dict[str, float], scale: float = 100, digits: int = 1) -> dict | None:
+    """Moyenne et intervalle a 95 %, arrondis comme dans TABLEAUX.md."""
+    if not values:
+        return None
+    low, high = bench.bootstrap_ci(list(values.values()))
+    mean = sum(values.values()) / len(values)
+    mean, low, high = (float(f"{scale * x:.{digits}f}") for x in (mean, low, high))
+    return {"mean": mean, "low": low, "high": high, "n": len(values)}
+
+
+def build_benchmark() -> dict:
+    retrieval = bench.read_json(bench.RETRIEVAL_FILE)
+    judgements = bench.read_json(bench.JUDGEMENTS_FILE)
+    sources = json.loads((CORPUS_DIR / "SOURCES.json").read_text(encoding="utf-8"))
+    articles = {a["file"]: a for a in sources["articles"]}
+    questions = load_questions()
+
+    searches = []
+    for variant in bench.SEARCHES:
+        scores = bench.retrieval_scores(retrieval, variant)
+        searches.append({
+            "id": variant,
+            "label": bench.LABELS[variant],
+            **{f"recall_{k}": _summary(scores[f"R@{k}"]) for k in bench.RECALL_AT},
+            "mrr": _summary(scores["MRR"], scale=1, digits=3),
+        })
+
+    grades = {
+        (variant, metric): bench.judge_scores(judgements, variant, metric)
+        for variant in bench.VARIANTS
+        for metric in (bench.COMPLETENESS, bench.FAITHFULNESS, bench.FLAG)
+    }
+    details = []
+    for q in questions:
+        item = retrieval["items"][q["id"]]
+        detail = {
+            "id": q["id"],
+            "matiere": q["subject"],
+            "question": q["question"],
+            "answerable": q["answerable"],
+        }
+        if q["answerable"]:
+            source = articles[q["source"]["file"]]
+            ranks = {}
+            for variant in (bench.BM25, bench.SEMANTIC, bench.HYBRID):
+                rank = bench.reciprocal_rank(item["retrieved"][variant], item["relevant"])
+                ranks[variant] = round(1 / rank) if rank else None
+            detail |= {
+                "expected": q["expected_answer"],
+                "passage": q["source"]["passage"],
+                "title": source["title"],
+                "url": source["url"],
+                "ranks": ranks,
+            }
+        metric = bench.COMPLETENESS if q["answerable"] else bench.FLAG
+        detail["grades"] = {
+            variant: grades[variant, metric].get(q["id"])
+            for variant in bench.VARIANTS
+            if q["answerable"] or variant != bench.NO_RETRIEVAL
+        }
+        details.append(detail)
+
+    return {
+        "embedding_model": retrieval["config"]["embedding_model"],
+        "chat_model": judgements["config"]["chat_model"].removeprefix("google/"),
+        "judge_model": judgements["config"]["judge_model"].removeprefix("google/"),
+        "top_k": bench.TOP_K,
+        "answerable": sum(q["answerable"] for q in questions),
+        "unanswerable": sum(not q["answerable"] for q in questions),
+        "searches": searches,
+        "answers": [
+            {
+                "id": variant,
+                "label": bench.LABELS[variant],
+                "completeness": _summary(grades[variant, bench.COMPLETENESS]),
+                "faithfulness": _summary(grades[variant, bench.FAITHFULNESS]),
+                "flag": _summary(grades[variant, bench.FLAG]),
+            }
+            for variant in bench.VARIANTS
+        ],
+        "questions": details,
     }
 
 
 def build_files() -> dict[str, object]:
     chunks = load_chunks()
-    subjects = sorted({c.metadata.get(META_MATIERE, "") for c in chunks})
-
-    latest = load_results()
     config = {
-        "subjects": subjects,
+        "subjects": sorted({c.metadata[META_MATIERE] for c in chunks}),
         "copilot_available": False,
         "copilot_ready": False,
         "copilot_models": [],
         "tool_labels": TOOL_LABELS,
         "demo": {
-            "mode": "offline",
-            "files": sorted({c.metadata.get(META_FILENAME, "") for c in chunks}),
+            "num_articles": len({c.metadata[META_FILEPATH] for c in chunks}),
             "num_chunks": len(chunks),
             "suggestions": DEMO_SUGGESTIONS,
         },
     }
     return {
-        "index.json": build_index(chunks),
+        "corpus.json": build_corpus(chunks),
         "config.json": config,
-        "eval_latest.json": asdict(latest) if latest is not None else None,
-        "eval_history.json": list_eval_history(),
+        "benchmark.json": build_benchmark(),
     }
 
 
@@ -174,7 +223,7 @@ def serialize(data: object) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export de la demo hors ligne")
+    parser = argparse.ArgumentParser(description="Donnees de la demo en ligne")
     parser.add_argument(
         "--check",
         action="store_true",
@@ -185,13 +234,13 @@ def main() -> int:
     files = build_files()
     stale = []
     for name, data in files.items():
-        path = OUTPUT_DIR / name
+        path = DATA_DIR / name
         content = serialize(data)
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 stale.append(name)
             continue
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
         print(f"  {path.relative_to(PROJECT_ROOT)} ({len(content.encode())} octets)")
 

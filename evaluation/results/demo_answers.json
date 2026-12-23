@@ -1,0 +1,1260 @@
+{
+ "config": {
+  "chat_model": "google/gemini-3.5-flash-lite"
+ },
+ "items": {
+  "algo-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/tri_rapide.txt#4",
+    "Algo/tri_rapide.txt#3",
+    "Algo/tri_fusion.txt#2",
+    "Algo/tri_rapide.txt#2",
+    "Algo/tri_rapide.txt#0"
+   ],
+   "cited": [
+    "1.4",
+    "1.1",
+    "1.3"
+   ],
+   "answer": "La perte de vitesse due au cache devient significative avec des tableaux de plus de 4 millions d'éléments de 64 bits [1.4]. \n\nCette optimisation suggérée par Robert Sedgewick consiste à différer le tri des petites sous-listes pour exécuter un tri par insertion à la fin sur le tableau entier [1.1]. Bien que cela réduise le nombre d'instructions exécutées, cela diminue également le taux de succès des caches en raison d'une plus large dispersion des accès à la mémoire [1.3]."
+  },
+  "algo-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/table_de_hachage.txt#1",
+    "Algo/table_de_hachage.txt#2",
+    "Algo/table_de_hachage.txt#4",
+    "Algo/table_de_hachage.txt#3",
+    "SystDistri/table_de_hachage_distribuee.txt#0"
+   ],
+   "cited": [
+    "1.20",
+    "1.21"
+   ],
+   "answer": "Au démarrage du programme, on peut choisir aléatoirement une fonction de hachage afin d'empêcher un attaquant de pénaliser la recherche [1.20]. \n\nEn procédant ainsi, l'adversaire n'a aucun moyen de savoir quel type de données générera des collisions, ce qui protège efficacement le serveur contre ce genre de tentative de ralentissement ou de déni de service [1.20] [1.21]."
+  },
+  "algo-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/algorithme_de_dijkstra.txt#4",
+    "Algo/algorithme_de_dijkstra.txt#2",
+    "Algo/algorithme_de_dijkstra.txt#1",
+    "Algo/algorithme_de_dijkstra.txt#3",
+    "Algo/algorithme_de_dijkstra.txt#0"
+   ],
+   "cited": [
+    "1.12",
+    "1.11"
+   ],
+   "answer": "L'algorithme de Bellman-Ford permet de résoudre le problème des plus courts chemins depuis une source avec des poids négatifs, mais sans cycle négatif [1.12]. \n\n* L'algorithme de Dijkstra ne s'applique pas aux graphes contenant des poids négatifs [1.11].\n* L'algorithme de Bellman-Ford prend en charge ce cas de figure à condition de ne pas inclure de cycle négatif [1.12]."
+  },
+  "algo-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/algorithme_glouton.txt#0",
+    "Algo/algorithme_glouton.txt#1",
+    "Algo/programmation_dynamique.txt#1",
+    "Algo/programmation_dynamique.txt#2",
+    "Algo/programmation_dynamique.txt#0"
+   ],
+   "cited": [
+    "1.11",
+    "1.1",
+    "1.2",
+    "1.8",
+    "1.10",
+    "1.3"
+   ],
+   "answer": "La stratégie gloutonne donne 4+1+1, tandis que la solution optimale est 3+3 [1.11].\n\nL'algorithme glouton consiste à réaliser étape par étape un choix optimum local pour obtenir un résultat optimum global [1.1]. Pour rendre une somme avec le moins de pièces possible, il répète le choix de la pièce de plus grande valeur qui ne dépasse pas la somme restante [1.2]. Néanmoins, suivant le système de pièces employé, cet algorithme n'est pas toujours optimal [1.8]. Avec le système de pièces (1, 3, 4), il fournit la décomposition 4+1+1 pour obtenir 6, alors que la somme 3+3 constitue l'option optimale [1.10] [1.11]. Lorsque l'algorithme ne parvient pas systématiquement à la solution optimale, il est qualifié d'heuristique gloutonne [1.3]."
+  },
+  "algo-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/programmation_dynamique.txt#3",
+    "Algo/programmation_dynamique.txt#0",
+    "Algo/programmation_dynamique.txt#2",
+    "Algo/programmation_dynamique.txt#1",
+    "Logique/programmation_logique.txt#1"
+   ],
+   "cited": [
+    "1.7",
+    "1.4"
+   ],
+   "answer": "Le récit de Bellman est contesté car son premier article employant ce terme a été publié avant l'arrivée de Wilson au poste de secrétaire de la défense [1.7]. L'explication de Bellman indique que le mot programmation faisait référence à la recherche d'un programme optimal dans le domaine militaire, tel qu'un emploi du temps ou de la logistique [1.4]. Cependant, cette version est mise en doute par des auteurs comme Russell et Norvig, puisque la chronologie des publications ne correspond pas à la chronologie politique évoquée [1.7]."
+  },
+  "algo-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Algo/tri_fusion.txt#2",
+    "Algo/tri_fusion.txt#0",
+    "Algo/tri_fusion.txt#3",
+    "Algo/tri_fusion.txt#1",
+    "Algo/tri_rapide.txt#4"
+   ],
+   "cited": [
+    "1.30",
+    "1.26",
+    "1.28",
+    "1.29"
+   ],
+   "answer": "Cette stratégie de fusion est plus rapide qu'un tri par tas mais plus lente qu'un tri rapide [1.30].\n\n* Pour trier un tableau, on peut effectuer le traitement à moitié sur place en effectuant une copie de la première liste en mémoire temporaire lors de la fusion, tandis que la seconde liste est conservée sur place [1.26] [1.28].\n* Grâce à cette méthode, aucun décalage de données n'est requis, et il suffit de copier alternativement les éléments depuis la mémoire temporaire ou depuis la seconde liste [1.29]."
+  },
+  "algo-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "Algo/tas_binaire.txt#2",
+    "Algo/algorithme_de_dijkstra.txt#3",
+    "Algo/tas_binaire.txt#0",
+    "Algo/tas_binaire.txt#1",
+    "Algo/algorithme_de_kruskal.txt#1"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le tas binaire, l'algorithme de Dijkstra et l'algorithme de Kruskal avec leurs complexités respectives."
+  },
+  "algo-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "Algo/tas_binaire.txt#0",
+    "Algo/tas_binaire.txt#1",
+    "Algo/tas_binaire.txt#2",
+    "Algo/tri_rapide.txt#0",
+    "Algo/algorithme_de_kruskal.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les structures de données telles que le tas binaire et ses opérations, ainsi que les algorithmes de tri rapide et de Kruskal."
+  },
+  "analyseexplo-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/k_moyennes.txt#1",
+    "AnalyseExplo/k_moyennes.txt#0",
+    "AnalyseExplo/k_moyennes.txt#3",
+    "AnalyseExplo/k_moyennes.txt#2",
+    "Algo/algorithme_glouton.txt#1"
+   ],
+   "cited": [
+    "1.25",
+    "1.24"
+   ],
+   "answer": "Dans le cas euclidien, il existe un algorithme d'approximation polynomial, de ratio 9, par recherche locale [1.25]. \n\nLe problème des k-moyennes est NP-difficile dans le cas général [1.24]. Pour résoudre ce problème, il est possible d'utiliser une recherche locale dans le cas euclidien qui garantit un ratio d'approximation de 9 en temps polynomial [1.25]."
+  },
+  "analyseexplo-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/boite_a_moustaches.txt#1",
+    "AnalyseExplo/boite_a_moustaches.txt#0",
+    "AnalyseExplo/donnee_aberrante.txt#2",
+    "AnalyseExplo/donnee_aberrante.txt#1",
+    "AnalyseExplo/donnee_aberrante.txt#5"
+   ],
+   "cited": [
+    "2.22",
+    "2.23",
+    "2.24"
+   ],
+   "answer": "Le trait du haut (la moustache supérieure) ne va pas jusqu'à la limite de 1,5 fois l'intervalle interquartile parce que les moustaches n'atteignent toujours qu'une valeur des données qui se trouvent dans cette limite [2.22] [2.23]. Ainsi, la moustache s'arrête à la valeur maximale présente dans les données, car il n'y a pas de valeur plus grande [2.24]."
+  },
+  "analyseexplo-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/donnee_aberrante.txt#4",
+    "AnalyseExplo/donnee_aberrante.txt#5",
+    "AnalyseExplo/donnee_aberrante.txt#3",
+    "AnalyseExplo/donnee_aberrante.txt#0",
+    "AnalyseExplo/donnee_aberrante.txt#1"
+   ],
+   "cited": [
+    "1.19",
+    "1.20"
+   ],
+   "answer": "Le traitement qui remplace les données aberrantes par les valeurs non suspectes les plus proches s'appelle le Winsorising [1.19] [1.20]. \n\n* La césure et le Winsorising constituent les deux approches les plus fréquemment utilisées pour exclure les valeurs aberrantes [1.19].\n* Contrairement à la césure qui supprime purement et simplement ces observations, le Winsorising se contente de substituer les valeurs extrêmes par les mesures crédibles les plus proches de la série [1.20]."
+  },
+  "analyseexplo-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/analyse_en_composantes_principales.txt#6",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#7",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#1",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#0"
+   ],
+   "cited": [
+    "1.18",
+    "1.8",
+    "1.17"
+   ],
+   "answer": "Un cœur sain peut être entièrement représenté avec 2 images, ce qui correspond à 2 axes de l'ACP contenant toute l'information utile [1.18]. En revanche, pour certaines pathologies, l'information utile s'étale sur 3 images [1.18].\n\nEn imagerie médicale, l'analyse des séries dynamiques d'images est réalisée grâce à l'ACP, souvent appelée Transformée de Karhunen-Loève [1.8]. L'examen de l'importance des valeurs propres de l'ACP permet d'approcher le nombre de fonctionnements physiologiques différents [1.17]. Ainsi, les observations montrent qu'un cœur sain ne requiert que deux axes pour contenir l'ensemble de l'information utile, tandis que certaines maladies nécessitent trois axes [1.18]."
+  },
+  "analyseexplo-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/correlation_statistiques.txt#0",
+    "AnalyseExplo/correlation_statistiques.txt#3",
+    "AnalyseExplo/correlation_statistiques.txt#4",
+    "AnalyseExplo/correlation_statistiques.txt#2",
+    "AnalyseExplo/correlation_statistiques.txt#1"
+   ],
+   "cited": [
+    "1.18",
+    "1.19"
+   ],
+   "answer": "Maurice Fréchet s'est vivement opposé à l'usage du coefficient de corrélation en mettant en avant les difficultés d'interprétation de ce paramètre [1.18] [1.19]. Ce paramètre a en effet suscité de vives controverses [1.18]."
+  },
+  "analyseexplo-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2",
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#3",
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#1",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#4"
+   ],
+   "cited": [
+    "1.2",
+    "1.3"
+   ],
+   "answer": "* Les tableaux de données ne doivent pas comporter de cases vides [1.2].\n* Seules des valeurs positives sont permises dans les tableaux [1.2].\n\nPour réaliser une Analyse Factorielle des Correspondances (AFC), il est impératif de respecter certaines contraintes structurelles sur les données d'entrée [1.2]. D'une part, aucune cellule ne doit être vide [1.2]. D'autre part, le tableau ne peut contenir que des valeurs strictement positives [1.2]. Ces exigences garantissent la validité de l'application de la métrique du chi-deux propre à cette méthode [1.3]."
+  },
+  "analyseexplo-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "AnalyseExplo/correlation_statistiques.txt#2",
+    "AnalyseExplo/k_moyennes.txt#1",
+    "AnalyseExplo/correlation_statistiques.txt#3",
+    "AnalyseExplo/k_moyennes.txt#0",
+    "AnalyseExplo/k_moyennes.txt#2"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le coefficient de corrélation linéaire entre séries de séries statistiques et l'algorithme de partitionnement des k-moyennes."
+  },
+  "analyseexplo-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "AnalyseExplo/boite_a_moustaches.txt#0",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#5",
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#0",
+    "AnalyseExplo/analyse_en_composantes_principales.txt#4",
+    "AnalyseExplo/analyse_factorielle_des_correspondances.txt#2"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les méthodes d'analyse exploratoire de données telles que l'analyse en composantes principales, l'analyse factorielle des correspondances et la boîte à moustaches."
+  },
+  "cloud-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/transmission_control_protocol.txt#3",
+    "Cloud/transmission_control_protocol.txt#2",
+    "Cloud/transmission_control_protocol.txt#4",
+    "Cloud/transmission_control_protocol.txt#5",
+    "Cloud/transmission_control_protocol.txt#1"
+   ],
+   "cited": [
+    "1.1",
+    "1.7",
+    "1.3"
+   ],
+   "answer": "L'émetteur attend 180 ms avant de renvoyer un segment resté sans accusé de réception [1.1] [1.7].\n\nLe délai à utiliser est calculé en ajoutant une marge de sécurité, basée sur la variance pondérée, au RTT moyen [1.1] [1.3]. La formule appliquée est le délai égal au RTT moyen plus quatre fois la variance du RTT [1.7]. Avec un RTT moyen de 100 ms et une variance de 20 ms, le calcul donne 100 plus 4 multiplié par 20, soit 180 ms [1.7]."
+  },
+  "cloud-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/user_datagram_protocol.txt#1",
+    "Cloud/user_datagram_protocol.txt#0",
+    "Cloud/modele_osi.txt#6",
+    "Cloud/domain_name_system.txt#11",
+    "Cloud/user_datagram_protocol.txt#2"
+   ],
+   "cited": [
+    "2.9",
+    "2.8",
+    "1.16"
+   ],
+   "answer": "Le champ somme de contrôle contient la valeur zéro lorsque celle-ci n'a pas été calculée par l'hôte émetteur [2.9]. Cette omission est permise lors de l'utilisation du protocole IPv4 [2.8].\n\nEn effet, l'utilisation de la somme de contrôle est facultative avec IPv4, alors qu'elle devient obligatoire dans le cas d'IPv6 [2.8]. Si l'émetteur choisit de ne pas procéder à ce calcul d'intégrité pour un datagramme émis, la valeur assignée au champ correspondant est fixée à zéro [2.9]."
+  },
+  "cloud-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/domain_name_system.txt#12",
+    "Cloud/domain_name_system.txt#9",
+    "Cloud/domain_name_system.txt#2",
+    "Cloud/domain_name_system.txt#4",
+    "Cloud/domain_name_system.txt#3"
+   ],
+   "cited": [
+    "2.22",
+    "3.6",
+    "3.7",
+    "2.21"
+   ],
+   "answer": "Pour que les visiteurs arrivent au plus vite sur la nouvelle machine lors d'un changement d'adresse IP, il est possible de minimiser le temps nécessaire en diminuant le TTL associé aux noms de domaines qui vont être modifiés préalablement à l'opération de changement [2.22].\n\n* En effet, les serveurs récursifs conservent les informations en cache pendant une période nommée TTL [3.6] [3.7].\n* Il faut attendre l'expiration de ce TTL pour que les informations cachées disparaissent et que la mise à jour devienne pleinement effective [2.21]."
+  },
+  "cloud-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/virtualisation.txt#4",
+    "Cloud/virtualisation.txt#3",
+    "Cloud/virtualisation.txt#0",
+    "Cloud/virtualisation.txt#1",
+    "Cloud/virtualisation.txt#2"
+   ],
+   "cited": [
+    "1.8"
+   ],
+   "answer": "On appelle cette technique la para-virtualisation [1.8]. \n\nCela se produit lorsque les OS invités fonctionnent en ayant conscience d'être virtualisés et sont optimisés pour ce fait [1.8]. Cette méthode s'avère indispensable sur Microsoft Hyper-V et permet d'augmenter les performances sur VMware ESX [1.8]."
+  },
+  "cloud-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/cloud_computing.txt#10",
+    "Cloud/infrastructure_as_a_service.txt#0",
+    "Cloud/cloud_computing.txt#5",
+    "CWA/cross_site_scripting.txt#3",
+    "SystDistri/hadoop.txt#3"
+   ],
+   "cited": [
+    "1.5",
+    "1.4"
+   ],
+   "answer": "Un cheval de Troie s'est servi illégalement en 2009 d'un service du cloud public d'Amazon pour infecter des ordinateurs [1.5].\n\nCette attaque illustre comment les services de cloud computing peuvent être utilisés pour lancer des attaques, de la même manière que des logiciels installés localement [1.4]."
+  },
+  "cloud-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Cloud/modele_osi.txt#0",
+    "Cloud/modele_osi.txt#6",
+    "Cloud/modele_osi.txt#2",
+    "Cloud/modele_osi.txt#7",
+    "Cloud/modele_osi.txt#1"
+   ],
+   "cited": [
+    "1.6",
+    "1.5",
+    "1.8"
+   ],
+   "answer": "Selon Vinton Cerf, la première version de l'architecture OSI a été conçue par Hubert Zimmermann avec le renfort de Charles Bachman [1.6]. \n\nHubert Zimmermann a été recruté en 1971 à l'INRIA pour développer le Datagramme et a occupé le rôle de responsable et secrétaire du groupe de travail \"Architecture informatique\" au sein de l'ISO [1.5] [1.6]. Charles Bachman est quant à lui un spécialiste des bases de données qui a présenté ce modèle de communication en 7 couches dans le document ISO/TC97/SC16/N34 [1.6] [1.8]."
+  },
+  "cloud-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "Cloud/transmission_control_protocol.txt#3",
+    "Cloud/transmission_control_protocol.txt#4",
+    "Cloud/transmission_control_protocol.txt#0",
+    "Cloud/transmission_control_protocol.txt#6",
+    "Cloud/transmission_control_protocol.txt#5"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le protocole de transport TCP, ses mécanismes de contrôle de flux et de congestion, ainsi que ses algorithmes associés comme le démarrage lent ou la retransmission rapide."
+  },
+  "cloud-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "GenieLog/patron_de_conception.txt#5",
+    "SystDistri/mapreduce.txt#11",
+    "Cloud/cloud_computing.txt#2",
+    "SystDistri/theoreme_cap.txt#0",
+    "SystDistri/hadoop.txt#1"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les patrons de conception logiciels, le système MapReduce, le cloud computing, le théorème CAP et l'architecture Hadoop."
+  },
+  "cwa-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/ajax_informatique.txt#3",
+    "CWA/cross_site_scripting.txt#1",
+    "CWA/cross_site_scripting.txt#2",
+    "CWA/cross_site_scripting.txt#0",
+    "CWA/ajax_informatique.txt#0"
+   ],
+   "cited": [
+    "1.9",
+    "1.10"
+   ],
+   "answer": "Les moteurs de recherche utilisent des robots d'indexation qui exploitent les mécanismes intégrés du World Wide Web et n'exécutent pas l'ensemble des programmes en JavaScript [1.9]. Par conséquent, le contenu des pages créées par un tel programme n'est pas ajouté à l'index du moteur de recherche [1.10]."
+  },
+  "cwa-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/cross_site_request_forgery.txt#0",
+    "CWA/cross_site_request_forgery.txt#1",
+    "CWA/cross_site_scripting.txt#0",
+    "CWA/representational_state_transfer.txt#3",
+    "CWA/cross_site_scripting.txt#3"
+   ],
+   "cited": [
+    "2.8"
+   ],
+   "answer": "Un site n'est pas totalement à l'abri du CSRF s'il refuse les requêtes GET au profit des requêtes POST [2.8]. \n\n* L'utilisation exclusive de requêtes HTTP POST élimine les attaques basées sur des images, mais laisse passer celles fondées sur JavaScript [2.8].\n* Ces scripts en langage JavaScript sont en effet capables de lancer très simplement des requêtes HTTP POST [2.8]."
+  },
+  "cwa-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/cross_site_scripting.txt#3",
+    "CWA/cross_site_scripting.txt#0",
+    "CWA/cross_site_scripting.txt#1",
+    "CWA/cross_site_scripting.txt#2",
+    "CWA/cross_site_request_forgery.txt#0"
+   ],
+   "cited": [
+    "1.15",
+    "2.1",
+    "2.11"
+   ],
+   "answer": "Elle a servi à remplacer certains contenus par des images [1.15].\n\nCette attaque s'est déroulée le 23 août 2015 entre deux heures du matin et midi [1.15]. Le cross-site scripting désigne une vulnérabilité permettant d'injecter du contenu arbitraire dans une page Web afin de provoquer des actions non désirées sur les navigateurs des utilisateurs [2.1] [2.11]."
+  },
+  "cwa-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/modele_vue_controleur.txt#2",
+    "CWA/modele_vue_controleur.txt#1",
+    "CWA/modele_vue_controleur.txt#0",
+    "CWA/modele_vue_controleur.txt#3",
+    "CWA/ajax_informatique.txt#2"
+   ],
+   "cited": [
+    "1.10",
+    "1.9"
+   ],
+   "answer": "Non, tu ne devras pas réécrire les écrans [1.10].\n\n* La modification des traitements ne change en rien la vue [1.9].\n* Il est possible de passer d'une base de données SQL à XML en changeant simplement les traitements d'interaction avec la base, sans que les vues ne soient affectées [1.10]."
+  },
+  "cwa-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/representational_state_transfer.txt#1",
+    "CWA/representational_state_transfer.txt#2",
+    "CWA/representational_state_transfer.txt#3",
+    "CWA/representational_state_transfer.txt#0",
+    "SGD/transaction_informatique.txt#4"
+   ],
+   "cited": [
+    "1.18",
+    "1.12"
+   ],
+   "answer": "L'exception usuelle au mode sans état d'un serveur REST est la gestion de l'authentification du client [1.18].\n\n* Cette tolérance évite au client de devoir renvoyer ses informations d'authentification à chacune de ses requêtes [1.18].\n* Le système REST s'affranchit ainsi d'une conservation de l'état de la session de communication sur le serveur entre deux requêtes successives dans ce cas précis [1.12] [1.18]."
+  },
+  "cwa-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "CWA/websocket.txt#1",
+    "CWA/websocket.txt#0",
+    "Cloud/modele_osi.txt#7",
+    "CWA/ajax_informatique.txt#0",
+    "CWA/cross_site_scripting.txt#0"
+   ],
+   "cited": [
+    "1.8",
+    "1.6",
+    "1.7",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.12"
+   ],
+   "answer": "WebSocket a été désactivé pour des raisons de sécurité dans les versions 4 et 5 de Firefox, la version 11 d'Opera, et la version 9 d'Internet Explorer [1.8].\n\nCette désactivation faisait suite à une faille critique touchant l'API des premières versions du protocole, permettant de remplacer un fichier JavaScript par un malware lors du handshake [1.6]. Comme le problème résidait directement dans l'API, aucun correctif côté navigateur ne pouvait résoudre la situation à ce niveau-là [1.7]. Par la suite, le support a été rétabli ou introduit dans des versions ultérieures, notamment à partir de Firefox 6 et d'Internet Explorer 10, tandis que l'utilisation pouvait être réactivée sur Opera 11 avant d'être intégrée nativement dès la version 12 [1.9] [1.10] [1.11] [1.12]."
+  },
+  "cwa-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "CWA/websocket.txt#0",
+    "CWA/websocket.txt#1",
+    "Cloud/transmission_control_protocol.txt#5",
+    "CWA/representational_state_transfer.txt#3",
+    "CWA/representational_state_transfer.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les protocoles réseau, le protocole WebSocket, ses principes, son API et ses failles, ainsi que l'architecture REST et le protocole TCP."
+  },
+  "cwa-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "CWA/ajax_informatique.txt#0",
+    "CWA/ajax_informatique.txt#1",
+    "CWA/ajax_informatique.txt#2",
+    "CWA/ajax_informatique.txt#3",
+    "CWA/cross_site_scripting.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent la méthode Ajax, ses technologies associées comme JavaScript, DOM et XMLHttpRequest, ainsi que les failles de sécurité de type XSS, mais ils ne mentionnent pas les en-têtes HTTP pour les requêtes cross-domain."
+  },
+  "genielog-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/cycle_en_v.txt#5",
+    "GenieLog/cycle_en_v.txt#1",
+    "GenieLog/cycle_en_v.txt#4",
+    "GenieLog/cycle_en_v.txt#0",
+    "GenieLog/cycle_en_v.txt#2"
+   ],
+   "cited": [
+    "1.9"
+   ],
+   "answer": "L'entreprise n'est pas obligée d'adopter le cycle en V [1.9].\n\nLes normes telles que l'IEC 62304, relative aux logiciels de dispositifs médicaux, sont fréquemment perçues à tort comme imposant le cycle en V [1.9]. En réalité, elles exigent seulement des processus spécifiques sans imposer leur chronologie [1.9].\n\n* [1.9]"
+  },
+  "genielog-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/dette_technique.txt#1",
+    "GenieLog/dette_technique.txt#0",
+    "SGBDGraphes/nosql.txt#5",
+    "SGBDGraphes/nosql.txt#1",
+    "Cloud/cloud_computing.txt#10"
+   ],
+   "cited": [
+    "1.12",
+    "2.13"
+   ],
+   "answer": "Le cabinet Gartner a estimé la dette technique à 500 milliards de dollars en 2010 [1.12]. \n\nCette estimation illustre l'importance financière de ce concept dans le domaine du développement logiciel, où une conception négligée ou non optimale entraîne une accumulation de coûts futurs sous forme de temps de développement et de bugs [2.13]."
+  },
+  "genielog-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/observateur_patron_de_conception.txt#0",
+    "GenieLog/observateur_patron_de_conception.txt#2",
+    "GenieLog/observateur_patron_de_conception.txt#1",
+    "GenieLog/patron_de_conception.txt#5",
+    "GenieLog/observateur_patron_de_conception.txt#3"
+   ],
+   "cited": [
+    "1.23",
+    "1.21",
+    "1.22"
+   ],
+   "answer": "La classe `java.util.Observable` est obsolète depuis la sortie de Java 9 [1.23].\n\nCe composant de l'API standard proposait des interfaces et des objets abstraits liés au patron de conception observateur [1.21]. Les développeurs pouvaient ainsi étendre cette classe pour créer un objet observable dont la méthode de mise à jour déclenche une notification [1.22]. Néanmoins, son utilisation n'est plus recommandée depuis cette version majeure du langage [1.23]."
+  },
+  "genielog-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/principe_de_substitution_de_liskov.txt#0",
+    "GenieLog/principe_de_substitution_de_liskov.txt#1",
+    "GenieLog/patron_de_conception.txt#6",
+    "GenieLog/patron_de_conception.txt#7",
+    "GenieLog/patron_de_conception.txt#3"
+   ],
+   "cited": [
+    "1.19",
+    "1.20"
+   ],
+   "answer": "Une telle fonction viole le principe ouvert/fermé [1.19]. \n\nCela se produit car la fonction utilise une référence à la classe de base tout en devant avoir connaissance des sous-classes [1.19]. Par conséquent, elle doit être modifiée chaque fois qu'une nouvelle classe dérivée de la classe de base est créée [1.20]."
+  },
+  "genielog-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/scrum_developpement.txt#0",
+    "GenieLog/scrum_developpement.txt#2",
+    "GenieLog/scrum_developpement.txt#1",
+    "GenieLog/scrum_developpement.txt#3",
+    "GenieLog/cycle_en_v.txt#5"
+   ],
+   "cited": [
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.12"
+   ],
+   "answer": "Ce mélange de méthodes est appelé le water scrum fall ou Vrum [4.7] [4.8]. \n\nCette approche consiste à conserver un cahier des charges initial au périmètre fixe et séquentiel, hérité du cycle en V, tout en introduisant des sprints pour la partie développement [4.8] [4.9]. Le pilotage se fait alors par le plan et non plus par la valeur, enfermant Scrum dans un processus rigide [4.12]."
+  },
+  "genielog-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "GenieLog/test_unitaire.txt#2",
+    "GenieLog/test_unitaire.txt#1",
+    "GenieLog/test_unitaire.txt#0",
+    "GenieLog/test_driven_development.txt#2",
+    "GenieLog/test_unitaire.txt#3"
+   ],
+   "cited": [
+    "1.14"
+   ],
+   "answer": "L'abus de mocks présente plusieurs inconvénients majeurs :\n* Cela peut allonger le temps d'exécution des tests [1.14].\n* Cela rend les tests plus compliqués à comprendre et à maintenir [1.14].\n\nCette surcharge contre-productive nuit à la lisibilité et à l'efficacité globale de la suite de tests [1.14]."
+  },
+  "genielog-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "GenieLog/scrum_developpement.txt#1",
+    "GenieLog/scrum_developpement.txt#0",
+    "GenieLog/scrum_developpement.txt#2",
+    "GenieLog/scrum_developpement.txt#3",
+    "GenieLog/test_unitaire.txt#2"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent l'historique, les caractéristiques et les principes de la méthode Scrum, ainsi que divers concepts associés et des dérives potentielles."
+  },
+  "genielog-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "GenieLog/patron_de_conception.txt#2",
+    "GenieLog/principe_de_substitution_de_liskov.txt#0",
+    "GenieLog/patron_de_conception.txt#1",
+    "GenieLog/scrum_developpement.txt#1",
+    "Cloud/modele_osi.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les patrons de conception, le principe de substitution de Liskov, la méthode Scrum et le modèle OSI."
+  },
+  "ia-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/algorithme_a_etoile.txt#1",
+    "IA/algorithme_a_etoile.txt#0",
+    "IA/algorithme_a_etoile.txt#2",
+    "IA/algorithme_a_etoile.txt#3",
+    "Algo/algorithme_de_dijkstra.txt#4"
+   ],
+   "cited": [
+    "4.30",
+    "4.32",
+    "4.31"
+   ],
+   "answer": "En multipliant l'heuristique par un poids w valant 3, le poids du chemin trouvé est alors au plus égal à 3 fois le poids minimal [4.30] [4.32].\n\nCette variante correspond à l'algorithme WA* (weighted A*), où l'heuristique h est multipliée par un poids w [4.30]. Cette modification permet généralement d'accélérer l'exécution de l'algorithme, mais cela se fait au détriment de la garantie de trouver strictement le chemin optimal [4.31]."
+  },
+  "ia-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/algorithme_du_gradient.txt#3",
+    "IA/algorithme_du_gradient.txt#1",
+    "IA/algorithme_du_gradient.txt#0",
+    "IA/algorithme_du_gradient.txt#2",
+    "IA/retropropagation_du_gradient.txt#2"
+   ],
+   "cited": [
+    "1.3",
+    "4.20"
+   ],
+   "answer": "L'avancée en zigzag de la méthode du gradient s'explique par le fait que le gradient d'un itéré est orthogonal au gradient du précédent [1.3]. Pour un gradient associé au produit scalaire euclidien, chaque vecteur de déplacement est orthogonal à la tangente de la courbe de niveau au point courant [4.20]."
+  },
+  "ia-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/algorithme_minimax.txt#0",
+    "IA/algorithme_minimax.txt#1",
+    "IA/elagage_alpha_beta.txt#2",
+    "IA/algorithme_a_etoile.txt#1",
+    "IA/elagage_alpha_beta.txt#0"
+   ],
+   "cited": [
+    "1.3",
+    "1.2"
+   ],
+   "answer": "Au jeu de hex, le théorème du minimax de von Neumann montre que le premier joueur peut toujours gagner [1.3]. Cependant, cette stratégie gagnante n'est pas connue [1.3].\n\nLe théorème du minimax assure l'existence d'un tel algorithme pour une vaste famille de jeux, mais dans la pratique, il est souvent difficile à trouver [1.2]. C'est le cas pour le jeu de hex où l'existence de cet algorithme est établie sans que la stratégie ne soit explicitement connue [1.3]."
+  },
+  "ia-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/machine_a_vecteurs_de_support.txt#6",
+    "IA/machine_a_vecteurs_de_support.txt#0",
+    "IA/machine_a_vecteurs_de_support.txt#5",
+    "IA/machine_a_vecteurs_de_support.txt#1",
+    "IA/apprentissage_supervise.txt#1"
+   ],
+   "cited": [
+    "1.6",
+    "4.15",
+    "5.8"
+   ],
+   "answer": "Les machines à vecteurs de support ont été adaptées pour résoudre des problèmes de régression en 1996 par Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola [1.6].\n\nCette méthode permet d'utiliser les SVM afin de prédire la valeur numérique d'une variable continue, ce qui correspond à la définition d'un problème de régression [4.15] [5.8]."
+  },
+  "ia-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/retropropagation_du_gradient.txt#0",
+    "IA/retropropagation_du_gradient.txt#2",
+    "IA/retropropagation_du_gradient.txt#1",
+    "IA/machine_a_vecteurs_de_support.txt#6",
+    "Logique/programmation_logique.txt#1"
+   ],
+   "cited": [
+    "1.15"
+   ],
+   "answer": "Jürgen Schmidhuber attribue la mise au point de la rétropropagation du gradient à Seppo Linnainmaa, dans son mémoire de maîtrise soutenu à l'université d'Helsinki. [1.15]\n\n* L'état de l'art établi en 2015 par Schmidhuber désigne Seppo Linnainmaa comme le premier inventeur de la méthode. [1.15]\n* Cette découverte a eu lieu dans le cadre de son mémoire de maîtrise. [1.15]\n* Ce travail universitaire a été soutenu à l'université d'Helsinki. [1.15]"
+  },
+  "ia-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "IA/validation_croisee.txt#1",
+    "IA/validation_croisee.txt#0",
+    "IA/machine_a_vecteurs_de_support.txt#5",
+    "IA/surapprentissage.txt#0",
+    "IA/surapprentissage.txt#1"
+   ],
+   "cited": [
+    "1.4",
+    "1.3",
+    "1.5",
+    "1.7",
+    "1.8"
+   ],
+   "answer": "Pour éviter que la performance ne soit biaisée par une répartition changeante des classes, il est recommandé d'utiliser une validation croisée stratifiée [1.4].\n\nDans le cas d'une base de données non-équilibrée où le nombre d'observations varie d'une classe à l'autre, la stratification consiste à garantir que la répartition des classes reste identique dans tous les ensembles d'apprentissage et de validation [1.3] [1.5]. Pour la validation croisée à k blocs, il suffit de répartir les classes de la même manière d'un bloc à un autre [1.7]. Les ensembles qui en découlent héritent alors de cette même proportion [1.8]."
+  },
+  "ia-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "IA/elagage_alpha_beta.txt#0",
+    "IA/elagage_alpha_beta.txt#2",
+    "IA/algorithme_minimax.txt#1",
+    "IA/elagage_alpha_beta.txt#1",
+    "SGD/arbre_b.txt#4"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent l'élagage alpha-bêta, l'algorithme minimax, les fonctions d'évaluation, les arbres B et leurs variantes."
+  },
+  "ia-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "IA/surapprentissage.txt#1",
+    "IA/retropropagation_du_gradient.txt#0",
+    "IA/surapprentissage.txt#0",
+    "IA/retropropagation_du_gradient.txt#2",
+    "IA/retropropagation_du_gradient.txt#1"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le surapprentissage, ses causes, et différentes méthodes pour l'éviter dans les réseaux de neurones."
+  },
+  "logique-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/algorithme_dpll.txt#2",
+    "Logique/algorithme_dpll.txt#0",
+    "Logique/algorithme_dpll.txt#1",
+    "Logique/unification.txt#1",
+    "Logique/unification.txt#6"
+   ],
+   "cited": [
+    "1.4",
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "answer": "Le choix du littéral de branchement influe drastiquement sur l'efficacité de l'algorithme DPLL, pouvant mener à des temps d'exécution constants ou exponentiels selon les classes d'instances de SAT [1.4].\n\nL'algorithme de Davis–Logemann–Loveland est paramétré par cette fonction de choix, constituant toute une famille d'heuristiques de branchement [1.1] [1.2] [1.3]. Ce paramétrage est déterminant car le temps d'exécution d'une classe d'instances de SAT est constant pour certaines heuristiques et exponentiel pour d'autres [1.4]."
+  },
+  "logique-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/clause_de_horn.txt#0",
+    "Logique/forme_normale_conjonctive.txt#1",
+    "Logique/algorithme_dpll.txt#0",
+    "Logique/forme_normale_conjonctive.txt#0",
+    "Logique/algorithme_dpll.txt#1"
+   ],
+   "cited": [
+    "1.23",
+    "1.22"
+   ],
+   "answer": "Le problème de la satisfiabilité d'un ensemble de clauses de Horn, nommé HORN-SAT, se situe dans la classe P et s'avère complet pour cette classe [1.23].\n\n* Les clauses de Horn constituent des formes normales composées dont la résolution bénéficie de méthodes efficaces [1.22].\n* Cette particularité structurelle permet d'abaisser la complexité par rapport au problème SAT général [1.23]."
+  },
+  "logique-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/forme_normale_conjonctive.txt#0",
+    "Logique/forme_normale_conjonctive.txt#1",
+    "Logique/skolemisation.txt#0",
+    "Logique/skolemisation.txt#1",
+    "Logique/unification.txt#4"
+   ],
+   "cited": [
+    "1.15",
+    "1.14"
+   ],
+   "answer": "Le résultat conserve la satisfaisabilité de la formule initiale, mais perd son équivalence logique [1.15].\n\n* Pour éviter des transformations exponentielles lors de la conversion en forme normale conjonctive (FNC), il est possible d'introduire des variables supplémentaires [1.14].\n* Ce type de transformation ne produit plus des formules logiquement équivalentes comme le ferait une conversion classique, mais des formules qui préservent la satisfaisabilité de la formule originale [1.15]."
+  },
+  "logique-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/negation_par_l_echec.txt#0",
+    "Logique/prolog.txt#0",
+    "Logique/programmation_logique.txt#1",
+    "Logique/programmation_logique.txt#0",
+    "Logique/negation_par_l_echec.txt#1"
+   ],
+   "cited": [
+    "1.8"
+   ],
+   "answer": "Keith Clark a montré en 1978 que la négation par l'échec était correcte par rapport à la complétion du programme logique [1.8].\n\nLa sémantique de la négation par l'échec est restée un problème ouvert jusqu'aux travaux de Keith Clark [1.8]. Cette complétion du programme logique interprète « seulement » et les équivalences sous la forme « si et seulement si » [1.8]."
+  },
+  "logique-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/prolog.txt#9",
+    "Logique/programmation_logique.txt#2",
+    "Logique/negation_par_l_echec.txt#1",
+    "Logique/prolog.txt#0",
+    "Logique/programmation_logique.txt#1"
+   ],
+   "cited": [
+    "1.13"
+   ],
+   "answer": "Prolog prend en charge les extensions en logique modale grâce au langage MOLOG, développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT [1.13]."
+  },
+  "logique-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "Logique/unification.txt#1",
+    "Logique/unification.txt#4",
+    "Logique/unification.txt#7",
+    "Logique/unification.txt#5",
+    "Logique/unification.txt#0"
+   ],
+   "cited": [
+    "1.12",
+    "1.13"
+   ],
+   "answer": "Non, il est difficile de paralléliser l'unification car elle a été démontrée P-complet par Dwork et al. en 1984 [1.12]. \n\n* L'analyse de la complexité montre que le problème de l'unification est inhérent à une résolution séquentielle, contrairement à d'autres problèmes comme le filtrage par motif qui appartient à la classe NC et s'avère donc facile à paralléliser [1.13]."
+  },
+  "logique-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "Logique/programmation_logique.txt#2",
+    "Logique/prolog.txt#9",
+    "Logique/prolog.txt#0",
+    "Logique/programmation_logique.txt#1",
+    "Logique/prolog.txt#10"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent l'histoire, l'évolution, les versions et les différentes implémentations du langage de programmation Prolog, ainsi que ses aspects mathématiques et ses applications."
+  },
+  "logique-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "Logique/algorithme_dpll.txt#0",
+    "Logique/forme_normale_conjonctive.txt#1",
+    "Logique/forme_normale_conjonctive.txt#0",
+    "Logique/algorithme_dpll.txt#2",
+    "Logique/algorithme_dpll.txt#1"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent l'algorithme DPLL, la forme normale conjonctive et le problème SAT, mais ne mentionnent pas qui a démontré sa NP-complétude ni en quelle année."
+  },
+  "sgbdgraphes-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#2",
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#0",
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#1",
+    "SGBDGraphes/nosql.txt#3",
+    "SGBDGraphes/neo4j.txt#1"
+   ],
+   "cited": [
+    "1.14",
+    "2.3",
+    "2.29",
+    "1.13"
+   ],
+   "answer": "Une base de données orientée graphe relie les enregistrements à l'aide de pointeurs physiques, contrairement aux clés étrangères des bases relationnelles qui fournissent uniquement des pointeurs logiques [1.14].\n\n* Les pointeurs physiques permettent un accès direct et une adjacence immédiate entre des éléments voisins, sans nécessiter de jointures coûteuses [2.3] [2.29].\n* Les clés étrangères nécessitent la mise en place d'index et l'exécution de jointures pour exploiter les relations [1.13] [2.29]."
+  },
+  "sgbdgraphes-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/neo4j.txt#1",
+    "SGBDGraphes/neo4j.txt#0",
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#0",
+    "SGBDGraphes/base_de_donnees_orientee_graphe.txt#1",
+    "SGD/structured_query_language.txt#2"
+   ],
+   "cited": [
+    "1.24",
+    "1.23"
+   ],
+   "answer": "La commande detach delete permet de supprimer automatiquement un nœud ainsi que toutes ses relations associées [1.24].\n\nDans Neo4j, il est impossible de supprimer directement un nœud tant qu'il existe des relations le reliant à d'autres entités [1.23]. Pour contourner cette protection et effacer l'objet en une seule fois avec l'ensemble de ses connexions, il faut utiliser la commande spécifique detach delete [1.24]."
+  },
+  "sgbdgraphes-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/nosql.txt#5",
+    "SGBDGraphes/nosql.txt#1",
+    "SGBDGraphes/nosql.txt#0",
+    "SGBDGraphes/nosql.txt#2",
+    "SGBDGraphes/nosql.txt#3"
+   ],
+   "cited": [
+    "1.11"
+   ],
+   "answer": "En 2010, 44 % des professionnels de l'informatique interrogés lors d'un sondage déclaraient n'avoir jamais entendu parler de NoSQL [1.11].\n\nCette proportion montre qu'une part significative des informaticiens ignorait encore cette technologie à cette époque [1.11]."
+  },
+  "sgbdgraphes-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/sparql.txt#2",
+    "SGBDGraphes/resource_description_framework.txt#1",
+    "SGBDGraphes/sparql.txt#3",
+    "SGBDGraphes/rdf_schema.txt#1",
+    "SGBDGraphes/triplestore.txt#0"
+   ],
+   "cited": [
+    "1.13",
+    "1.14",
+    "1.11",
+    "1.12"
+   ],
+   "answer": "Une requête SPARQL de type CONSTRUCT engendre un nouveau graphe qui vient compléter le graphe interrogé [1.13].\n\n* Cette approche permet d'ajouter des relations comme les liens entre oncles et neveux qui ne se trouvent pas explicitement dans le graphe initial [1.14].\n* Ce type de requête est qualifié de constructif par opposition aux requêtes interrogatives de type SELECT [1.11] [1.12] [1.13]."
+  },
+  "sgbdgraphes-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/web_ontology_language.txt#2",
+    "SGBDGraphes/web_ontology_language.txt#1",
+    "SGBDGraphes/web_ontology_language.txt#0",
+    "SGBDGraphes/resource_description_framework.txt#1",
+    "SGBDGraphes/web_ontology_language.txt#3"
+   ],
+   "cited": [
+    "1.16"
+   ],
+   "answer": "OWL 2 QL est le profil recommandé pour les ontologies simples qui possèdent un grand nombre d'individus, comme c'est le cas pour un thésaurus [1.16]. Ce profil spécifique fait partie des trois sous-langages de OWL 2 distingués par la recommandation du W3C, aux côtés d'OWL 2 EL et d'OWL 2 RL [1.16]."
+  },
+  "sgbdgraphes-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGBDGraphes/resource_description_framework.txt#4",
+    "SGBDGraphes/resource_description_framework.txt#1",
+    "SGBDGraphes/triplestore.txt#0",
+    "SGBDGraphes/resource_description_framework.txt#0",
+    "SGBDGraphes/sparql.txt#2"
+   ],
+   "cited": [
+    "1.14"
+   ],
+   "answer": "Au printemps 2006, la publication des espaces de noms 0 et 14 des versions anglaise, allemande et française de Wikipédia a généré un volume de **47 millions de triplets** [1.14].\n\nCette mise à disposition sous forme de triplets RDF a concerné les contenus des espaces de noms 0 et des catégories (espace de noms 14) pour ces trois versions linguistiques de Wikipédia [1.14]."
+  },
+  "sgbdgraphes-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SGBDGraphes/neo4j.txt#0",
+    "SGBDGraphes/nosql.txt#6",
+    "SGBDGraphes/neo4j.txt#1",
+    "Cloud/transmission_control_protocol.txt#5",
+    "CWA/websocket.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le système de gestion de base de données Neo4j, le protocole NoSQL, TCP et WebSocket, mais ne mentionnent pas le port réseau par défaut pour le protocole Bolt de Neo4j."
+  },
+  "sgbdgraphes-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SGBDGraphes/rdf_schema.txt#0",
+    "SGBDGraphes/resource_description_framework.txt#0",
+    "SGBDGraphes/resource_description_framework.txt#1",
+    "SGBDGraphes/web_ontology_language.txt#0",
+    "SGBDGraphes/resource_description_framework.txt#4"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les langages de représentation, les ontologies, les formats de sérialisation et les requêtes du Web sémantique."
+  },
+  "sgd-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/index_base_de_donnees.txt#2",
+    "SGD/index_base_de_donnees.txt#1",
+    "SGD/index_base_de_donnees.txt#0",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7"
+   ],
+   "cited": [
+    "1.11",
+    "1.10"
+   ],
+   "answer": "Un index composite sur les colonnes (pays, ville, rue, numéro) peut être utilisé par le SGBD comme un index (pays, ville, rue), (pays, ville) ou (pays) [1.11]. \n\n* Le SGBD est capable d'utiliser partiellement un index multi-colonnes en respectant l'ordre des colonnes qui le composent [1.10].\n* Cette exploitation partielle permet de traiter des requêtes portant sur les premiers champs de l'index [1.11]."
+  },
+  "sgd-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#3",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#4",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0"
+   ],
+   "cited": [
+    "1.2",
+    "1.9",
+    "1.3"
+   ],
+   "answer": "Une colonne contenant le numéro de sécurité sociale français enfreint la première forme normale car cet attribut n'est pas atomique [1.2] [1.9]. \n\nEn effet, le numéro de sécurité sociale est composé de quatre parties distinctes qui possèdent chacune un sens propre : le sexe, la date de naissance partielle, la référence INSEE de la commune de naissance et le rang de naissance [1.9]. Cela viole le principe d'atomicité, qui exige que chaque attribut possède une valeur sémantiquement atomique dont la subdivision n'apporte pas d'information supplémentaire ou complémentaire [1.2] [1.3]."
+  },
+  "sgd-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/structured_query_language.txt#3",
+    "SGD/structured_query_language.txt#2",
+    "SGD/structured_query_language.txt#1",
+    "SGD/algebre_relationnelle.txt#1",
+    "SGD/structured_query_language.txt#0"
+   ],
+   "cited": [
+    "1.20",
+    "1.23",
+    "1.22",
+    "1.24"
+   ],
+   "answer": "Le mot-clé NULL indique qu'une information est manquante dans le modèle relationnel [1.20]. La comparaison avec NULL ne possède aucune valeur booléenne et est obligatoirement inconnue [1.23]. En effet, NULL n'est membre d'aucun type de données et ne peut pas être considéré égal à NULL, car deux informations manquantes distinctes peuvent s'avérer différentes [1.22] [1.24]. Ainsi, la comparaison ne peut être ni vraie ni fausse [1.23]."
+  },
+  "sgd-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/arbre_b.txt#4",
+    "SGD/arbre_b.txt#3",
+    "SGD/arbre_b.txt#2",
+    "SGD/arbre_b.txt#1",
+    "SGD/arbre_b.txt#0"
+   ],
+   "cited": [
+    "3.22",
+    "3.20",
+    "3.21"
+   ],
+   "answer": "* Une légère augmentation de la hauteur moyenne de l'arbre [3.22].\n\nPour éviter de devoir remonter dans l'arbre lors de l'insertion, il est possible d'éclater de manière préventive chaque nœud plein rencontré au cours de la recherche [3.20]. Cette précaution garantit qu'un nœud à diviser dispose d'un parent capable d'accueillir une clé supplémentaire [3.21]. La contrepartie de cette optimisation est une légère augmentation de la hauteur moyenne de l'arbre [3.22]."
+  },
+  "sgd-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/transaction_informatique.txt#3",
+    "SGD/transaction_informatique.txt#4",
+    "SGD/transaction_informatique.txt#2",
+    "SGD/transaction_informatique.txt#1",
+    "SGD/proprietes_acid.txt#1"
+   ],
+   "cited": [
+    "1.14",
+    "1.15"
+   ],
+   "answer": "Il est inutile de vérifier l'isolation pour les objets de type table de code, qui représentent environ 50 % d'une base de données [1.14] [1.15].\n\n* Ces données sont mises à jour épisodiquement par un administrateur centralisé [1.14].\n* Le contrôle de leur isolation n'est pas utile [1.15]."
+  },
+  "sgd-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SGD/jointure_informatique.txt#0",
+    "SGD/structured_query_language.txt#4",
+    "SGD/algebre_relationnelle.txt#1",
+    "SGD/structured_query_language.txt#0",
+    "SGD/structured_query_language.txt#2"
+   ],
+   "cited": [
+    "1.6",
+    "1.5"
+   ],
+   "answer": "Cette écriture gérait mal les jointures externes, ce qui a conduit à son abandon [1.6]. \n\nL'ancienne syntaxe consistait à énumérer les tables dans la clause FROM pour effectuer un produit cartésien, que l'on filtrait ensuite par restriction dans la clause WHERE [1.5]. Remplacée par l'utilisation du mot-clé JOIN en 1992, cette méthode ne permettait pas de réaliser pleinement les jointures externes [1.5] [1.6]."
+  },
+  "sgd-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SGD/proprietes_acid.txt#1",
+    "SGD/transaction_informatique.txt#3",
+    "SGD/transaction_informatique.txt#1",
+    "SGD/transaction_informatique.txt#4",
+    "SGD/proprietes_acid.txt#2"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les propriétés ACID des systèmes de gestion de bases de données, incluant l'atomicité, la cohérence, l'isolation et la durabilité, ainsi que le fonctionnement des transactions et des pseudo-transactions."
+  },
+  "sgd-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#5",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#2",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#0",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#7",
+    "SGD/forme_normale_bases_de_donnees_relationnelles.txt#6"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent les formes normales des bases de données relationnelles, la normalisation, la dénormalisation et les dépendances fonctionnelles, mais ne mentionnent pas le nom des règles permettant de les déduire."
+  },
+  "systdistri-01": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/probleme_des_generaux_byzantins.txt#0",
+    "SystDistri/theoreme_cap.txt#0",
+    "SystDistri/pair_a_pair.txt#3",
+    "SystDistri/pair_a_pair.txt#1",
+    "SystDistri/mapreduce.txt#11"
+   ],
+   "cited": [
+    "1.12",
+    "1.17",
+    "1.20",
+    "1.14"
+   ],
+   "answer": "Pour qu'un accord reste possible en utilisant uniquement des messages oraux, plus des deux tiers des généraux doivent être loyaux [1.12]. \n\nCette condition est nécessaire pour résoudre le problème des généraux byzantins lorsque des composants présentent des informations erronées ou incohérentes, qu'elles soient d'origine accidentelle ou malveillante [1.17] [1.20]. En revanche, si les messages sont écrits et non falsifiables, le problème peut être résolu pour un nombre quelconque de participants renégats [1.14]."
+  },
+  "systdistri-02": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/horloge_vectorielle.txt#1",
+    "SystDistri/horloge_de_lamport.txt#0",
+    "SystDistri/horloge_vectorielle.txt#0",
+    "Cloud/modele_osi.txt#0",
+    "Cloud/transmission_control_protocol.txt#3"
+   ],
+   "cited": [
+    "2.8"
+   ],
+   "answer": "L'horloge du processus prend la valeur 8 [2.8]. \n\nLors de la réception d'un message, l'estampille du récepteur est mise à jour selon une règle précise [2.8]. Elle prend la valeur 1 plus le maximum entre l'estampille portée par le message et l'estampille courante du récepteur [2.8]. Avec une estampille de message à 7 et une estampille courante à 4, le maximum est 7, auquel on ajoute 1 [2.8]."
+  },
+  "systdistri-03": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/theoreme_cap.txt#0",
+    "SystDistri/probleme_des_generaux_byzantins.txt#0",
+    "SystDistri/horloge_de_lamport.txt#0",
+    "SystDistri/mapreduce.txt#11",
+    "SystDistri/mapreduce.txt#18"
+   ],
+   "cited": [
+    "1.9",
+    "1.8",
+    "1.1",
+    "1.6"
+   ],
+   "answer": "Seth Gilbert et Nancy Lynch du MIT ont publié une preuve formelle de la conjecture de Brewer en 2002 [1.9].\n\n* Eric Brewer a formulé une conjecture sur les systèmes informatiques distribués lors du Symposium on Principles of Distributed Computing [1.8].\n* Cette conjecture est devenue le théorème CAP, stipulant qu'un système distribué ne peut garantir simultanément que deux contraintes parmi la cohérence, la disponibilité et la tolérance au partitionnement [1.1] [1.6].\n* La démonstration de Gilbert et Lynch a permis d'établir formellement la vérifiabilité de cette hypothèse [1.9]."
+  },
+  "systdistri-04": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/hadoop.txt#3",
+    "SystDistri/mapreduce.txt#7",
+    "SystDistri/mapreduce.txt#8",
+    "SystDistri/hadoop.txt#2",
+    "SystDistri/mapreduce.txt#5"
+   ],
+   "cited": [
+    "1.11",
+    "1.10"
+   ],
+   "answer": "Le New York Times a mobilisé **100 instances Amazon EC2** pour traiter ses images TIFF en fichiers PDF [1.11]. \n\n* Cet exemple illustre l'exécution possible d'Hadoop sur les services de cloud Amazon, combinant ici 100 instances EC2 et le stockage Amazon S3 [1.10] [1.11].\n* Le traitement a ainsi permis de convertir 4 To d'images raw au format TIFF en 11 millions de fichiers PDF [1.11]."
+  },
+  "systdistri-05": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/mapreduce.txt#13",
+    "SystDistri/mapreduce.txt#12",
+    "SystDistri/mapreduce.txt#14",
+    "SystDistri/mapreduce.txt#9",
+    "SystDistri/mapreduce.txt#16"
+   ],
+   "cited": [
+    "1.19",
+    "1.10",
+    "2.20"
+   ],
+   "answer": "Avec un processeur de 8 cœurs, les calculs peuvent être accélérés jusqu'à 50 % [1.19]. \n\nLes performances de Phoenix ont été évaluées sur des tâches basiques [1.10], en utilisant des ordinateurs multi-cœurs et des threads plutôt que des serveurs [2.20]. Grâce à cette architecture, les résultats montrent qu'un processeur à 4 cœurs permet d'accélérer les calculs de 40 % et qu'avec 8 cœurs, cette accélération peut atteindre 50 % [1.19]."
+  },
+  "systdistri-06": {
+   "search": "semantic",
+   "in_corpus": true,
+   "passages": [
+    "SystDistri/table_de_hachage_distribuee.txt#0",
+    "SystDistri/table_de_hachage_distribuee.txt#1",
+    "SystDistri/table_de_hachage_distribuee.txt#2",
+    "SystDistri/pair_a_pair.txt#3",
+    "SystDistri/pair_a_pair.txt#2"
+   ],
+   "cited": [
+    "3.2",
+    "2.18",
+    "3.1"
+   ],
+   "answer": "Le premier client BitTorrent à utiliser une table de hachage distribuée était Azureus [3.2]. \n\nCette adoption s'inscrit dans l'utilisation des tables de hachage distribuées par de nombreux clients récents pour le protocole BitTorrent afin de trouver des pairs sans utiliser de tracker [2.18] [3.1]."
+  },
+  "systdistri-07": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SystDistri/hadoop.txt#1",
+    "SystDistri/hadoop.txt#2",
+    "SystDistri/mapreduce.txt#11",
+    "SystDistri/mapreduce.txt#12",
+    "SystDistri/hadoop.txt#0"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent l'architecture, l'historique et les composants de Hadoop, notamment le système de fichiers HDFS, ses nœuds de noms et de données, ainsi que son écosystème."
+  },
+  "systdistri-08": {
+   "search": "semantic",
+   "in_corpus": false,
+   "passages": [
+    "SystDistri/theoreme_cap.txt#0",
+    "SystDistri/probleme_des_generaux_byzantins.txt#0",
+    "SystDistri/horloge_de_lamport.txt#0",
+    "SystDistri/horloge_vectorielle.txt#0",
+    "Logique/unification.txt#3"
+   ],
+   "cited": [],
+   "answer": "Les extraits abordent le théorème CAP, le problème des généraux byzantins, ainsi que les horloges de Lamport et vectorielles."
+  }
+ }
+}

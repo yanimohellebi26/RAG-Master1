@@ -1,8 +1,15 @@
 {
  "subjects": [
   "Algorithmique",
+  "Analyse Exploratoire de Donnees",
+  "Cloud & Reseaux",
+  "Conception Web Avancee",
+  "Genie Logiciel",
   "Intelligence Artificielle",
-  "Logique & Prolog"
+  "Logique & Prolog",
+  "SGBD Graphes",
+  "Systemes Distribues",
+  "Systemes de Gestion de Donnees"
  ],
  "copilot_available": false,
  "copilot_ready": false,
@@ -18,20 +25,25 @@
   "notion": "📝 Notion"
  },
  "demo": {
-  "mode": "offline",
-  "files": [
-   "cours_apprentissage.txt",
-   "cours_prolog.txt",
-   "cours_tris.txt"
-  ],
-  "num_chunks": 12,
+  "num_articles": 82,
+  "num_chunks": 339,
   "suggestions": [
-   "Quelle est la complexité du tri fusion ?",
-   "Pourquoi le tri rapide n'est-il pas stable ?",
-   "Expliquer l'unification en Prolog",
-   "Que fait la coupure (cut) en Prolog ?",
-   "Différence entre apprentissage supervisé et non supervisé",
-   "Comment limiter le surapprentissage ?"
+   {
+    "question": "Pourquoi Google ignore-t-il certains sites remplis par des scripts ?",
+    "note": "Chercher les mots de la question ne suffit pas : le bon passage n'est pas dans les dix premiers."
+   },
+   {
+    "question": "Comment valider un modèle quand une classe est rare ?",
+    "note": "8e résultat par les mots, 1er par le sens."
+   },
+   {
+    "question": "Pourquoi le tri fusion est-il en n log n ?",
+    "note": "La question reprend les mots du cours : les deux recherches s'accordent."
+   },
+   {
+    "question": "Quel port Neo4j ouvre-t-il par défaut pour Bolt ?",
+    "note": "Absent du cours. L'assistant doit le dire, pas l'inventer."
+   }
   ]
  }
 }

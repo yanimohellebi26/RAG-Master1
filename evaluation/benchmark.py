@@ -67,11 +67,14 @@ from evaluation.evaluator import format_context, judge, mean_defined
 INDEX_DIR = PROJECT_ROOT / "chroma_db_eval"
 RESULTS_DIR = EVALUATION_DIR / "results"
 RETRIEVAL_FILE = "retrieval.json"
+DEMO_RETRIEVAL_FILE = "demo_retrieval.json"
+DEMO_ANSWERS_FILE = "demo_answers.json"
 ANSWERS_FILE = "answers.json"
 JUDGEMENTS_FILE = "judgements.json"
 FROZEN_FILE = "frozen_answers.json"
 STABILITY_FILE = "stability.json"
 CONTROL_FILE = "negative_control.json"
+TABLES_FILE = "TABLEAUX.md"
 STABILITY_TABLE = "stability_by_answer.csv"
 USAGE_FILE = "usage.json"
 README_FILE = PROJECT_ROOT / "README.md"
@@ -753,8 +756,63 @@ def control_line() -> str:
     )
 
 
+def demo_table() -> str:
+    """Les deux recherches de la demo en ligne (evaluation/demo_search.py)."""
+    data = _require(DEMO_RETRIEVAL_FILE, "evaluation.demo_search measure")
+    names = {
+        BM25: "BM25, accents retirés",
+        SIMILARITY: f"Sémantique, {data['config']['dimensions']} dimensions sur 8 bits",
+    }
+    count = sum(1 for item in data["items"].values() if item["relevant"])
+    lines = [
+        f"**Recherches de la démo en ligne** (mêmes {count} questions, mêmes passages)",
+        "",
+        "| Recherche | " + " | ".join(f"Rappel@{k}" for k in RECALL_AT) + " | MRR@10 |",
+        "|---|" + "---|" * (len(RECALL_AT) + 1),
+    ]
+    for variant, name in names.items():
+        found = retrieval_scores(data, variant)
+        cells = [_percent_cell(found[f"R@{k}"], count) for k in RECALL_AT]
+        lines.append(f"| {name} | " + " | ".join(cells) + f" | {_mrr_cell(found['MRR'])} |")
+    return "\n".join(lines)
+
+
+def demo_answer_counts() -> dict[str, int]:
+    """Citations et aveux de la demo, comptes sans juge."""
+    items = _require(DEMO_ANSWERS_FILE, "evaluation/demo_answers.mjs")["items"]
+    found = _require(DEMO_RETRIEVAL_FILE, "evaluation.demo_search measure")["items"]
+    counts = dict.fromkeys(("answerable", "cited", "refused", "absent", "flagged", "failed"), 0)
+    for key, item in items.items():
+        relevant = set(found[key]["relevant"])
+        if item.get("error"):
+            counts["failed"] += 1
+        elif not relevant:
+            counts["absent"] += 1
+            counts["flagged"] += not item["in_corpus"]
+        else:
+            cited = {item["passages"][int(mark.split(".")[0]) - 1] for mark in item["cited"]}
+            counts["answerable"] += 1
+            counts["refused"] += not item["in_corpus"]
+            counts["cited"] += bool(item["in_corpus"] and cited & relevant)
+    return counts
+
+
+def demo_answers_line() -> str:
+    c = demo_answer_counts()
+    model = _require(DEMO_ANSWERS_FILE, "")["config"]["chat_model"].removeprefix("google/")
+    failed = f" {c['failed']} appel(s) en échec, non comptés." if c["failed"] else ""
+    return (
+        f"**Réponses de la démo** (`{model}`, 5 passages, comptées sans juge) : "
+        f"{c['cited']} réponses sur {c['answerable']} citent le passage annoté, "
+        f"avec {c['refused']} refus à tort ; l'absence est signalée pour {c['flagged']} "
+        f"questions sur {c['absent']} sans réponse dans le corpus.{failed}"
+    )
+
+
 def all_tables() -> str:
-    return "\n\n".join([benchmark_tables(), stability_table(), control_line()])
+    return "\n\n".join([
+        benchmark_tables(), demo_table(), demo_answers_line(), stability_table(), control_line(),
+    ])
 
 
 def stability_rows() -> str:
@@ -769,9 +827,10 @@ def stability_rows() -> str:
 
 
 def run_report() -> None:
-    """Affiche les tableaux et les reporte dans le README, entre ses deux reperes."""
+    """Ecrit les tableaux dans TABLEAUX.md et dans le README, entre ses deux reperes."""
     (RESULTS_DIR / STABILITY_TABLE).write_text(stability_rows(), encoding="utf-8")
     tables = all_tables()
+    (RESULTS_DIR / TABLES_FILE).write_text(tables + "\n", encoding="utf-8")
     readme = README_FILE.read_text(encoding="utf-8")
     before, rest = readme.split(README_START)
     _, after = rest.split(README_END)
