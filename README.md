@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/RAG-Master1/actions/workflows/ci.yml)
 
+> **In English.** An assistant that answers questions about Master 1 computer science courses and cites the passage behind each sentence. It combines keyword (BM25) and semantic search, and comes with a public benchmark of 80 questions. Retrieval raises the completeness of answers from 88.7% to 100%, but hybrid search does not beat semantic search alone. The course files are not published, so the online demo runs on 82 Wikipedia articles instead. [Ask it a question](https://rag-master1.vercel.app).
+
 **Démo : [rag-master1.vercel.app](https://rag-master1.vercel.app)**. Posez une question sur 82 articles
 de Wikipédia : Gemini 3.5 Flash-Lite rédige la réponse, et chaque phrase renvoie à la phrase du
 passage qui la prouve. La page montre aussi où chaque recherche, par le sens et par les mots, avait
