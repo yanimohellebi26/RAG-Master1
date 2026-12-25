@@ -6,10 +6,11 @@
  * Le client n'envoie que sa question : il ne peut pas faire écrire le modèle
  * sur un texte de son choix.
  *
- * Réponse : { answer, in_corpus, model, search, passages, semantic, bm25 }.
+ * Réponse : { answer, in_corpus, model, search, passages, semantic, bm25, usage }.
  * - passages : positions (dans corpus.json) des extraits donnés au modèle ; le
  *   repère [2.5] de la réponse désigne la 5e phrase du 2e ;
- * - answer vaut null si le modèle n'a pas répondu : les classements restent.
+ * - answer vaut null si le modèle n'a pas répondu : les classements restent ;
+ * - usage : durée côté serveur, jetons et coût de la rédaction, comme dans les journaux.
  *
  * Gemini sur Vertex AI : la rédaction passe par l'endpoint compatible OpenAI,
  * les embeddings par :predict (clé dans x-goog-api-key). Variables :
@@ -154,8 +155,8 @@ function usageOf(name, usage = {}) {
 }
 
 /** Une ligne par question dans les journaux Vercel, sans la question ni l'adresse du visiteur. */
-function logQuestion(started, details) {
-  console.log(JSON.stringify({ event: 'question', ms: Date.now() - started, ...details }))
+function logQuestion(ms, details) {
+  console.log(JSON.stringify({ event: 'question', ms, ...details }))
 }
 
 const rounded = results => results.map(r => ({ index: r.index, score: Number(r.score.toFixed(4)) }))
@@ -205,11 +206,12 @@ export default async function handler(req, res) {
   const log = { model: found.model, search: found.search }
   try {
     const { result, usage } = await write(question, passages, env, body.lang)
-    logQuestion(started, { ...log, answered: true, in_corpus: result.in_corpus, ...usage })
-    return res.status(200).json({ ...result, ...found })
+    const ms = Date.now() - started
+    logQuestion(ms, { ...log, answered: true, in_corpus: result.in_corpus, ...usage })
+    return res.status(200).json({ ...result, ...found, usage: { ms, ...usage } })
   } catch (error) {
     console.error('rédaction :', error.message)
-    logQuestion(started, { ...log, answered: false, ...error.usage })
+    logQuestion(Date.now() - started, { ...log, answered: false, ...error.usage })
     return res.status(200).json({ answer: null, in_corpus: null, reason: 'modele', ...found })
   }
 }

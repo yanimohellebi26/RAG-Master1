@@ -41,6 +41,15 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 **Fidélité des réponses de la démo** (juge `gemini-3.8-flash`) : 100,0 % avec la consigne du banc d'essai (n = 60). Avec une consigne plus sévère, qui refuse toute information absente des 5 passages, 59 réponses sur 60 sont entièrement appuyées. Contrôle : 30 des mêmes réponses, jugées avec les passages d'une autre question, obtiennent 0,0 %.
 
+**Durée et coût d'une question de la démo** (`gemini-3.5-flash-lite`, 80 questions posées une à une le 2026-12-25)
+
+| Mesure | Médiane | Moyenne | 95e centile | Maximum |
+|---|---|---|---|---|
+| Durée | 1,03 s | 1,07 s | 1,48 s | 2,41 s |
+| Jetons lus | 4181 | 4270 | 4963 | 5838 |
+| Jetons écrits | 86 | 85 | 152 | 168 |
+| Coût pour 1 000 questions | 1,45 $ | 1,49 $ | 1,88 $ | 1,99 $ |
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |

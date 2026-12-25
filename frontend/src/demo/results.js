@@ -18,6 +18,34 @@ export function mrrCell({ mean, low, high }) {
   return `${decimal(mean, 3)} [${decimal(low, 3)}${SEP}${decimal(high, 3)}]`
 }
 
+/** « 1,49 $ » / “$1.49” */
+export const dollars = value => t(`${decimal(value, 2)} $`, `$${decimal(value, 2)}`)
+
+/** Durée, jetons et coût d'une question : cellules « 1,03 s », lignes de TABLEAUX.md. */
+export const USAGE_COLUMNS = [
+  ['median', t('Médiane', 'Median')],
+  ['mean', t('Moyenne', 'Mean')],
+  ['p95', t('95e centile', '95th percentile')],
+  ['max', 'Maximum'],
+].map(([key, label]) => [key, label, text => text])
+
+export const usageRow = row => ({
+  id: row.id,
+  label: row.label,
+  ...Object.fromEntries(USAGE_COLUMNS.map(([key]) => [
+    key, row.unit === ' $' ? dollars(row[key]) : decimal(row[key], row.digits) + row.unit,
+  ])),
+})
+
+/** Range les valeurs par tranches de `step`, de 0 à `max` : une liste par tranche. */
+export function bins(items, value, { step, max }) {
+  const columns = Array.from({ length: Math.round(max / step) }, () => [])
+  for (const item of items) {
+    columns[Math.min(columns.length - 1, Math.floor(value(item) / step + 1e-9))].push(item)
+  }
+  return columns
+}
+
 export const SEARCH_COLUMNS = [
   ['recall_1', t('Rappel', 'Recall') + '@1', percentCell],
   ['recall_3', t('Rappel', 'Recall') + '@3', percentCell],

@@ -147,6 +147,7 @@ def build_benchmark() -> dict:
     sources = json.loads((CORPUS_DIR / "SOURCES.json").read_text(encoding="utf-8"))
     articles = {a["file"]: a for a in sources["articles"]}
     questions = load_questions()
+    usage = bench.read_json(bench.DEMO_USAGE_FILE)
 
     searches = []
     for variant in bench.SEARCHES:
@@ -191,6 +192,9 @@ def build_benchmark() -> dict:
             for variant in bench.VARIANTS
             if q["answerable"] or variant != bench.NO_RETRIEVAL
         }
+        measured = usage["items"][q["id"]]
+        if not measured.get("error"):
+            detail["demo"] = {"ms": measured["ms"], "cost_usd": measured["cost_usd"]}
         details.append(detail)
 
     return {
@@ -211,6 +215,11 @@ def build_benchmark() -> dict:
             }
             for variant in bench.VARIANTS
         ],
+        "usage": {
+            "chat_model": usage["config"]["chat_model"].removeprefix("google/"),
+            "date": usage["config"]["date"],
+            "rows": bench.demo_usage_summary(),
+        },
         "questions": details,
     }
 

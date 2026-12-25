@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import random
 import re
 import statistics
@@ -71,6 +72,7 @@ RETRIEVAL_FILE = "retrieval.json"
 DEMO_RETRIEVAL_FILE = "demo_retrieval.json"
 DEMO_ANSWERS_FILE = "demo_answers.json"
 DEMO_JUDGEMENTS_FILE = "demo_judgements.json"
+DEMO_USAGE_FILE = "demo_usage.json"
 ANSWERS_FILE = "answers.json"
 JUDGEMENTS_FILE = "judgements.json"
 FROZEN_FILE = "frozen_answers.json"
@@ -894,10 +896,60 @@ def demo_judge_line() -> str:
     )
 
 
+# Une ligne par mesure : champ, libelle, facteur d'echelle, decimales, unite.
+USAGE_ROWS = (
+    ("ms", "Durée", 1e-3, 2, " s"),
+    ("input_tokens", "Jetons lus", 1, 0, ""),
+    ("output_tokens", "Jetons écrits", 1, 0, ""),
+    ("cost_usd", "Coût pour 1 000 questions", 1e3, 2, " $"),
+)
+
+
+def demo_usage_summary() -> list[dict[str, Any]]:
+    """Duree, jetons et cout d'une question de la demo, sans les appels en echec."""
+    data = _require(DEMO_USAGE_FILE, "evaluation/demo_answers.mjs usage")
+    items = [item for item in data["items"].values() if not item.get("error")]
+    rows = []
+    for field, label, scale, digits, unit in USAGE_ROWS:
+        values = sorted(scale * item[field] for item in items)
+        stats = {
+            "median": statistics.median(values),
+            "mean": statistics.mean(values),
+            "p95": values[math.ceil(0.95 * len(values)) - 1],
+            "max": values[-1],
+        }
+        rows.append({
+            "id": field, "label": label, "digits": digits, "unit": unit,
+            **{name: float(f"{value:.{digits}f}") for name, value in stats.items()},
+        })
+    return rows
+
+
+def demo_usage_table() -> str:
+    data = _require(DEMO_USAGE_FILE, "evaluation/demo_answers.mjs usage")
+    model = data["config"]["chat_model"].removeprefix("google/")
+    failed = sum(1 for item in data["items"].values() if item.get("error"))
+    missing = f", dont {failed} en échec, non comptées" if failed else ""
+    lines = [
+        f"**Durée et coût d'une question de la démo** (`{model}`, {len(data['items'])} questions "
+        f"posées une à une le {data['config']['date']}{missing})",
+        "",
+        "| Mesure | Médiane | Moyenne | 95e centile | Maximum |",
+        "|---|---|---|---|---|",
+    ]
+    for row in demo_usage_summary():
+        cells = [
+            f"{number(row[name], row['digits'])}{row['unit']}"
+            for name in ("median", "mean", "p95", "max")
+        ]
+        lines.append(f"| {row['label']} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def all_tables() -> str:
     return "\n\n".join([
         benchmark_tables(), demo_table(), demo_answers_line(), demo_judge_line(),
-        stability_table(), control_line(),
+        demo_usage_table(), stability_table(), control_line(),
     ])
 
 
