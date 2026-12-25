@@ -106,7 +106,7 @@ SUSPICIOUS_PATTERNS: list[str] = [
 # Flask / Server
 # ---------------------------------------------------------------------------
 
-FLASK_HOST: str = "0.0.0.0"
+FLASK_HOST: str = "127.0.0.1"  # pas d'authentification : cette machine seulement
 FLASK_PORT: int = 5000
 MAX_CHAT_HISTORY_LENGTH: int = 20
 CHAT_CONTEXT_TRAILING_MESSAGES: int = 4

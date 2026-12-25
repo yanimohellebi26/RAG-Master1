@@ -112,7 +112,7 @@ function Status({ outcome, onRetry }) {
 export default function Exchange({ question, message, pending, onRetry }) {
   const rootRef = useRef(null)
   const [chosen, setActive] = useState(null)
-  const { outcome, content, error, metadata = {}, sources = [], videos } = message
+  const { outcome, content, error, failure, metadata = {}, sources = [], videos } = message
 
   const { html, groups } = useMemo(() => {
     if (!content) return { html: '', groups: [] }
@@ -184,6 +184,7 @@ export default function Exchange({ question, message, pending, onRetry }) {
           // Le clic n'est qu'un raccourci : les repères sont de vrais boutons.
           <div className="redaction" onClick={onAnswerClick} dangerouslySetInnerHTML={markup} />
         )}
+        {failure && <p className="constat">{failure}</p>}
         {videos?.videos?.length > 0 && <ChatVideos results={videos} />}
         {outcome?.state === 'redige' && metadata.total_time > 0 && (
           <p className="signature">

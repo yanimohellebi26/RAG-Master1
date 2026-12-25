@@ -6,7 +6,7 @@ services:
     build: .
     image: rag-master1-demo
     ports:
-      - "7860:7860"
+      - "127.0.0.1:7860:7860"
     environment:
       VERTEX_API_KEY: ${VERTEX_API_KEY:-}
       VERTEX_PROJECT: ${VERTEX_PROJECT:-}

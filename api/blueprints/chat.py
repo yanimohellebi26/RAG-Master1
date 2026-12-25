@@ -33,6 +33,11 @@ PROMPT_TEMPLATE = ChatPromptTemplate.from_messages([
     ("human", "{question}"),
 ])
 
+STREAM_ERROR = (
+    "La réponse n'a pas pu être terminée : la recherche ou le modèle ne répond pas. "
+    "Réessayez dans un instant."
+)
+
 # ---------------------------------------------------------------------------
 # Video intent detection
 # ---------------------------------------------------------------------------
@@ -80,11 +85,14 @@ def detect_video_intent(question: str) -> str | None:
 @chat_bp.route("/chat", methods=["POST"])
 def chat() -> Response:
     """Stream a RAG-augmented chat response via SSE."""
-    data: dict[str, Any] | None = request.json
-    if not data:
+    data: Any = request.json
+    if not data or not isinstance(data, dict):
         return jsonify({"error": "Requete invalide"}), 400
 
-    question = data.get("question", "").strip()
+    question = data.get("question", "")
+    if not isinstance(question, str):
+        return jsonify({"error": "Question doit être une chaîne de caractères"}), 400
+    question = question.strip()
     is_valid, error_msg = validate_question(question)
     if not is_valid:
         return jsonify({"error": error_msg}), 400
@@ -245,8 +253,17 @@ def chat() -> Response:
         if use_history:
             svc.append_exchange(question, full_response)
 
+    def generate_or_report():
+        """Une panne en cours de flux arrive au client comme un événement, pas comme une coupure."""
+        try:
+            yield from generate()
+        except Exception:
+            logger.exception("Chat stream failed")
+            error_payload = {"type": "error", "message": STREAM_ERROR}
+            yield f"data: {json.dumps(error_payload, ensure_ascii=False)}\n\n"
+
     return Response(
-        stream_with_context(generate()),
+        stream_with_context(generate_or_report()),
         mimetype="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

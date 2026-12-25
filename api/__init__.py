@@ -9,8 +9,9 @@ Usage:
 import logging
 import os
 import secrets
+from urllib.parse import urlsplit
 
-from flask import Flask
+from flask import Flask, jsonify, request
 
 from api.demo import init_demo_mode, is_demo_mode
 from api.services.rag import rag_service
@@ -25,6 +26,22 @@ from api.blueprints.google_drive import gdrive_bp
 from api.blueprints.gmail import gmail_bp
 
 logger = logging.getLogger(__name__)
+
+
+def _origin_allowed(origin: str, demo: bool) -> bool:
+    """True si la page qui appelle l'API est l'application elle-même.
+
+    En local, comparer à l'hôte demandé ne suffirait pas : un autre site peut faire
+    pointer son propre nom vers cette machine.
+    """
+    if origin == os.getenv("CORS_ORIGIN", ""):
+        return True
+    try:
+        parts = urlsplit(origin)
+        local = parts.hostname in ("localhost", "127.0.0.1", "::1")
+    except ValueError:
+        return False
+    return local or (demo and parts.netloc == request.host)
 
 
 def create_app() -> Flask:
@@ -56,8 +73,17 @@ def create_app() -> Flask:
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         return response
 
-    # -- Public demo restrictions (DEMO_MODE=1) -----------------------------
     demo = is_demo_mode()
+
+    # -- Requests sent by another website's page ----------------------------
+    @app.before_request
+    def refuse_foreign_origins():
+        origin = request.headers.get("Origin")
+        if origin and request.path.startswith("/api/") and not _origin_allowed(origin, demo):
+            return jsonify({"error": "Origine refusée : cette API ne répond qu'à son interface."}), 403
+        return None
+
+    # -- Public demo restrictions (DEMO_MODE=1) -----------------------------
     if demo:
         init_demo_mode(app)
 

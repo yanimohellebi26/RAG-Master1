@@ -22,11 +22,14 @@ app = create_app()
 
 if __name__ == "__main__":
     debug = os.getenv("FLASK_DEBUG", "0").lower() in ("1", "true", "yes")
+    host = os.getenv("FLASK_HOST") or FLASK_HOST
     separator = "=" * 55
     print(separator)
     print("  RAG Master 1 - Interface Web")
     print(f"  http://localhost:{FLASK_PORT}")
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print(f"  ATTENTION : ouvert au réseau ({host}), sans authentification")
     if debug:
         print("  WARNING: Debug mode is ON — do not use in production")
     print(separator)
-    app.run(debug=debug, host=FLASK_HOST, port=FLASK_PORT)
+    app.run(debug=debug, host=host, port=FLASK_PORT)

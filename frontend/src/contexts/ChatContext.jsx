@@ -121,6 +121,14 @@ export function ChatProvider({ children }) {
               }
               return next
             })
+          } else if (data.type === 'error') {
+            // Panne en cours de réponse : le texte déjà reçu reste affiché.
+            setMessages(prev => {
+              if (!prev[assistantIndex]) return prev
+              const next = [...prev]
+              next[assistantIndex] = { ...next[assistantIndex], failure: data.message }
+              return next
+            })
           } else if (data.type === 'videos') {
             setMessages(prev => {
               const next = [...prev]
