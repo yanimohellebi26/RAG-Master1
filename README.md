@@ -62,7 +62,7 @@ Gemini 3.5 Flash (Vertex AI)  GitHub Copilot SDK
 
 ## Prerequis
 
-- Python 3.10+
+- Python 3.11+
 - Node.js 18+ (pour le frontend React)
 - Une clé LLM : Gemini via Vertex AI (clé en mode express + identifiant du projet Google
   Cloud) ou OpenAI ([obtenir une cle](https://platform.openai.com/api-keys))
@@ -150,6 +150,13 @@ cd frontend && npm ci && npm run dev
 Ouvrir http://localhost:5173. Variante sans serveur Node : `cd frontend && npm run build`,
 puis Flask sert l'interface compilée sur http://localhost:5000.
 
+L'application complète n'a pas d'authentification : elle écoute sur `127.0.0.1` et son API refuse les
+requêtes envoyées par la page d'un autre site. `FLASK_HOST` permet de l'ouvrir à un réseau de
+confiance ; `CORS_ORIGIN` doit alors contenir l'adresse tapée dans le navigateur.
+
+`requirements.txt` fige toutes les versions, celles que la CI et l'image Docker installent. Les
+dépendances directes sont dans `requirements.in`, avec la commande qui régénère le fichier.
+
 ## Structure du projet
 
 ```
@@ -189,8 +196,9 @@ web_app.py             # Serveur Flask
 python -m pytest -q
 ```
 
-Sans clé, la suite tourne entièrement hors ligne (89 tests) : BM25, indexation, un parcours
-de bout en bout du corpus d'exemple à `POST /api/chat` avec des modèles factices, mode démo,
+Sans clé, la suite tourne entièrement hors ligne (101 tests) : BM25, indexation, un parcours
+de bout en bout du corpus d'exemple à `POST /api/chat` avec des modèles factices, pannes en cours
+de réponse, origine des requêtes, mode démo,
 export de la démo,
 notation de l'évaluation, connecteurs, serveur MCP appelé par le client du SDK officiel, et
 accord entre les tableaux de ce README et les résultats bruts. Les 13 tests qui appellent un LLM
@@ -372,6 +380,7 @@ connectors:
 | `LLM_PROVIDER` | `openai` ou `vertex` si les deux clés sont présentes | Non | `vertex` |
 | `FLASK_SECRET_KEY` | Secret Flask sessions | Non | Auto-genere |
 | `FLASK_ENV` | Environnement | Non | development |
+| `FLASK_HOST` | Adresse d'écoute de `web_app.py` ; l'application n'a pas d'authentification | Non | `127.0.0.1` |
 | `RAG_COURSES_DIR` | Dossier des documents à indexer | Non | `courses_dir` de `config.yaml` (`./Master1`) |
 | `RAG_CHROMA_DIR` | Dossier de la base ChromaDB | Non | `chroma_dir` de `config.yaml` (`./chroma_db`) |
 | `DEMO_MODE` | Mode démo public (voir « Démo et déploiement ») | Non | désactivé |
@@ -397,6 +406,8 @@ des 82 articles du banc d'essai.
   n'existent pas. Si le cours ne contient pas la réponse, le modèle le signale et la page l'affiche.
 - **Limites** : 20 questions par heure et par adresse IP, 400 par jour. Les compteurs sont en mémoire,
   donc propres à chaque instance de la fonction : ce sont des ordres de grandeur.
+- **Suivi** : chaque question laisse une ligne dans les journaux Vercel (durée, jetons et coût de la
+  rédaction, sans la question ni l'adresse du visiteur).
 - **Sans modèle** (limite atteinte, panne) : la page affiche les trois passages les mieux classés,
   avec la phrase la plus proche de la question surlignée. Si le serveur entier est injoignable, le
   classement par les mots suffit.
