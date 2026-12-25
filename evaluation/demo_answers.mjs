@@ -7,6 +7,11 @@
  * Écrit evaluation/results/demo_answers.json (80 embeddings et 80 réponses de
  * Gemini Flash-Lite, quelques centimes). Le tableau est ensuite produit par
  * `python -m evaluation.benchmark report`.
+ *
+ *     node --env-file=.env evaluation/demo_answers.mjs usage
+ *
+ * mesure la durée et le coût de chaque question, une à la fois, dans
+ * evaluation/results/demo_usage.json, sans toucher aux réponses déjà notées.
  */
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -56,17 +61,24 @@ async function record({ id, question }) {
   }
 }
 
-// Appels simultanés : bien en dessous du seuil où Vertex répond 429.
-const WORKERS = 8
+async function measure({ id, question }) {
+  const { search, usage, reason } = await ask(question, id)
+  return usage ? { search, ...usage } : { error: reason ?? 'aucun passage' }
+}
+
+const usageOnly = process.argv[2] === 'usage'
+const [file, run] = usageOnly ? ['demo_usage.json', measure] : ['demo_answers.json', record]
+// Appels simultanés : bien en dessous du seuil où Vertex répond 429. Une seule
+// question à la fois pour les durées, comme un visiteur isolé.
+const WORKERS = usageOnly ? 1 : 8
 const results = new Map()
 const queue = [...questions]
 await Promise.all(Array.from({ length: WORKERS }, async () => {
-  for (let q = queue.shift(); q; q = queue.shift()) results.set(q.id, await record(q))
+  for (let q = queue.shift(); q; q = queue.shift()) results.set(q.id, await run(q))
 }))
 const items = Object.fromEntries(questions.map(({ id }) => [id, results.get(id)]))
-writeFileSync(
-  here('results/demo_answers.json'),
-  `${JSON.stringify({ config: { chat_model: `google/${model()}` }, items }, null, 1)}\n`,
-)
-console.log(`demo_answers.json : ${questions.length} questions, ` +
+const config = { chat_model: `google/${model()}` }
+if (usageOnly) config.date = new Date().toISOString().slice(0, 10)
+writeFileSync(here(`results/${file}`), `${JSON.stringify({ config, items }, null, 1)}\n`)
+console.log(`${file} : ${questions.length} questions, ` +
   `${Object.values(items).filter(i => i.error).length} en échec`)

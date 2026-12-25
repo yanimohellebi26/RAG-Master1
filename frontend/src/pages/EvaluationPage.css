@@ -149,6 +149,70 @@
   transform: translateX(-50%);
 }
 
+.evaluation-usage {
+  margin: 24px 0 32px;
+}
+
+/* Les deux graphiques côte à côte partagent la ligne de base. */
+.evaluation-usage .intervalles {
+  display: flex;
+  flex-direction: column;
+}
+
+.points {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: flex-end;
+  min-height: 160px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--encre-2);
+}
+
+.points-tranche {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.points-tranche span {
+  width: 100%;
+  max-width: 12px;
+  padding: 1px;
+}
+
+.points-tranche span::before {
+  content: '';
+  display: block;
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.points-tranche span:hover::before {
+  background: var(--rouge);
+}
+
+.points-axe {
+  position: relative;
+  height: 24px;
+}
+
+.points-axe span {
+  position: absolute;
+  font-size: 13px;
+  color: var(--encre-2);
+  transform: translateX(-50%);
+}
+
+.points-axe span:first-child {
+  transform: none;
+}
+
+.points-axe span:last-child {
+  transform: translateX(-100%);
+}
+
 .tableau {
   margin: 16px 0 24px;
   overflow-x: auto;

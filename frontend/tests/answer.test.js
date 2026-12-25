@@ -119,7 +119,7 @@ test('modèle en panne : pas de réponse, mais les classements', async () => {
 
 test('chaque question laisse une ligne de journal : durée, jetons, coût, et rien du visiteur', async () => {
   fakeVertex({ usage: { prompt_tokens: 2000, completion_tokens: 400, total_tokens: 2400 } })
-  await call({ question: 'complexité du tri fusion' }, { ip: '10.9.9.9' })
+  const { payload } = await call({ question: 'complexité du tri fusion' }, { ip: '10.9.9.9' })
   assert.equal(logs.length, 1)
   assert.doesNotMatch(logs[0], /tri fusion|10\.9\.9\.9/)
   const { ms, ...line } = JSON.parse(logs[0])
@@ -128,6 +128,7 @@ test('chaque question laisse une ligne de journal : durée, jetons, coût, et ri
     event: 'question', model: 'gemini-3.5-flash-lite', search: 'semantic', answered: true,
     in_corpus: true, input_tokens: 2000, output_tokens: 400, cost_usd: 0.0016,
   })
+  assert.deepEqual(payload.usage, { ms, input_tokens: 2000, output_tokens: 400, cost_usd: 0.0016 })
   fakeVertex({ chat: false })
   await call({ question: 'complexité du tri fusion' })
   assert.equal(JSON.parse(logs[1]).answered, false)

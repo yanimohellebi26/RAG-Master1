@@ -10,7 +10,7 @@ import { LANG, ordinal, t } from '../i18n.js'
 import React, { useEffect, useState } from 'react'
 import benchmark from '../demo/data/benchmark.json'
 import { subject } from '../app/subjects'
-import { ANSWER_COLUMNS, SEARCH_COLUMNS, decimal, percent, percentCell } from '../demo/results'
+import { ANSWER_COLUMNS, SEARCH_COLUMNS, USAGE_COLUMNS, bins, decimal, dollars, percent, percentCell, usageRow } from '../demo/results'
 import { DEMO_OFFLINE, REPO_URL } from '../demo/flags'
 import { fetchLatestEval, runEvaluation } from '../services/api'
 import './EvaluationPage.css'
@@ -27,6 +27,12 @@ const ROWS_EN = {
   similarite: 'Semantic, plain similarity',
   hybride: 'Hybrid (BM25 + MMR)',
   sans_recherche: 'LLM without search',
+}
+const USAGE_EN = {
+  ms: 'Duration',
+  input_tokens: 'Tokens read',
+  output_tokens: 'Tokens written',
+  cost_usd: 'Cost of 1,000 questions',
 }
 const COMPARED = ['semantique', 'hybride', 'bm25']
 const TICKS = [0, 25, 50, 75, 100]
@@ -61,6 +67,40 @@ function Intervals({ title, note, rows }) {
             {TICKS.map(t => <span key={t} style={{ left: `${t}%` }}>{t}</span>)}
           </span>
         </div>
+      </div>
+    </figure>
+  )
+}
+
+const seconds = q => q.demo.ms / 1000
+const perThousand = q => q.demo.cost_usd * 1000
+const measured = benchmark.questions.filter(q => q.demo)
+const usage = Object.fromEntries(benchmark.usage.rows.map(r => [r.id, r]))
+const usageDate = new Date(benchmark.usage.date)
+  .toLocaleDateString(t('fr-FR', 'en-GB'), { dateStyle: 'long', timeZone: 'UTC' })
+const SCALE = { step: 0.1, max: 2.5 }
+
+/** Un point par question, empilé dans sa tranche de 0,1. */
+function Dots({ title, note, value, format }) {
+  return (
+    <figure className="intervalles">
+      <figcaption>
+        <h3>{title}</h3>
+        <p>{note}</p>
+      </figcaption>
+      <div className="points" role="img" aria-label={`${title}. ${note}`}>
+        {bins(measured, value, SCALE).map((column, i) => (
+          <span key={i} className="points-tranche">
+            {column.map(q => (
+              <span key={q.id} title={`${q.question}\n${format(value(q))}`} />
+            ))}
+          </span>
+        ))}
+      </div>
+      <div className="points-axe" aria-hidden="true">
+        {[0, 0.5, 1, 1.5, 2, 2.5].map(v => (
+          <span key={v} style={{ left: `${100 * v / SCALE.max}%` }}>{decimal(v)}</span>
+        ))}
       </div>
     </figure>
   )
@@ -148,6 +188,15 @@ function Question({ q }) {
             {Object.entries(q.grades)
               .map(([id, g]) => `${NAMES[id]}${t(' : ', ': ')}${g == null ? t('non mesuré', 'not measured') : g ? t('l’assistant le dit', 'the assistant says so') : t('l’assistant ne le dit pas', 'the assistant does not say so')}`)
               .join('. ')}.
+          </p>
+        )}
+        {q.demo && (
+          <p>
+            <strong>{t('Dans la démo.', 'In the demo.')}</strong>{' '}
+            {t(
+              `Réponse en ${decimal(seconds(q), 2)} s, ${dollars(perThousand(q))} pour 1\u00a0000 questions semblables.`,
+              `Answered in ${decimal(seconds(q), 2)} s, ${dollars(perThousand(q))} for 1,000 similar questions.`,
+            )}
           </p>
         )}
       </div>
@@ -249,6 +298,40 @@ export default function EvaluationPage() {
           {t(
             `Rappel@k : part des questions dont le bon passage est dans les k premiers. MRR : moyenne de 1/rang. L’absence signalée porte sur les ${benchmark.unanswerable} questions sans réponse dans le corpus.`,
             `Recall@k: share of questions whose right passage is in the first k. MRR: average of 1/rank. Absence reported covers the ${benchmark.unanswerable} questions the corpus cannot answer.`,
+          )}
+        </p>
+
+        <h2>{t('Durée et coût d’une question', 'Time and cost of a question')}</h2>
+        <p>
+          {t(
+            `Les mêmes ${measured.length} questions, posées une à une à la fonction qui répond dans la démo : elle cherche les passages, puis ${benchmark.usage.chat_model} rédige. Chaque point est une question.`,
+            `The same ${measured.length} questions, put one at a time to the function that answers in the demo: it searches the passages, then ${benchmark.usage.chat_model} writes. Each dot is one question.`,
+          )}
+        </p>
+        <div className="evaluation-figures evaluation-usage">
+          <Dots
+            title={t('Temps de réponse', 'Response time')}
+            note={t(`En secondes. Médiane : ${decimal(usage.ms.median, 2)} s`, `In seconds. Median: ${decimal(usage.ms.median, 2)} s`)}
+            value={seconds}
+            format={v => `${decimal(v, 2)} s`}
+          />
+          <Dots
+            title={t('Coût de 1\u00a0000 questions semblables', 'Cost of 1,000 similar questions')}
+            note={t(`En dollars. Moyenne : ${dollars(usage.cost_usd.mean)}`, `In US dollars. Average: ${dollars(usage.cost_usd.mean)}`)}
+            value={perThousand}
+            format={dollars}
+          />
+        </div>
+        <Table
+          caption={t('Par question, sauf la dernière ligne', 'Per question, except the last row')}
+          first={t('Mesure', 'Measure')}
+          columns={USAGE_COLUMNS}
+          rows={benchmark.usage.rows.map(r => ({ ...usageRow(r), label: t(r.label, USAGE_EN[r.id]) }))}
+        />
+        <p>
+          {t(
+            `Mesuré le ${usageDate} depuis un ordinateur personnel. En ligne s’ajoutent le trajet entre votre navigateur et le serveur, et le réveil de la fonction après une pause. Le coût est celui de la rédaction, au tarif Vertex AI de décembre 2026 ; l’embedding de la question n’est pas compté. Chaque question posée en ligne laisse les mêmes mesures dans les journaux du serveur, sans son texte.`,
+            `Measured on ${usageDate} from a personal computer. Online, add the trip between your browser and the server, and the time the function takes to wake after a pause. The cost covers writing the answer, at Vertex AI prices of December 2026; embedding the question is not counted. Every question asked online leaves the same measurements in the server logs, without its text.`,
           )}
         </p>
 

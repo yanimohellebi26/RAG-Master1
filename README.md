@@ -277,6 +277,15 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 **Fidélité des réponses de la démo** (juge `gemini-3.8-flash`) : 100,0 % avec la consigne du banc d'essai (n = 60). Avec une consigne plus sévère, qui refuse toute information absente des 5 passages, 59 réponses sur 60 sont entièrement appuyées. Contrôle : 30 des mêmes réponses, jugées avec les passages d'une autre question, obtiennent 0,0 %.
 
+**Durée et coût d'une question de la démo** (`gemini-3.5-flash-lite`, 80 questions posées une à une le 2026-12-25)
+
+| Mesure | Médiane | Moyenne | 95e centile | Maximum |
+|---|---|---|---|---|
+| Durée | 1,03 s | 1,07 s | 1,48 s | 2,41 s |
+| Jetons lus | 4181 | 4270 | 4963 | 5838 |
+| Jetons écrits | 86 | 85 | 152 | 168 |
+| Coût pour 1 000 questions | 1,45 $ | 1,49 $ | 1,88 $ | 1,99 $ |
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |
@@ -291,6 +300,10 @@ Les réponses de la démo ont servi à régler son prompt : la première version
 répondre à 7 des 60 questions, et la consigne a été reformulée une fois. Le 60 sur 60 est donc
 mesuré sur les questions qui ont servi au réglage ; sur d'autres, il peut être plus bas. La
 fidélité est mesurée sur ces mêmes réponses, avec un juge Gemini : la même réserve s'applique.
+
+Durée et coût sont mesurés depuis un poste personnel, sans le trajet entre le visiteur et le serveur
+ni le démarrage à froid de la fonction. Le coût est celui de la rédaction ; l'embedding de la question
+n'est pas compté.
 
 - **Rappel@k** : part des questions dont le passage annoté est dans les k premiers résultats.
   **MRR** : moyenne de 1 / rang de ce passage.
@@ -407,7 +420,8 @@ des 82 articles du banc d'essai.
 - **Limites** : 20 questions par heure et par adresse IP, 400 par jour. Les compteurs sont en mémoire,
   donc propres à chaque instance de la fonction : ce sont des ordres de grandeur.
 - **Suivi** : chaque question laisse une ligne dans les journaux Vercel (durée, jetons et coût de la
-  rédaction, sans la question ni l'adresse du visiteur).
+  rédaction, sans la question ni l'adresse du visiteur), et la réponse de l'API donne ces mêmes
+  mesures dans `usage`. La page Évaluation montre leur répartition sur les 80 questions.
 - **Sans modèle** (limite atteinte, panne) : la page affiche les trois passages les mieux classés,
   avec la phrase la plus proche de la question surlignée. Si le serveur entier est injoignable, le
   classement par les mots suffit.
@@ -421,6 +435,7 @@ Les textes viennent de Wikipédia, sous licence CC BY-SA 4.0 ; chaque passage re
 python -m evaluation.demo_search vectors   # vecteurs des passages (clé Vertex)
 python -m evaluation.demo_search measure   # rappel des deux recherches (clé Vertex)
 node --env-file=.env evaluation/demo_answers.mjs   # les 80 questions, sans juge (clé Vertex)
+node --env-file=.env evaluation/demo_answers.mjs usage   # leur durée et leur coût (clé Vertex)
 python -m evaluation.benchmark report      # tableaux de ce README
 python -m scripts.export_demo              # corpus, exemples et résultats lus par l'interface
 npm --prefix frontend run preview:demo     # essai local sur http://localhost:4173, après build:demo
