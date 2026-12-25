@@ -16,9 +16,10 @@ const bytes = Buffer.from(check.query_float32, 'base64')
 const VECTOR = Array.from({ length: bytes.length / 4 }, (_, i) => bytes.readFloatLE(4 * i))
 
 let sent
+let logs
 let visitor = 0
 
-function fakeVertex({ content = 'En O(n log n) [1.1].', embedding = true, chat = true } = {}) {
+function fakeVertex({ content = 'En O(n log n) [1.1].', embedding = true, chat = true, usage } = {}) {
   sent = []
   globalThis.fetch = async (url, init) => {
     sent.push({ url, init, body: JSON.parse(init.body) })
@@ -28,7 +29,7 @@ function fakeVertex({ content = 'En O(n log n) [1.1].', embedding = true, chat =
         : { ok: false, status: 500 }
     }
     return chat
-      ? { ok: true, json: async () => ({ choices: [{ message: { content } }] }) }
+      ? { ok: true, json: async () => ({ choices: [{ message: { content } }], usage }) }
       : { ok: false, status: 503 }
   }
 }
@@ -49,6 +50,8 @@ beforeEach(() => {
   process.env.VERTEX_PROJECT = 'projet'
   delete process.env.GEMINI_MODEL
   console.error = () => {}
+  logs = []
+  console.log = line => logs.push(line)
   fakeVertex()
 })
 
@@ -112,6 +115,22 @@ test('modèle en panne : pas de réponse, mais les classements', async () => {
   assert.equal(payload.answer, null)
   assert.equal(payload.reason, 'modele')
   assert.equal(payload.semantic.length, 10)
+})
+
+test('chaque question laisse une ligne de journal : durée, jetons, coût, et rien du visiteur', async () => {
+  fakeVertex({ usage: { prompt_tokens: 2000, completion_tokens: 400, total_tokens: 2400 } })
+  await call({ question: 'complexité du tri fusion' }, { ip: '10.9.9.9' })
+  assert.equal(logs.length, 1)
+  assert.doesNotMatch(logs[0], /tri fusion|10\.9\.9\.9/)
+  const { ms, ...line } = JSON.parse(logs[0])
+  assert.ok(ms >= 0)
+  assert.deepEqual(line, {
+    event: 'question', model: 'gemini-3.5-flash-lite', search: 'semantic', answered: true,
+    in_corpus: true, input_tokens: 2000, output_tokens: 400, cost_usd: 0.0016,
+  })
+  fakeVertex({ chat: false })
+  await call({ question: 'complexité du tri fusion' })
+  assert.equal(JSON.parse(logs[1]).answered, false)
 })
 
 test('le filtre par matière vaut pour les deux recherches', async () => {

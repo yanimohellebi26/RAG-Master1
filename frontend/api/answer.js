@@ -42,6 +42,9 @@ export const PASSAGES = 5
 const EMBED_TIMEOUT = 6_000
 const ANSWER_TIMEOUT = 18_000
 const NOT_IN_CORPUS = 'HORS_CORPUS'
+// Dollars par million de jetons (entrée, sortie), tarif global de Vertex AI en décembre 2026 :
+// https://cloud.google.com/vertex-ai/generative-ai/pricing
+const PRICES = { 'gemini-3.5-flash-lite': [0.3, 2.5], 'gemini-3.5-flash': [1.5, 9] }
 
 const hit = createLimiter({ perHour: LIMIT_PER_HOUR, perDay: LIMIT_PER_DAY })
 
@@ -131,9 +134,28 @@ async function write(question, positions, env, lang) {
       { role: 'user', content: `${buildContext(positions)}\n\nQuestion : ${question}` },
     ],
   }, ANSWER_TIMEOUT, env)
+  const usage = usageOf(name, data.usage)
   const content = data.choices?.[0]?.message?.content?.trim()
-  if (!content) throw new Error('réponse vide')
-  return readAnswer(content, positions)
+  if (!content) throw Object.assign(new Error('réponse vide'), { usage })
+  return { result: readAnswer(content, positions), usage }
+}
+
+function usageOf(name, usage = {}) {
+  const input = usage.prompt_tokens ?? null
+  // Le total compte aussi la réflexion éventuelle, facturée comme la sortie.
+  const output = usage.total_tokens ? usage.total_tokens - (input ?? 0) : usage.completion_tokens ?? null
+  const price = PRICES[name]
+  const known = price && input !== null && output !== null
+  return {
+    input_tokens: input,
+    output_tokens: output,
+    cost_usd: known ? Number(((input * price[0] + output * price[1]) / 1e6).toFixed(6)) : null,
+  }
+}
+
+/** Une ligne par question dans les journaux Vercel, sans la question ni l'adresse du visiteur. */
+function logQuestion(started, details) {
+  console.log(JSON.stringify({ event: 'question', ms: Date.now() - started, ...details }))
 }
 
 const rounded = results => results.map(r => ({ index: r.index, score: Number(r.score.toFixed(4)) }))
@@ -160,6 +182,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error, reason: reached })
   }
 
+  const started = Date.now()
   const bm25 = bm25Search(index, question, { k: RANKING, subjects })
   let semantic = []
   try {
@@ -179,10 +202,14 @@ export default async function handler(req, res) {
   }
   if (!passages.length) return res.status(200).json({ answer: null, in_corpus: false, ...found })
 
+  const log = { model: found.model, search: found.search }
   try {
-    return res.status(200).json({ ...(await write(question, passages, env, body.lang)), ...found })
+    const { result, usage } = await write(question, passages, env, body.lang)
+    logQuestion(started, { ...log, answered: true, in_corpus: result.in_corpus, ...usage })
+    return res.status(200).json({ ...result, ...found })
   } catch (error) {
     console.error('rédaction :', error.message)
+    logQuestion(started, { ...log, answered: false, ...error.usage })
     return res.status(200).json({ answer: null, in_corpus: null, reason: 'modele', ...found })
   }
 }
