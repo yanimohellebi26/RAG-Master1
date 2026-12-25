@@ -6,6 +6,8 @@
  * les joint sur grand écran. Avec l'API Flask, la marge liste les sources.
  */
 
+import { t } from '../../../i18n.js'
+import { decimal } from '../../../demo/results'
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
@@ -21,10 +23,10 @@ const MODELS = {
 }
 
 const FAILURES = {
-  heure: 'Vous avez posé 20 questions en une heure, la limite de la démo. Le modèle répondra de nouveau dans l’heure.',
-  jour: 'La démo a atteint sa limite de questions pour aujourd’hui. Le modèle répondra de nouveau demain.',
-  modele: 'Le modèle n’a pas répondu.',
-  panne: 'Le serveur de la démo n’a pas répondu.',
+  heure: t('Vous avez posé 20 questions en une heure, la limite de la démo. Le modèle répondra de nouveau dans l’heure.', 'You have asked 20 questions in an hour, the limit of this demo. The model will answer again within the hour.'),
+  jour: t('La démo a atteint sa limite de questions pour aujourd’hui. Le modèle répondra de nouveau demain.', 'The demo has reached its question limit for today. The model will answer again tomorrow.'),
+  modele: t('Le modèle n’a pas répondu.', 'The model did not answer.'),
+  panne: t('Le serveur de la démo n’a pas répondu.', 'The demo server did not answer.'),
 }
 
 function render(text) {
@@ -32,7 +34,7 @@ function render(text) {
   return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } })
 }
 
-const seconds = value => `${value.toFixed(1).replace('.', ',')} s`
+const seconds = value => `${decimal(value)} s`
 
 /** Trait entre la phrase surlignée de la marge et celle de la réponse. */
 function useThread(rootRef, active, notes) {
@@ -71,7 +73,7 @@ function useThread(rootRef, active, notes) {
 function Waiting() {
   return (
     <div className="attente" role="status">
-      <p>Recherche des passages, puis rédaction de la réponse</p>
+      <p>{t('Recherche des passages, puis rédaction de la réponse', 'Finding the passages, then writing the answer')}</p>
       <span className="attente-trait" aria-hidden="true" />
       <span className="attente-trait" aria-hidden="true" />
       <span className="attente-trait" aria-hidden="true" />
@@ -81,12 +83,12 @@ function Waiting() {
 
 function Status({ outcome, onRetry }) {
   if (outcome.state === 'absent') {
-    return <p className="constat">Le cours ne répond pas à cette question.</p>
+    return <p className="constat">{t('Le cours ne répond pas à cette question.', 'The course does not answer this question.')}</p>
   }
   if (outcome.state === 'vide') {
     return (
       <p className="constat">
-        Aucun passage ne correspond. Essayez avec d’autres mots, ou dans toutes les matières.
+        {t('Aucun passage ne correspond. Essayez avec d’autres mots, ou dans toutes les matières.', 'No passage matches. Try other words, or search all subjects.')}
       </p>
     )
   }
@@ -96,11 +98,12 @@ function Status({ outcome, onRetry }) {
     <>
       <p className="constat">{FAILURES[outcome.reason] || FAILURES.panne}</p>
       <p>
-        Voici les passages les mieux classés {outcome.semantic ? 'par le sens' : 'par les mots de la question'},
-        avec la phrase la plus proche surlignée.
+        {t('Voici les passages les mieux classés', 'Here are the passages ranked highest')}{' '}
+        {outcome.semantic ? t('par le sens', 'by meaning') : t('par les mots de la question', 'by the words of the question')}
+        {t(', avec la phrase la plus proche surlignée.', ', with the closest sentence highlighted.')}
       </p>
       {retry && (
-        <button type="button" className="btn btn-secondary" onClick={onRetry}>Réessayer</button>
+        <button type="button" className="btn btn-secondary" onClick={onRetry}>{t('Réessayer', 'Try again')}</button>
       )}
     </>
   )
@@ -184,7 +187,7 @@ export default function Exchange({ question, message, pending, onRetry }) {
         {videos?.videos?.length > 0 && <ChatVideos results={videos} />}
         {outcome?.state === 'redige' && metadata.total_time > 0 && (
           <p className="signature">
-            {MODELS[outcome.model] || outcome.model}, en {seconds(metadata.total_time)}
+            {MODELS[outcome.model] || outcome.model}, {t('en', 'in')} {seconds(metadata.total_time)}
           </p>
         )}
         {!outcome && metadata.total_time > 0 && (

@@ -10,6 +10,7 @@
  *    elle ne répond pas (quota, panne, réseau), les passages de BM25 restent.
  */
 
+import { LANG } from '../i18n'
 import corpus from './data/corpus.json'
 import config from './data/config.json'
 import { bm25Search, prepareIndex } from './bm25'
@@ -29,7 +30,7 @@ async function askServer(question, subjects) {
     const response = await fetch('/api/answer', {
       method: 'POST',
       headers: JSON_HEADERS,
-      body: JSON.stringify({ question, subjects }),
+      body: JSON.stringify({ question, subjects, lang: LANG }),
       signal: AbortSignal.timeout(28_000),
     })
     const data = await response.json()

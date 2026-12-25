@@ -7,6 +7,8 @@
  * note. Une phrase ne franchit jamais la limite d'un paragraphe ou d'une puce.
  */
 
+import { t } from '../i18n.js'
+
 const BLOCK = /^<\/?(?:p|li|ul|ol|h[1-6]|blockquote|pre|table|thead|tbody|tr|td|th|div|br)\b/i
 const MARKS = /\s*((?:\[\d+\.\d+\]\s*)+)/
 const ONE = /\[(\d+)\.(\d+)\]/g
@@ -19,7 +21,7 @@ function buttons(marks, group) {
   return [...byNote]
     .map(([note, sentences]) =>
       `<button type="button" class="repere" data-group="${group}" data-note="${note}" ` +
-      `data-sentences="${sentences.join(' ')}" aria-label="Voir le passage ${note}">${note}</button>`)
+      `data-sentences="${sentences.join(' ')}" aria-label="${t('Voir le passage', 'Show passage')} ${note}">${note}</button>`)
     .join('')
 }
 

@@ -4,6 +4,7 @@
  * Chaque page s'affiche dans <Outlet />. Pour ajouter une page, compléter LINKS.
  */
 
+import { otherLanguage, t } from '../../../i18n.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Moon, SlidersHorizontal, Sun } from 'lucide-react'
@@ -14,7 +15,7 @@ import './Layout.css'
 
 const LINKS = [
   { to: '/', label: 'Questions', end: true },
-  { to: '/evaluation', label: 'Évaluation' },
+  { to: '/evaluation', label: t('Évaluation', 'Evaluation') },
   // YouTube, Drive et Gmail demandent un serveur : absents de la démo.
   ...(DEMO_OFFLINE ? [] : [
     { to: '/youtube', label: 'YouTube' },
@@ -42,7 +43,7 @@ export default function Layout() {
   }, [panelOpen])
 
   const filtered = settings.subjects.length
-  const nextTheme = theme === 'dark' ? 'clair' : 'sombre'
+  const nextTheme = theme === 'dark' ? t('clair', 'light') : t('sombre', 'dark')
 
   return (
     <div className="app">
@@ -54,6 +55,11 @@ export default function Layout() {
           ))}
         </nav>
         <div className="entete-actions">
+          {DEMO_OFFLINE && (
+            <a className="entete-bouton" href={otherLanguage()} lang={t('en', 'fr')} hrefLang={t('en', 'fr')} aria-label={t('English', 'Français')}>
+              {t('EN', 'FR')}
+            </a>
+          )}
           {onChat && (
             <button
               ref={toggleRef}
@@ -62,14 +68,14 @@ export default function Layout() {
               onClick={() => setPanelOpen(open => !open)}
               aria-expanded={panelOpen}
               aria-controls="panneau"
-              aria-label="Matières et réglages"
+              aria-label={t('Matières et réglages', 'Subjects and settings')}
             >
               <SlidersHorizontal size={18} aria-hidden="true" />
-              <span className="entete-bouton-texte">Matières</span>
+              <span className="entete-bouton-texte">{t('Matières', 'Subjects')}</span>
               {filtered > 0 && <span className="entete-compte">{filtered}</span>}
             </button>
           )}
-          <button type="button" className="entete-bouton" onClick={toggleTheme} aria-label={`Passer en thème ${nextTheme}`}>
+          <button type="button" className="entete-bouton" onClick={toggleTheme} aria-label={t(`Passer en thème ${nextTheme}`, `Switch to the ${nextTheme} theme`)}>
             {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
         </div>

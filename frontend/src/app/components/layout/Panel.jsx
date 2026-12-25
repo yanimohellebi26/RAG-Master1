@@ -2,6 +2,7 @@
  * Panel : filtre par matière et, hors démo, réglages du pipeline RAG.
  */
 
+import { t } from '../../../i18n.js'
 import React from 'react'
 import { X } from 'lucide-react'
 import { useApp } from '../../../contexts/AppContext'
@@ -74,10 +75,10 @@ export default function Panel({ onClose }) {
   })
 
   return (
-    <aside id="panneau" className="panneau" aria-label="Matières et réglages">
+    <aside id="panneau" className="panneau" aria-label={t('Matières et réglages', 'Subjects and settings')}>
       <div className="panneau-tete">
-        <h2>Chercher dans</h2>
-        <button type="button" className="entete-bouton" onClick={onClose} aria-label="Fermer le panneau">
+        <h2>{t('Chercher dans', 'Search in')}</h2>
+        <button type="button" className="entete-bouton" onClick={onClose} aria-label={t('Fermer le panneau', 'Close the panel')}>
           <X size={18} aria-hidden="true" />
         </button>
       </div>
@@ -88,7 +89,7 @@ export default function Panel({ onClose }) {
             checked={settings.subjects.length === 0}
             onChange={() => updateSettings({ subjects: [] })}
           />
-          <span>Toutes les matières</span>
+          <span>{t('Toutes les matières', 'All subjects')}</span>
         </label>
         {config.subjects.map(name => {
           const { label, color } = subject(name)

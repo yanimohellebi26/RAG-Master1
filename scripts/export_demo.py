@@ -67,6 +67,25 @@ DEMO_SUGGESTIONS = [
         "note": "Absent du cours. L'assistant doit le dire, pas l'inventer.",
     },
 ]
+# Interface anglaise : questions en anglais, posées au même corpus français.
+DEMO_SUGGESTIONS_EN = [
+    {
+        "question": "Why does Google ignore some sites that are full of scripts?",
+        "note": "English question, French course: by words, the right passage is not in the first ten.",
+    },
+    {
+        "question": "How do you validate a model when one class is rare?",
+        "note": "The passage is in French: search by meaning still puts it first.",
+    },
+    {
+        "question": "What does the CAP theorem say?",
+        "note": "The acronym is the same in both languages: 3rd result by words, 1st by meaning.",
+    },
+    {
+        "question": "Which port does Neo4j open by default for Bolt?",
+        "note": "Not in the course. The assistant has to say so, not make it up.",
+    },
+]
 
 
 def build_corpus(chunks: list[Document]) -> dict:
@@ -208,6 +227,7 @@ def build_files() -> dict[str, object]:
             "num_articles": len({c.metadata[META_FILEPATH] for c in chunks}),
             "num_chunks": len(chunks),
             "suggestions": DEMO_SUGGESTIONS,
+            "suggestions_en": DEMO_SUGGESTIONS_EN,
         },
     }
     return {

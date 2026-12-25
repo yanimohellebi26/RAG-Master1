@@ -55,6 +55,8 @@ const SYSTEM = [
   `Seulement si aucune phrase des extraits ne donne l'information demandée, écris ${NOT_IN_CORPUS} sur la première ligne, puis une seule phrase, sans repère, qui dit ce que les extraits abordent. Ne donne pas la réponse, même si tu la connais.`,
   'Jamais de LaTeX ni de dollars : écris les formules en texte, par exemple O(n log n) ou n².',
 ].join(' ')
+// Question en anglais : réponse en anglais, preuves dans les mêmes passages français.
+const SYSTEM_EN = SYSTEM.replace('Réponds en français', 'Les extraits sont en français. Réponds en anglais')
 
 export function model(env = process.env) {
   return env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
@@ -117,7 +119,7 @@ export function readAnswer(content, positions) {
   return { answer: text, in_corpus: !absent, cited }
 }
 
-async function write(question, positions, env) {
+async function write(question, positions, env, lang) {
   const name = model(env)
   const data = await post(chatURL(env), {
     model: `google/${name}`,
@@ -125,7 +127,7 @@ async function write(question, positions, env) {
     temperature: 0,
     max_tokens: 700,
     messages: [
-      { role: 'system', content: SYSTEM },
+      { role: 'system', content: lang === 'en' ? SYSTEM_EN : SYSTEM },
       { role: 'user', content: `${buildContext(positions)}\n\nQuestion : ${question}` },
     ],
   }, ANSWER_TIMEOUT, env)
@@ -178,7 +180,7 @@ export default async function handler(req, res) {
   if (!passages.length) return res.status(200).json({ answer: null, in_corpus: false, ...found })
 
   try {
-    return res.status(200).json({ ...(await write(question, passages, env)), ...found })
+    return res.status(200).json({ ...(await write(question, passages, env, body.lang)), ...found })
   } catch (error) {
     console.error('rédaction :', error.message)
     return res.status(200).json({ answer: null, in_corpus: null, reason: 'modele', ...found })

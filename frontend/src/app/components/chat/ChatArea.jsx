@@ -3,6 +3,7 @@
  * cités dans la marge, zone de saisie en bas.
  */
 
+import { LANG, t } from '../../../i18n.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { useChat } from '../../../contexts/ChatContext'
 import { useApp } from '../../../contexts/AppContext'
@@ -21,14 +22,17 @@ const LOCAL_EXAMPLES = [
 function Welcome({ demo, onAsk }) {
   return (
     <section className="accueil">
-      <h1>Posez une question, la réponse cite le cours</h1>
+      <h1>{t('Posez une question, la réponse cite le cours', 'Ask a question, the answer cites the course')}</h1>
       <p className="accueil-texte">
         {demo
-          ? `Le cours, ici : ${demo.num_articles} articles de Wikipédia sur les 10 matières du master. Chaque phrase de la réponse renvoie au passage qui la prouve.`
+          ? t(
+            `Le cours, ici : ${demo.num_articles} articles de Wikipédia sur les 10 matières du master. Chaque phrase de la réponse renvoie au passage qui la prouve.`,
+            `The course here is ${demo.num_articles} French Wikipedia articles on the 10 subjects of the degree. Ask in English: the answer is in English, and each sentence points to the French passage that proves it.`,
+          )
           : 'La réponse est rédigée à partir de vos documents indexés, et ses sources sont notées dans la marge.'}
       </p>
       <ul className="exemples">
-        {(demo?.suggestions || LOCAL_EXAMPLES).map(({ question, note }) => (
+        {(t(demo?.suggestions, demo?.suggestions_en) || LOCAL_EXAMPLES).map(({ question, note }) => (
           <li key={question}>
             {note && <p className="exemple-note">{note}</p>}
             <button type="button" onClick={() => onAsk(question)}>{question}</button>
@@ -109,28 +113,28 @@ export default function ChatArea({ onOpenCopilot }) {
             onKeyDown={e => {
               if (e.key === 'Enter' && !e.shiftKey) submit(e)
             }}
-            placeholder="Votre question"
-            aria-label="Votre question"
+            placeholder={t('Votre question', 'Your question')}
+            aria-label={t('Votre question', 'Your question')}
             maxLength={DEMO_OFFLINE ? 500 : undefined}
             rows={1}
           />
           <button type="submit" className="demander" disabled={!input.trim() || isStreaming}>
-            Demander
+            {t('Demander', 'Ask')}
           </button>
         </form>
         <p className="saisie-pied">
           {count > 0 && (
             <button type="button" className="effacer" onClick={clearMessages} disabled={isStreaming}>
-              Effacer la page
+              {t('Effacer la page', 'Clear the page')}
             </button>
           )}
           {DEMO_OFFLINE && (
             <span>
-              Textes :{' '}
-              <a href={`${REPO_URL}/blob/main/evaluation/corpus/README.md`} target="_blank" rel="noopener noreferrer">Wikipédia</a>
+              {t('Textes :', 'Texts:')}{' '}
+              <a href={`${REPO_URL}/blob/main/evaluation/corpus/README.md`} target="_blank" rel="noopener noreferrer">{t('Wikipédia', 'Wikipedia')}</a>
               {', '}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
-              . <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Code source</a>
+              <a href={`https://creativecommons.org/licenses/by-sa/4.0/deed.${LANG}`} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+              . <a href={REPO_URL} target="_blank" rel="noopener noreferrer">{t('Code source', 'Source code')}</a>
             </span>
           )}
         </p>

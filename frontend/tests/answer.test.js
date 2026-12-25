@@ -82,6 +82,14 @@ test('réponse citée, avec les deux classements', async () => {
   assert.match(chat.body.messages[1].content, /Extrait 1, article « [^»]+ » \([^)]+\)\n\[1\.1\] /)
 })
 
+test('interface anglaise : réponse demandée en anglais, français sinon', async () => {
+  await call({ question: 'How fast is merge sort?', lang: 'en' })
+  assert.match(sent[1].body.messages[0].content, /Réponds en anglais/)
+  fakeVertex()
+  await call({ question: 'tri fusion', lang: 'xx' })
+  assert.match(sent[1].body.messages[0].content, /Réponds en français/)
+})
+
 test('hors corpus : l’aveu du modèle devient un état, pas du texte', async () => {
   fakeVertex({ content: 'HORS_CORPUS\nLes extraits parlent de tri.' })
   const { payload } = await call({ question: 'Qui a inventé le tri par tas ?' })

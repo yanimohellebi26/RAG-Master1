@@ -1,9 +1,8 @@
 /** Notes de la marge : passage cité (démo) ou simple source (API Flask). */
 
+import { ordinal, t } from '../../../i18n.js'
 import React, { useState } from 'react'
 import { subject } from '../../subjects'
-
-const ordinal = n => (n === 1 ? '1er' : `${n}e`)
 
 /** Phrases à montrer : celles citées et leurs voisines, ou tout le passage. */
 function visibleSentences(note, whole) {
@@ -28,7 +27,7 @@ export default function MarginNote({ note, ranks, active, idFor, onSelect }) {
         <a href={note.url} target="_blank" rel="noopener noreferrer">{note.title}</a>
       </h3>
       <p className="note-matiere">{label}</p>
-      <p className="note-texte">
+      <p className="note-texte" lang="fr">
         {shown.map((s, i) => {
           const { start, end } = note.sentences[s - 1]
           const text = note.text.slice(start, end)
@@ -63,11 +62,11 @@ export default function MarginNote({ note, ranks, active, idFor, onSelect }) {
       </p>
       <p className="note-pied">
         <span>
-          {ranks.semantic !== null && `${ranks.semantic ? ordinal(ranks.semantic) : 'Non classé'} par le sens, `}
-          {ranks.bm25 ? `${ordinal(ranks.bm25)} par les mots` : 'au-delà du 10e par les mots'}
+          {ranks.semantic !== null && `${ranks.semantic ? ordinal(ranks.semantic) : t('Non classé', 'Not ranked')} ${t('par le sens', 'by meaning')}, `}
+          {ranks.bm25 ? `${ordinal(ranks.bm25)} ${t('par les mots', 'by words')}` : t('au-delà du 10e par les mots', 'beyond the 10th by words')}
         </span>
         <button type="button" onClick={() => setWhole(w => !w)} aria-expanded={whole}>
-          {whole ? 'Réduire' : 'Tout le passage'}
+          {whole ? t('Réduire', 'Show less') : t('Tout le passage', 'Whole passage')}
         </button>
       </p>
     </section>
