@@ -267,6 +267,8 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 **Réponses de la démo** (`gemini-3.5-flash-lite`, 5 passages, comptées sans juge) : 60 réponses sur 60 citent le passage annoté, avec 0 refus à tort ; l'absence est signalée pour 20 questions sur 20 sans réponse dans le corpus.
 
+**Fidélité des réponses de la démo** (juge `gemini-3.8-flash`) : 100,0 % avec la consigne du banc d'essai (n = 60). Avec une consigne plus sévère, qui refuse toute information absente des 5 passages, 59 réponses sur 60 sont entièrement appuyées. Contrôle : 30 des mêmes réponses, jugées avec les passages d'une autre question, obtiennent 0,0 %.
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |
@@ -279,7 +281,8 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 Les réponses de la démo ont servi à régler son prompt : la première version refusait à tort de
 répondre à 7 des 60 questions, et la consigne a été reformulée une fois. Le 60 sur 60 est donc
-mesuré sur les questions qui ont servi au réglage ; sur d'autres, il peut être plus bas.
+mesuré sur les questions qui ont servi au réglage ; sur d'autres, il peut être plus bas. La
+fidélité est mesurée sur ces mêmes réponses, avec un juge Gemini : la même réserve s'applique.
 
 - **Rappel@k** : part des questions dont le passage annoté est dans les k premiers résultats.
   **MRR** : moyenne de 1 / rang de ce passage.

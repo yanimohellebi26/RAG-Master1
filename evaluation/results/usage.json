@@ -22,5 +22,11 @@
    "input_tokens": 25197,
    "output_tokens": 2007
   }
+ },
+ "demo-judge": {
+  "google/gemini-3.8-flash": {
+   "input_tokens": 527327,
+   "output_tokens": 9950
+  }
  }
 }

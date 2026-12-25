@@ -20,6 +20,7 @@ en echec sont refaits) :
     python -m evaluation.benchmark judge      # notes du juge (cle)
     python -m evaluation.benchmark stability  # meme juge, memes reponses, 5 fois (cle)
     python -m evaluation.benchmark control    # reponses d'autres questions : attendu 0 (cle)
+    python -m evaluation.benchmark demo-judge # fidelite des reponses de la demo (cle)
     python -m evaluation.benchmark report     # tableaux et README, SANS cle ni appel
     python -m evaluation.benchmark all        # tout, dans l'ordre
 
@@ -69,6 +70,7 @@ RESULTS_DIR = EVALUATION_DIR / "results"
 RETRIEVAL_FILE = "retrieval.json"
 DEMO_RETRIEVAL_FILE = "demo_retrieval.json"
 DEMO_ANSWERS_FILE = "demo_answers.json"
+DEMO_JUDGEMENTS_FILE = "demo_judgements.json"
 ANSWERS_FILE = "answers.json"
 JUDGEMENTS_FILE = "judgements.json"
 FROZEN_FILE = "frozen_answers.json"
@@ -139,9 +141,30 @@ FLAG_PROMPT = ChatPromptTemplate.from_messages([
     )),
 ])
 
+# La demo promet de repondre « jamais de memoire ». Le juge du banc d'essai accepte
+# les ajouts pedagogiques ; celui-ci compte tout ce que les extraits ne disent pas.
+SUPPORT_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", (
+        "Un assistant devait repondre uniquement a partir des extraits fournis.\n"
+        "Decoupe sa reponse en affirmations factuelles. Une affirmation est appuyee "
+        "si les extraits la disent, meme autrement, ou si elle s'en deduit "
+        "directement. Une information vraie mais absente des extraits n'est PAS "
+        "appuyee. Ignore les reperes entre crochets, comme [2.5].\n"
+        "score = affirmations appuyees / affirmations totales, entre 0 et 1.\n"
+        "Reponds UNIQUEMENT avec un JSON : {{\"score\": X, \"justification\": "
+        "\"les affirmations non appuyees, ou aucune\"}}"
+    )),
+    ("human", (
+        "Question : {question}\n\nExtraits :\n{context}\n\n"
+        "Reponse de l'assistant :\n{answer}"
+    )),
+])
+
 COMPLETENESS = "completeness"
 FAITHFULNESS = "faithfulness"
 FLAG = "flag"
+SUPPORT = "support"
+MISMATCH = "mismatch"
 
 
 # ---------------------------------------------------------------------------
@@ -398,6 +421,8 @@ def _judge_once(metric: str, model: Any, question: dict, answer: str, context: s
         result = judge(COMPLETENESS, model, expected=question["expected_answer"], **inputs)
     elif metric == FAITHFULNESS:
         result = judge(FAITHFULNESS, model, context=context, **inputs)
+    elif metric in (SUPPORT, MISMATCH):
+        result = judge(SUPPORT_PROMPT, model, context=context, **inputs)
     else:
         result = judge(FLAG_PROMPT, model, **inputs)
     item = {"score": result.score, "justification": result.justification}
@@ -517,6 +542,45 @@ def run_control(fresh: bool = False) -> None:
         }, fresh)
     finally:
         record_usage("control", handler)
+
+
+def run_demo_judge(fresh: bool = False) -> None:
+    """Note les reponses enregistrees de la demo en ligne, avec leurs 5 passages.
+
+    ``mismatch`` est le controle : la meme reponse, une fois sur deux, avec les
+    passages d'une AUTRE question. Elle doit obtenir une note basse.
+    """
+    demo = _require(DEMO_ANSWERS_FILE, "evaluation/demo_answers.mjs")
+    by_id = _chunks_by_id()
+    handler = UsageMetadataCallbackHandler()
+    model = llm_provider.get_judge_model()
+    model.callbacks = [handler]
+    questions = [
+        q for q in load_questions()
+        if q["answerable"] and demo["items"][q["id"]].get("in_corpus")
+    ]
+
+    def context(question: dict) -> str:
+        return format_context([by_id[i] for i in demo["items"][question["id"]]["passages"]])
+
+    jobs = {}
+    for position, question in enumerate(questions):
+        answer = demo["items"][question["id"]]["answer"]
+        cases = [(FAITHFULNESS, question), (SUPPORT, question)]
+        if position % 2 == 0:
+            cases.append((MISMATCH, questions[(position + CONTROL_SHIFT) % len(questions)]))
+        for metric, source in cases:
+            jobs[f"{question['id']}/{metric}"] = (
+                lambda m=metric, q=question, a=answer, c=context(source):
+                _judge_once(m, model, q, a, c)
+            )
+    try:
+        run_missing(DEMO_JUDGEMENTS_FILE, jobs, {
+            "judge_model": llm_provider.judge_model_name(),
+            "chat_model": demo["config"]["chat_model"],
+        }, fresh)
+    finally:
+        record_usage("demo-judge", handler)
 
 
 def stability_by_answer(stability: dict) -> dict[tuple[str, str], list[float | None]]:
@@ -809,9 +873,31 @@ def demo_answers_line() -> str:
     )
 
 
+def demo_judge_line() -> str:
+    data = _require(DEMO_JUDGEMENTS_FILE, "demo-judge")
+
+    def scores(metric: str) -> list[float]:
+        return [
+            item["score"] for key, item in data["items"].items()
+            if key.endswith(f"/{metric}") and item["score"] is not None
+        ]
+
+    faithful, support, wrong = scores(FAITHFULNESS), scores(SUPPORT), scores(MISMATCH)
+    judge_model = data["config"]["judge_model"].removeprefix("google/")
+    return (
+        f"**Fidélité des réponses de la démo** (juge `{judge_model}`) : "
+        f"{number(100 * mean_defined(faithful))} % avec la consigne du banc d'essai "
+        f"(n = {len(faithful)}). Avec une consigne plus sévère, qui refuse toute information "
+        f"absente des 5 passages, {sum(s == 1 for s in support)} réponses sur {len(support)} sont "
+        f"entièrement appuyées. Contrôle : {len(wrong)} des mêmes réponses, jugées avec les "
+        f"passages d'une autre question, obtiennent {number(100 * mean_defined(wrong))} %."
+    )
+
+
 def all_tables() -> str:
     return "\n\n".join([
-        benchmark_tables(), demo_table(), demo_answers_line(), stability_table(), control_line(),
+        benchmark_tables(), demo_table(), demo_answers_line(), demo_judge_line(),
+        stability_table(), control_line(),
     ])
 
 
@@ -855,7 +941,8 @@ def _require(name: str, step: str) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Banc d'essai sur le corpus public")
     parser.add_argument("step", choices=(
-        "index", "retrieve", "generate", "judge", "stability", "control", "report", "all",
+        "index", "retrieve", "generate", "judge", "stability", "control", "demo-judge",
+        "report", "all",
     ))
     parser.add_argument("--fresh", action="store_true", help="refaire les appels deja faits")
     args = parser.parse_args(argv)
@@ -870,6 +957,7 @@ def main(argv: list[str] | None = None) -> int:
         "judge": lambda: run_judge(args.fresh),
         "stability": lambda: run_stability(args.fresh),
         "control": lambda: run_control(args.fresh),
+        "demo-judge": lambda: run_demo_judge(args.fresh),
         "report": run_report,
     }
     for name in (steps if args.step == "all" else [args.step]):

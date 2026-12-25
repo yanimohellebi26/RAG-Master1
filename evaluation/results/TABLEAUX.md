@@ -39,6 +39,8 @@ Entre crochets : intervalle de confiance à 95 % (bootstrap sur les questions, 1
 
 **Réponses de la démo** (`gemini-3.5-flash-lite`, 5 passages, comptées sans juge) : 60 réponses sur 60 citent le passage annoté, avec 0 refus à tort ; l'absence est signalée pour 20 questions sur 20 sans réponse dans le corpus.
 
+**Fidélité des réponses de la démo** (juge `gemini-3.8-flash`) : 100,0 % avec la consigne du banc d'essai (n = 60). Avec une consigne plus sévère, qui refuse toute information absente des 5 passages, 59 réponses sur 60 sont entièrement appuyées. Contrôle : 30 des mêmes réponses, jugées avec les passages d'une autre question, obtiennent 0,0 %.
+
 **Instabilité du juge** (`gemini-3.8-flash`, 5 notations des mêmes réponses figées)
 
 | Note | Réponses | Note variable | Écart-type moyen | Écart-type maximal | Plus grand écart | Moyenne, du passage le plus bas au plus haut |

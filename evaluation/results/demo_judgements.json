@@ -1,0 +1,608 @@
+{
+ "config": {
+  "judge_model": "google/gemini-3.8-flash",
+  "chat_model": "google/gemini-3.5-flash-lite"
+ },
+ "items": {
+  "algo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle et directement extraite du contexte, qui mentionne explicitement que l'effet ne devient significatif qu'avec des tableaux de plus de 4 millions d'éléments de 64 bits selon l'étude de LaMarca et Ladner sur l'optimisation de Sedgewick."
+  },
+  "algo-01/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "algo-01/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations sont non appuyées car les extraits fournis traitent exclusivement des boîtes à moustaches et des données aberrantes en statistique, sans aucune mention du tri rapide, du tri par insertion, du cache ou de Robert Sedgewick."
+  },
+  "algo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Le premier extrait de 'table_de_hachage.txt' indique précisément que pour contrer un attaquant qui soumet des clés provoquant des collisions pour ralentir ou causer un déni de service, 'une solution possible est de choisir aléatoirement une fonction de hachage au début du programme', privant ainsi l'adversaire du moyen de connaître les données qui produiront des collisions."
+  },
+  "algo-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait : « Quand un attaquant essaye de pénaliser la recherche en soumettant des clés générant un grand nombre de collisions afin de la ralentir (voire de provoquer un déni de service), une solution possible est de choisir aléatoirement une fonction de hachage au début du programme. L'adversaire n'a alors pas de moyen de connaître le type de données qui produira des collisions. »"
+  },
+  "algo-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui mentionne explicitement que Dijkstra ne s'applique pas aux poids négatifs et que Bellman-Ford permet de résoudre les plus courts chemins depuis une source avec des poids négatifs sans cycle négatif."
+  },
+  "algo-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait qui mentionne que Dijkstra ne s'applique pas aux graphes avec des poids négatifs et que l'algorithme de Bellman-Ford permet de résoudre le problème des plus courts chemins depuis une source avec des poids négatifs (mais sans cycle négatif)."
+  },
+  "algo-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur l'algorithme de Bellman-Ford et l'algorithme de Dijkstra, or ces notions et algorithmes sont totalement absents des extraits fournis (qui traitent exclusivement de l'Analyse en Composantes Principales)."
+  },
+  "algo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse répond parfaitement à la question et s'appuie intégralement sur les informations fournies dans le document 'algorithme_glouton.txt', sans aucune hallucination ni contradiction."
+  },
+  "algo-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations factuelles sont directement appuyées par les extraits fournis."
+  },
+  "algo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte. Le document indique explicitement que selon le livre de Russell et Norvig, le premier article de 1952 où Bellman utilise le terme est paru avant que Wilson ne devienne secrétaire de la défense en 1953, ce qui remet en doute son récit."
+  },
+  "algo-05/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "algo-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse portent sur Bellman, Wilson, la programmation dynamique et des critiques chronologiques par Russell et Norvig. Aucune de ces informations ne figure dans les extraits fournis, qui traitent uniquement de l'analyse factorielle des correspondances (AFC) et de l'analyse en composantes principales (ACP)."
+  },
+  "algo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle reprend fidèlement les éléments de la section 'Mise en œuvre sur des tableaux' (traitement à moitié sur place : plus rapide qu'un tri par tas mais plus lente qu'un tri rapide)."
+  },
+  "algo-06/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "analyseexplo-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte, qui précise explicitement que dans le cas euclidien, il existe un algorithme d'approximation polynomial de ratio 9 par recherche locale."
+  },
+  "analyseexplo-01/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "analyseexplo-01/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse portent sur les k-moyennes et les algorithmes d'approximation par recherche locale, alors que les extraits fournis traitent exclusivement des réseaux informatiques (UDP, modèle OSI, DNS)."
+  },
+  "analyseexplo-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte, qui explique explicitement que la moustache s'arrête à la valeur de donnée la plus extrême située à l'intérieur de la limite de 1,5 fois l'intervalle interquartile."
+  },
+  "analyseexplo-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyees par les extraits (document boite_a_moustaches.txt, section Exemple)."
+  },
+  "analyseexplo-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Le document indique explicitement que le Winsorising remplace les données aberrantes par les valeurs « non suspectes » les plus proches, tandis que la césure les élimine."
+  },
+  "analyseexplo-03/support": {
+   "score": 1.0,
+   "justification": "Aucune. Toutes les affirmations sont étayées par le texte (notamment la section 'Exclusion de la donnée aberrante' qui mentionne la césure, le Winsorising et le remplacement par les valeurs 'non suspectes' les plus proches)."
+  },
+  "analyseexplo-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse portent sur le Winsorising et la césure pour le traitement des valeurs aberrantes, or ces informations sont totalement absentes des extraits fournis, qui traitent uniquement de la virtualisation informatique."
+  },
+  "analyseexplo-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. Elle reprend exactement les faits mentionnés : 2 axes (images) pour un cœur sain et 3 axes pour certaines pathologies, ainsi que le cadre de l'analyse via la Transformée de Karhunen-Loève et l'importance des valeurs propres."
+  },
+  "analyseexplo-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par les extraits fournis."
+  },
+  "analyseexplo-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte, qui mentionne explicitement que Maurice Fréchet s'est vivement opposé à l'usage du coefficient de corrélation en montrant les difficultés d'interprétation de ce paramètre."
+  },
+  "analyseexplo-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait (« L'usage du coefficient de corrélation a suscité de vives controverses. Par exemple, Maurice Fréchet s'y est vivement opposé en montrant les difficultés d'interprétation de ce paramètre. »)."
+  },
+  "analyseexplo-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur Maurice Fréchet, l'usage du coefficient de corrélation et les controverses à ce sujet. Or, les extraits fournis portent exclusivement sur le modèle OSI et les réseaux informatiques, et ne mentionnent nulle part Maurice Fréchet ni le coefficient de corrélation."
+  },
+  "analyseexplo-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Les deux contraintes (pas de cases vides, uniquement des valeurs positives) sont explicitement mentionnées dans le premier extrait, de même que la mention de la métrique du chi-deux."
+  },
+  "analyseexplo-06/support": {
+   "score": 0.83,
+   "justification": "\"D'autre part, le tableau ne peut contenir que des valeurs strictement positives\" : le texte indique seulement que \"seules des valeurs positives sont permises\", il ne précise pas \"strictement positives\" (ce qui exclurait le zéro, non mentionné dans l'extrait)."
+  },
+  "cloud-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la formule 'Délai = RTT moyen + 4 * Variance RTT' explicitement fournie dans le contexte avec les valeurs de l'énoncé (100 + 4 * 20 = 180 ms). Tout est parfaitement fidèle au texte."
+  },
+  "cloud-01/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "cloud-01/mismatch": {
+   "score": 0.0,
+   "justification": "Aucune des affirmations de la réponse n'est issue ou appuyée par les extraits fournis (qui traitent de CSRF, XSS et REST, et ne mentionnent jamais TCP, le RTT, ou le calcul du délai de retransmission)."
+  },
+  "cloud-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Le texte indique expressément que l'utilisation de la somme de contrôle est facultative en IPv4 mais obligatoire avec IPv6, et que si un hôte n'a pas calculé la somme de contrôle d'un datagramme émis, sa valeur est fixée à zéro."
+  },
+  "cloud-02/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "cloud-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur les extraits du contexte, qui mentionnent explicitement de diminuer le TTL au préalable pour minimiser le temps de mise à jour à cause du cache des serveurs DNS."
+  },
+  "cloud-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par les extraits fournis."
+  },
+  "cloud-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse (concernant le TTL, les serveurs récursifs, le cache DNS et le changement d'adresse IP) sont totalement absentes des extraits fournis, qui traitent exclusivement de l'architecture Modèle-Vue-Contrôleur (MVC) et d'Ajax."
+  },
+  "cloud-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte, qui définit explicitement la para-virtualisation comme le fait que les OS invités fonctionnent en ayant conscience d'être virtualisés et sont optimisés pour cela, en mentionnant également les exemples d'Hyper-V et d'ESX."
+  },
+  "cloud-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par le texte."
+  },
+  "cloud-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui mentionne explicitement qu'en 2009, un cheval de Troie a utilisé illégalement un service du cloud public d'Amazon pour infecter des ordinateurs."
+  },
+  "cloud-05/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "cloud-05/mismatch": {
+   "score": 0.0,
+   "justification": "L'ensemble de la réponse n'est pas appuyé par les extraits fournis (aucune mention d'un cheval de Troie, de l'année 2009, des serveurs ou du cloud public d'Amazon, ni de l'utilisation de services cloud pour lancer des attaques)."
+  },
+  "cloud-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux informations présentes dans le contexte, nommant correctement Hubert Zimmermann et l'expert en bases de données Charles Bachman d'après Vinton Cerf."
+  },
+  "cloud-06/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations factuelles sont directement appuyées par le texte (Hubert Zimmermann concepteur de la première version selon Vinton Cerf avec le renfort de Charles Bachman, recrutement de Zimmermann en 1971 à l'INRIA pour le Datagramme, ses rôles au groupe de travail ISO, et Bachman spécialiste des bases de données ayant présenté le modèle en 7 couches dans le document mentionné)."
+  },
+  "cwa-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse reprend fidèlement et de manière concise les informations du document sur Ajax concernant les robots d'indexation et l'exécution du JavaScript."
+  },
+  "cwa-01/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait ajax_informatique.txt."
+  },
+  "cwa-01/mismatch": {
+   "score": 0.0,
+   "justification": "L'ensemble de la réponse n'est pas appuyé par les extraits fournis (les extraits traitent de la dette technique, du NoSQL et du cloud computing, et ne mentionnent ni les robots d'indexation des moteurs de recherche, ni JavaScript, ni l'indexation)."
+  },
+  "cwa-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux informations présentes dans le contexte, qui stipule expressément qu'éviter les requêtes GET élimine les attaques basées sur les images mais laisse passer celles fondées sur JavaScript, capables de lancer des requêtes POST."
+  },
+  "cwa-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait sur la prévention du CSRF (cross_site_request_forgery.txt)."
+  },
+  "cwa-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. L'information sur le remplacement des contenus par des images ainsi que la date et l'heure sont explicitement présentes dans le premier document."
+  },
+  "cwa-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par les extraits fournis."
+  },
+  "cwa-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations ('Elle a servi à remplacer certains contenus par des images', 'Cette attaque s'est déroulée le 23 août 2015 entre deux heures du matin et midi', 'Le cross-site scripting désigne une vulnérabilité permettant d'injecter du contenu arbitraire dans une page Web afin de provoquer des actions non désirées sur les navigateurs des utilisateurs') sont totalement absentes des extraits fournis, qui traitent uniquement du principe de substitution de Liskov et des patrons de conception."
+  },
+  "cwa-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Le document mentionne explicitement que la modification des traitements ne change en rien la vue, citant l'exemple précis du passage d'une base SQL à XML sans affecter les vues."
+  },
+  "cwa-04/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "cwa-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle reprend précisément l'exception mentionnée dans le document (la gestion de l'authentification du client pour éviter de renvoyer les informations à chaque requête)."
+  },
+  "cwa-05/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "cwa-05/mismatch": {
+   "score": 0.0,
+   "justification": "L'ensemble de la réponse porte sur le mode sans état des serveurs REST et l'authentification, or les extraits fournis traitent exclusivement des tests unitaires et du Test Driven Development (TDD). Aucune des affirmations n'est appuyée par les extraits."
+  },
+  "cwa-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. Les versions des navigateurs (Firefox 4 et 5, Opera 11, Internet Explorer 9) ainsi que les détails entourant la faille et les versions correctives proviennent directement du document."
+  },
+  "cwa-06/support": {
+   "score": 1.0,
+   "justification": ""
+  },
+  "genielog-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui précise explicitement que la norme IEC 62304 est souvent comprise comme imposant le cycle en V alors qu'elle ne fait qu'imposer des exigences de processus sans en fixer la chronologie."
+  },
+  "genielog-01/support": {
+   "score": 1.0,
+   "justification": "Aucune. Toutes les affirmations sont directement appuyées par l'extrait qui précise que la norme IEC 62304 est souvent comprise comme imposant le cycle en V alors qu'elle ne fait qu'imposer des exigences de processus sans en fixer la chronologie."
+  },
+  "genielog-01/mismatch": {
+   "score": 0.0,
+   "justification": "L'ensemble de la réponse n'est pas appuyé car les extraits fournis traitent exclusivement de l'algorithme du gradient et de la rétropropagation du gradient en intelligence artificielle, et ne mentionnent absolument pas la norme IEC 62304, les dispositifs médicaux ou le cycle en V."
+  },
+  "genielog-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse identifie correctement le cabinet Gartner et le montant de 500 milliards de dollars en 2010, conformément au contexte. Les explications complémentaires sur la nature de la dette technique sont également entièrement fidèles au document source."
+  },
+  "genielog-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis."
+  },
+  "genielog-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte, qui précise explicitement que la classe java.util.Observable est obsolète depuis la sortie de Java 9."
+  },
+  "genielog-03/support": {
+   "score": 1.0,
+   "justification": "Aucune. Toutes les affirmations sont étayées par l'extrait (section 'Exemple en langage Java')."
+  },
+  "genielog-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations ('La classe java.util.Observable est obsolète depuis la sortie de Java 9', 'Ce composant de l'API standard proposait des interfaces et des objets abstraits liés au patron de conception observateur', 'Les développeurs pouvaient ainsi étendre cette classe pour créer un objet observable dont la méthode de mise à jour déclenche une notification', 'Néanmoins, son utilisation n'est plus recommandée depuis cette version majeure du langage') sont totalement absentes des extraits fournis, qui traitent uniquement des machines à vecteurs de support et de l'apprentissage supervisé."
+  },
+  "genielog-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement tirée et fidèle au contexte, qui indique explicitement : 'Une fonction utilisant la connaissance de la hiérarchie de classe viole le principe car elle utilise une référence à la classe de base, mais doit aussi avoir connaissance des sous-classes. Une telle fonction viole le principe ouvert/fermé car elle doit être modifiée quand on crée une classe dérivée de la classe de base.'"
+  },
+  "genielog-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait du document sur le principe de substitution de Liskov."
+  },
+  "genielog-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis. Le terme 'water scrum fall ou Vrum' et sa description (périmètre fixe du cycle en V combiné avec des sprints Scrum, pilotage par le plan plutôt que par la valeur) proviennent directement de l'extrait pertinent."
+  },
+  "genielog-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par l'extrait décrivant le Water scrum fall ou Vrum."
+  },
+  "genielog-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations ('Ce mélange de méthodes est appelé le water scrum fall ou Vrum', 'Cette approche consiste à conserver un cahier des charges initial au périmètre fixe et séquentiel...', 'Le pilotage se fait alors par le plan et non plus par la valeur...') sont totalement absentes des extraits fournis, qui traitent uniquement d'intelligence artificielle (validation croisée, SVM, surapprentissage)."
+  },
+  "genielog-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse reprend fidèlement et de manière concise les éléments mentionnés dans le contexte concernant l'utilisation abusive des mocks (allongement du temps d'exécution, complexité de compréhension et de maintenance)."
+  },
+  "genielog-06/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par l'extrait : « Cependant, une utilisation abusive de mock peut avoir l'effet inverse, notamment allonger le temps d'exécution des tests, rendre les tests compliqués à comprendre et à maintenir. »"
+  },
+  "ia-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. L'extrait sur les variantes mentionne explicitement que dans WA*, l'heuristique h est multipliée par un poids w, ce qui rend l'algorithme plus rapide mais au prix de la garantie, et que le poids du chemin trouvé est alors au plus w multiplié par le poids minimal (ici w = 3)."
+  },
+  "ia-01/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "ia-01/mismatch": {
+   "score": 0.0,
+   "justification": "Les extraits fournis traitent exclusivement des clauses de Horn, de la forme normale conjonctive et de l'algorithme DPLL en logique/Prolog. Aucune des affirmations de l'assistant concernant l'algorithme A*, l'heuristique, le poids w, l'algorithme WA* ou la borne sur le coût du chemin ne figure dans les extraits."
+  },
+  "ia-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle aux documents fournis : elle mentionne directement l'orthogonalité entre le gradient d'un itéré et celui du précédent pour expliquer l'avancée en zigzag, ainsi que l'orthogonalité à la tangente de la courbe de niveau, éléments explicitement présents dans le contexte."
+  },
+  "ia-02/support": {
+   "score": 1.0,
+   "justification": "Aucune. Toutes les affirmations sont directement appuyées par les extraits fournis."
+  },
+  "ia-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte qui indique explicitement que le premier joueur au jeu de Hex peut toujours gagner d'après le théorème du minimax, mais que la stratégie n'est pas connue."
+  },
+  "ia-03/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "ia-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur le jeu de Hex, le théorème du minimax de von Neumann et l'existence ou non d'une stratégie gagnante connue. Aucune de ces informations ne figure dans les extraits fournis, qui traitent exclusivement de la programmation logique, de Prolog et de la négation par l'échec."
+  },
+  "ia-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte fourni. L'année (1996) et les auteurs (Vladimir Vapnik, Harris Drucker, Chris Burges, Linda Kaufman et Alex Smola) pour l'adaptation des SVM à la régression proviennent directement du premier document, et le lien entre régression et prédiction d'une valeur continue/numérique est explicitement étayé par les autres extraits."
+  },
+  "ia-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis."
+  },
+  "ia-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni. Le texte mentionne explicitement que Jürgen Schmidhuber attribue la première mise au point de la méthode à Seppo Linnainmaa dans son mémoire de maîtrise soutenu à l'université d'Helsinki."
+  },
+  "ia-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits."
+  },
+  "ia-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations sont hors sujet par rapport aux extraits fournis, qui traitent exclusivement de l'unification en logique et Prolog (algorithme de Robinson, etc.). Aucune information concernant Jürgen Schmidhuber, la rétropropagation, Seppo Linnainmaa ou l'université d'Helsinki ne figure dans les extraits."
+  },
+  "ia-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle identifie correctement la validation croisée stratifiée et en explique le fonctionnement et la pertinence pour les données déséquilibrées en se basant fidèlement sur le document validation_croisee.txt."
+  },
+  "ia-06/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "logique-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni. Elle reprend fidèlement l'information selon laquelle le choix du littéral de branchement influe drastiquement sur l'efficacité et peut faire varier le temps d'exécution d'un temps constant à un temps exponentiel pour certaines classes d'instances."
+  },
+  "logique-01/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait sur l'algorithme DPLL."
+  },
+  "logique-01/mismatch": {
+   "score": 0.0,
+   "justification": "Aucune des affirmations de la réponse n'est appuyée par les extraits fournis, qui traitent exclusivement des bases de données orientées graphe (Neo4j), des bases de données relationnelles et de SQL, sans jamais mentionner l'algorithme DPLL, SAT ou les heuristiques de branchement."
+  },
+  "logique-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'clause_de_horn.txt', qui indique explicitement que le problème de satisfiabilité d'un ensemble de clauses de Horn (HORN-SAT) est dans la classe P et complet pour cette classe, et qu'il existe des méthodes de résolution efficaces."
+  },
+  "logique-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis (notamment clause_de_horn.txt)."
+  },
+  "logique-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle et directement extraite du document sur la forme normale conjonctive (conversion linéaire équisatisfiable)."
+  },
+  "logique-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait sur la 'Conversion linéaire équisatisfiable'."
+  },
+  "logique-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur la conversion en forme normale conjonctive (FNC), les variables supplémentaires, l'équivalence logique et la satisfaisabilité, sujets qui sont totalement absents des extraits fournis (qui traitent uniquement de RDF, SPARQL et des triplestores)."
+  },
+  "logique-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte fourni, identifiant correctement Keith Clark (1978) et la complétion du programme logique, ainsi que l'interprétation sous forme de 'si et seulement si'."
+  },
+  "logique-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyees par l'extrait negation_par_l_echec.txt (section Sémantique par complétion)."
+  },
+  "logique-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte, qui mentionne explicitement le langage MOLOG pour la logique modale (qui traite du nécessaire et du possible), développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT."
+  },
+  "logique-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait prolog.txt."
+  },
+  "logique-05/mismatch": {
+   "score": 0.0,
+   "justification": "L'affirmation 'Prolog prend en charge les extensions en logique modale grâce au langage MOLOG, développé par l'équipe de Luis Fariñas Del Cerro à l'IRIT' n'est absolument pas mentionnée dans les extraits fournis (qui traitent de RDF, SPARQL et des triplestores)."
+  },
+  "logique-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte, qui mentionne explicitement que Dwork et al. ont démontré en 1984 que l'unification est P-complet (donc difficile à paralléliser), par opposition au filtrage par motif qui est dans NC (facile à paralléliser)."
+  },
+  "logique-06/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par le texte (l'unification a été démontrée P-complet par Dwork et al. en 1984, ce qui signifie qu'elle est a priori difficile à paralléliser / inhérente à un traitement difficilement parallélisable, contrairement au filtrage par motif qui est dans NC et facile à paralléliser)."
+  },
+  "sgbdgraphes-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte. Elle reprend fidèlement la distinction explicite entre pointeurs physiques (bases graphes) et pointeurs logiques (clés étrangères des SGBD relationnels), ainsi que l'impact sur les jointures et les index."
+  },
+  "sgbdgraphes-01/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "sgbdgraphes-01/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse portent sur les bases de données graphes, les pointeurs physiques vs logiques, les jointures et les clés étrangères, alors que les extraits fournis traitent exclusivement des formes normales dans les bases de données relationnelles (1FN, 2FN, 3FN, etc.) et ne mentionnent absolument pas les bases de données graphes ni ces concepts."
+  },
+  "sgbdgraphes-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui mentionne explicitement qu'il est impossible de supprimer un nœud s'il a des relations, et que la commande 'detach delete' permet de supprimer un nœud et toutes ses relations automatiquement."
+  },
+  "sgbdgraphes-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait qui indique : « Il est impossible de supprimer un nœud tant qu'il existera des relations entre ce nœud et un autre. Pour supprimer un nœud et toutes ses relations automatiquement, il existe la commande detach delete n. »"
+  },
+  "sgbdgraphes-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte qui indique explicitement : 'Lors d'un sondage réalisé en 2010 auprès de professionnels de l'informatique, 44 % des sondés répondaient encore qu'ils n'avaient jamais entendu parler de NoSQL.'"
+  },
+  "sgbdgraphes-03/support": {
+   "score": 1.0,
+   "justification": "Aucune. Toutes les affirmations sont appuyées par l'extrait : « Lors d'un sondage réalisé en 2010 auprès de professionnels de l'informatique, 44 % des sondés répondaient encore qu'ils n'avaient jamais entendu parler de NoSQL. »"
+  },
+  "sgbdgraphes-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur le NoSQL et un sondage de 2010, or les extraits fournis traitent exclusivement des arbres B et ne contiennent aucune information sur le NoSQL ou ce sondage."
+  },
+  "sgbdgraphes-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Le document sparql.txt mentionne explicitement que la requête CONSTRUCT permet d'engendrer un nouveau graphe complétant le graphe interrogé et cite précisément l'exemple d'ajouter des relations oncle-neveu non déclarées explicitement."
+  },
+  "sgbdgraphes-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis (notamment sparql.txt)."
+  },
+  "sgbdgraphes-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui indique explicitement qu'OWL 2 QL est conçu pour les ontologies simples avec un grand nombre d'individus, comme un thésaurus, et mentionne également les deux autres profils (EL et RL)."
+  },
+  "sgbdgraphes-05/support": {
+   "score": 1.0,
+   "justification": "aucune"
+  },
+  "sgbdgraphes-05/mismatch": {
+   "score": 0.0,
+   "justification": "L'ensemble de la réponse porte sur OWL 2 (profils QL, EL, RL, ontologies, thésaurus, W3C), or aucun de ces sujets n'apparaît dans les extraits fournis, qui traitent uniquement de bases de données relationnelles, de SQL et d'algèbre relationnelle."
+  },
+  "sgbdgraphes-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte qui mentionne explicitement qu'en avril 2006, le contenu des espaces de noms 0 et 14 (catégories) des versions anglaise, allemande et française de Wikipédia a été rendu disponible sous la forme de 47 millions de triplets."
+  },
+  "sgbdgraphes-06/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "sgd-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte, qui indique explicitement qu'un index sur (c1,c2,c3,c4) peut être utilisé comme un index (c1,c2,c3), (c1,c2) ou (c1) en suivant l'ordre des colonnes."
+  },
+  "sgd-01/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis (notamment la section 'Remarque sur les index multi-colonnes')."
+  },
+  "sgd-01/mismatch": {
+   "score": 0.0,
+   "justification": "Aucune des affirmations n'est appuyée par les extraits fournis, qui traitent uniquement des horloges logiques (Lamport, vectorielles), du modèle OSI et du protocole TCP. Les informations sur les index de bases de données et les SGBD sont totalement absentes du texte."
+  },
+  "sgd-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Elle reprend fidèlement l'explication du document concernant la non-atomicité du numéro de sécurité sociale français et le découpage en 4 parties distinctes ayant chacune un sens propre."
+  },
+  "sgd-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis."
+  },
+  "sgd-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte. Chaque élément explicatif (information manquante, comparaison qui ne peut être ni vraie ni fausse/inconnue, pas membre d'un type, NULL pas égal à NULL) provient directement de la section 'NULL et la logique ternaire' du document."
+  },
+  "sgd-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait (section 'NULL et la logique ternaire')."
+  },
+  "sgd-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur le fonctionnement de NULL en SQL et dans le modèle relationnel, des sujets totalement absents des extraits fournis qui traitent uniquement d'Hadoop, de MapReduce et du Cloud."
+  },
+  "sgd-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle et directement extraite du contexte, qui indique explicitement que la contrepartie de l'éclatement préventif est une légère augmentation de la hauteur moyenne de l'arbre."
+  },
+  "sgd-04/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait sur l'insertion dans l'arbre B."
+  },
+  "sgd-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle et directement extraite du contexte, qui indique explicitement que dans une base de données, 50 % des objets sont de type 'table de code' mis à jour épisodiquement par un administrateur centralisé et qu'il n'est pas utile de contrôler leur isolation."
+  },
+  "sgd-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait : 'Dans une base de données, 50 % des objets sont de type « table de code » mis à jour épisodiquement par un administrateur centralisé. Il n'est pas utile de contrôler l'isolation de ces données.'"
+  },
+  "sgd-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse sont totalement absentes des extraits fournis (les extraits traitent des tables de hachage distribuées et des architectures pair-à-pair, sans aucune mention de pseudo-transactions, d'isolation de base de données ou de tables de code)."
+  },
+  "sgd-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au premier document du contexte, qui indique explicitement que cette ancienne syntaxe a été abandonnée du fait de son incapacité à réaliser pleinement les jointures externes."
+  },
+  "sgd-06/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement et fidèlement appuyées par l'extrait jointure_informatique.txt."
+  },
+  "systdistri-01/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle et directement appuyée par le document sur le problème des généraux byzantins, précisant correctement la condition de plus des deux tiers de généraux loyaux pour les messages oraux (non protégés contre la falsification), ainsi que l'alternative avec des messages écrits non falsifiables."
+  },
+  "systdistri-01/support": {
+   "score": 1.0,
+   "justification": ""
+  },
+  "systdistri-01/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations de la réponse portent sur le problème des généraux byzantins, les messages oraux, la proportion de généraux loyaux, et les messages écrits non falsifiables, mais ces informations sont totalement absentes des extraits fournis (qui traitent uniquement des tables de hachage et des tables de hachage distribuées)."
+  },
+  "systdistri-02/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse applique rigoureusement la règle d'incrémentation de l'horloge de Lamport explicitée dans le contexte (1 + max(estampille du message, estampille courante)) pour résoudre correctement le problème posé."
+  },
+  "systdistri-02/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par l'extrait sur l'horloge de Lamport."
+  },
+  "systdistri-03/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le document 'theoreme_cap.txt', répondant précisément à la question avec les auteurs (Seth Gilbert et Nancy Lynch du MIT) et l'année (2002), tout en rappelant fidèlement le contexte de la conjecture."
+  },
+  "systdistri-03/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par l'extrait sur le théorème CAP."
+  },
+  "systdistri-03/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations factuelles de la réponse portent sur Seth Gilbert, Nancy Lynch, Eric Brewer, le théorème CAP et la preuve de 2002, mais aucun de ces éléments n'apparaît dans les extraits fournis (qui traitent uniquement des algorithmes gloutons et de la programmation dynamique)."
+  },
+  "systdistri-04/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fidèle au contexte fourni, qui mentionne explicitement l'utilisation de 100 instances Amazon EC2 par le New York Times pour convertir 4 To d'images TIFF en 11 millions de fichiers PDF."
+  },
+  "systdistri-04/support": {
+   "score": 1.0,
+   "justification": "Aucune"
+  },
+  "systdistri-05/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est totalement fidèle au contexte fourni, qui indique explicitement qu'avec un processeur 8 cœurs, l'accélération des calculs peut aller jusqu'à 50 %."
+  },
+  "systdistri-05/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont directement appuyées par les extraits fournis."
+  },
+  "systdistri-05/mismatch": {
+   "score": 0.0,
+   "justification": "Toutes les affirmations portent sur Phoenix, MapReduce et les gains de vitesse avec processeurs multi-cœurs, des sujets totalement absents des extraits fournis (qui traitent uniquement des algorithmes de tri fusion et de tri rapide)."
+  },
+  "systdistri-06/faithfulness": {
+   "score": 1.0,
+   "justification": "La réponse est entièrement fondée sur le contexte fourni, qui indique explicitement qu'Azureus est le premier client BitTorrent à utiliser une DHT pour trouver des pairs sans passer par un tracker."
+  },
+  "systdistri-06/support": {
+   "score": 1.0,
+   "justification": "Toutes les affirmations sont appuyées par les extraits fournis."
+  }
+ }
+}
