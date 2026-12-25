@@ -24,7 +24,7 @@ from typing import Any
 from dataclasses import dataclass, field, asdict
 
 import numpy as np
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate

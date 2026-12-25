@@ -74,7 +74,7 @@ Sans clé LLM, les tests qui appellent un modèle sont sautés ; les autres
 ## Vérifier l'état de l'index
 
 ```python
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from core.llm import get_embeddings
 
 vs = Chroma(persist_directory="./chroma_db", embedding_function=get_embeddings())

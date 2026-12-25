@@ -32,7 +32,7 @@ class TestIndexation:
     """Tests for document indexation."""
 
     def test_create_vectorstore(self, temp_chroma_dir, embeddings, sample_documents):
-        from langchain_community.vectorstores import Chroma
+        from langchain_chroma import Chroma
 
         vs = Chroma.from_documents(
             sample_documents,

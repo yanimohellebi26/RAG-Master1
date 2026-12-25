@@ -42,7 +42,7 @@ def vector_store() -> Any | None:
     """Base vectorielle de l'application, ou None (pas d'index ou pas de cle)."""
     if not CHROMA_DIR.exists() or not llm_provider.is_configured():
         return None
-    from langchain_community.vectorstores import Chroma
+    from langchain_chroma import Chroma
 
     return Chroma(
         persist_directory=str(CHROMA_DIR),

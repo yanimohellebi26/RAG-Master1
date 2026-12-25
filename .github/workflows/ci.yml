@@ -58,6 +58,24 @@ jobs:
       # Build de la demo statique deployee sur Vercel (VITE_DEMO_OFFLINE=1).
       - run: npm run build:demo
 
+  docker:
+    name: Image Docker — build et démarrage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t rag-master1-demo .
+      # Sans clé LLM : l'interface et la configuration répondent, le chat dit 503.
+      - name: Démarrer l'image et interroger l'API
+        run: |
+          docker run -d --name demo -p 127.0.0.1:7860:7860 rag-master1-demo
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors localhost:7860/api/config
+          curl -fsS localhost:7860/ | grep -q '<div id="root">'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
+            -d '{"question": "Le tri fusion ?"}' localhost:7860/api/chat)" = 503
+      - name: Journal
+        if: always()
+        run: docker logs demo
+
   secrets:
     name: Secrets (gitleaks)
     runs-on: ubuntu-latest

@@ -1,0 +1,19 @@
+# Dépendances directes. requirements.txt en fige toutes les versions ; après une modification :
+#   uv pip compile --universal --python-version 3.11 requirements.in -o requirements.txt
+openai>=1.14.0
+langchain-openai>=0.0.5
+langchain-chroma>=1.1.0
+langchain-community>=0.0.10
+langchain-text-splitters>=0.0.1
+chromadb>=0.4.22
+pypdf>=4.0.0
+python-dotenv>=1.0.0
+flask>=3.0.0
+tiktoken>=0.6.0
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+pytest>=7.4.0
+youtube-transcript-api>=0.6.0
+notion-client>=2.0.0
+mcp>=1.20.0,<2  # FastMCP a été renommé dans la 2.x

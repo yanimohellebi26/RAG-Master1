@@ -7,7 +7,7 @@ All blueprints share these resources through ``rag_service``.
 import logging
 from typing import Any
 
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_core.documents import Document as LCDoc
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_openai import ChatOpenAI

@@ -18,7 +18,7 @@ from collections import Counter
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 
 from core import llm as llm_provider
 from core.config import (
